@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>白努利定理 ｜ ICP-MS Explorer</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/nebulizer.css">
+  <script src="../js/bernoulli.js" defer></script>
+</head>
+<body>
+<main class="lesson">
+  <header>
+    <a class="back" href="nebulizer.html">← 返回霧化器</a>
+    <span>樣品導入　／　霧化器</span>
+  </header>
+  <div class="intro">
+    <h1>白努利定理 <span lang="en">Bernoulli’s theorem</span></h1>
+    <p>在同心式霧化器中，高速氬氣流經毛細管出口時，出口附近的壓力降低。當壓差足夠時，樣品溶液便沿著毛細管上升，在管口分散成細小的霧滴。</p>
+  </div>
+  <div class="panel venturi" id="bernoulli">
+    <div class="experiment">
+      <div id="explanation">
+        <h2>流速與壓力</h2>
+        <p>當流體進入狹窄部分時，由於管道的截面積減少，流體必須加速以保持流量不變。隨著流速的增加，壓力會下降。</p>
+      </div>
+      <div id="equation" hidden>
+        <h2>白努利方程式</h2>
+        <p class="formula">P + ½ρv² = 常數</p>
+        <p>流量守恆時，A₁v₁ = A₂v₂。A 為截面積，P 為靜壓力，ρ 為流體密度，v 為流速。沿同一條流線，靜壓力與動壓力（½ρv²）的總和不變。</p>
+      </div>
+      <button id="formula-toggle" aria-controls="equation" aria-expanded="false">查看公式</button>
+    </div>
+    <div class="tube">
+        <svg class="drawing" viewBox="0 0 480 145" role="img" aria-label="示意流道。從左邊入口流向中央窄處，再向右擴張。">
+          <defs><marker id="gasArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path fill="#00887d" d="M0 0 10 5 0 10Z"/></marker><linearGradient id="fade"><stop stop-color="#e8f7f5"/><stop id="centre" offset=".5" stop-color="#94dfd1"/><stop offset="1" stop-color="#e8f7f5"/></linearGradient></defs>
+          <path id="lumen" fill="url(#fade)" d="M8 32H90C150 32 150 52 205 52H275C330 52 330 32 390 32H472V112H390C330 112 330 92 275 92H205C150 92 150 112 90 112H8Z"/>
+          <path id="walls" fill="none" stroke="#3e8992" stroke-width="3"/>
+          <path class="jet" d="M20 72H68M401 72H449"/>
+          <path class="jet" id="speed-arrow" d="M192 72H288"/>
+          <g font-size="19" text-anchor="middle" fill="#39576a"><text x="50" y="21">入口</text><text x="240" y="21">中央</text><text x="430" y="21">出口</text></g>
+        </svg>
+        <div class="metrics"><div>中央流速<b id="speed">入口的 2 倍</b></div><div>中央靜壓力<b id="pressure">比入口低 3 Pa</b></div></div>
+      <label for="area">中央截面積占入口的比例 <output id="percent" for="area">50%</output></label>
+      <input id="area" type="range" min="25" max="100" value="50" step="5">
+    </div>
+  </div>
+  <p class="assumption">理想流道示意，假設流動穩定、等高、密度不變，忽略摩擦，入口動壓力為 1 Pa。數值僅供教學用。</p>
+  <footer><a class="next" href="../index.html">返回首頁</a><a href="../references.html">參考資料</a></footer>
+</main>
+</body>
+</html>

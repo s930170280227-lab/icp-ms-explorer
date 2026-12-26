@@ -2,55 +2,50 @@
 const byId = id => document.getElementById(id);
 const gas = byId('gas');
 const water = byId('water');
-let mode = 'pump';
-
+const theory = document.querySelector('.theory');
+const params = new URLSearchParams(location.search);
 const captions = {
   cut: byId('caption').textContent,
-  photo: '左端接水樣，下方側管接氬氣，右端是噴嘴。調整供液或供氣時會切回剖面。',
-  tip: '正面圖中，水樣通道在中央，氬氣通道環繞在外。縱剖面上下兩條氣路其實是同一圈空隙。'
+  photo: '點選圖中圈起來的噴嘴，可查看噴嘴的剖面與正面。',
+  tip: '中央為樣品毛細管，氬氣流經毛細管外圍的環形間隙。'
 };
-function select(group, value) {
-  document.querySelectorAll('[data-' + group + ']').forEach(button =>
-    button.setAttribute('aria-pressed', String(button.dataset[group] === value)));
+function remember() {
+  const view = document.querySelector('[data-view][aria-pressed="true"]').dataset.view;
+  theory.search = new URLSearchParams({view, water: +water.checked, gas: +gas.checked});
 }
 function view(which) {
-  select('view', which);
+  document.querySelectorAll('[data-view]').forEach(button =>
+    button.setAttribute('aria-pressed', String(button.dataset.view === which)));
   for (const id of Object.keys(captions)) byId(id).toggleAttribute('hidden', id !== which);
+  byId('nozzle').hidden = which === 'tip';
   byId('caption').textContent = captions[which];
+  remember();
 }
 function update() {
-  if (!byId('photo').hidden) view('cut');
-  const air = gas.checked;
-  const liquid = water.checked && (mode === 'pump' || air);
-  const state = air ? (liquid ? 'mist' : 'air') : (liquid ? 'drip' : 'off');
+  const state = gas.checked ? (water.checked ? 'mist' : 'air') : (water.checked ? 'drip' : 'off');
   byId('instrument').dataset.state = state;
   const result = {
-    mist: ['形成氣膠', mode === 'pump'
-      ? '蠕動幫浦送入水樣。高速氬氣在噴嘴處把水樣打散成大小不同的霧滴。'
-      : '在此示例中，噴嘴處的低壓讓水樣沿細管上升。高速氬氣再將液體打散成霧滴。'],
-    air: ['只有氬氣通過', '水樣已停止供應。等殘液用完後，即使氬氣仍在流動，也不會再產生樣品霧滴。'],
-    drip: ['有液體，沒有細霧', '幫浦仍在送液。缺少高速氬氣時，水樣可能在噴嘴積聚或滴落。試著改成自吸送液。'],
-    off: water.checked
-      ? ['自吸停止', '雖然有水樣，但停氣後沒有足夠壓差把水樣吸上來。切換到幫浦送液可比較差異。']
-      : ['沒有流動', '水樣和氬氣都已關閉。重新開啟兩者，觀察噴嘴出口。']
+    mist: ['形成氣溶膠', '細小的霧滴隨氬氣進入霧化室。'],
+    air: ['只有氬氣通過', '停止供應水樣後，待毛細管內的水樣用盡，便不再產生霧滴。'],
+    drip: ['水樣滴落', '若持續供應水樣而未通入氬氣，水樣會在管口聚成液滴。'],
+    off: ['停止霧化', '水樣與氬氣均已停止供應。']
   }[state];
   byId('state').textContent = result[0];
   byId('result').textContent = result[1];
+  remember();
 }
 document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => view(b.dataset.view));
-document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
-  mode = b.dataset.mode;
-  select('mode', mode);
-  update();
-});
-water.onchange = gas.onchange = update;
-byId('reset').onclick = () => {
-  mode = 'pump';
-  select('mode', mode);
-  gas.checked = water.checked = true;
-  view('cut');
+byId('nozzle').onclick = () => {
+  view('tip');
+  document.querySelector('[data-view="tip"]').focus({preventScroll:true});
+};
+water.onchange = gas.onchange = () => {
+  if (!byId('photo').hasAttribute('hidden')) view('cut');
   update();
 };
+water.checked = params.get('water') !== '0';
+gas.checked = params.get('gas') !== '0';
+view(Object.hasOwn(captions, params.get('view')) ? params.get('view') : 'cut');
 
 // Schematic droplets only. Spacing and radius do not encode measured values.
 for (const plume of document.querySelectorAll('.spray')) {
@@ -66,27 +61,4 @@ for (const plume of document.querySelectorAll('.spray')) {
     plume.appendChild(dot);
   }
 }
-function updateTube() {
-  const area = Number(byId('area').value);
-  const ratio = 100 / area;
-  const halfHeight = 40 / ratio;
-  const top = 72 - halfHeight, bottom = 72 + halfHeight;
-  const up = 'H90C150 32 150 '+top+' 205 '+top+'H275C330 '+top+' 330 32 390 32H472';
-  const down = 'H390C330 112 330 '+bottom+' 275 '+bottom+'H205C150 '+bottom+' 150 112 90 112H8';
-  byId('lumen').setAttribute('d', 'M8 32'+up+'V112'+down+'Z');
-  byId('walls').setAttribute('d', 'M8 32'+up+'M472 112'+down);
-  const length = 24 * ratio;
-  byId('speed-arrow').setAttribute('d', 'M'+(240-length)+' 72H'+(240+length));
-  byId('centre').setAttribute('stop-color', 'hsl(170 56% '+(94-(100-area)*.42)+'%)');
-  byId('percent').textContent = area + '%';
-  const speed = area === 100 ? '與入口相同' : '入口的 ' + Number(ratio.toFixed(2)) + ' 倍';
-  // For a fixed inlet dynamic pressure of 1 Pa, P1 - P2 = (v2/v1)^2 - 1 Pa.
-  const dropPa = Number((ratio ** 2 - 1).toFixed(2));
-  const pressure = area === 100 ? '與入口相同' : '比入口低 ' + dropPa + ' Pa';
-  byId('speed').textContent = speed;
-  byId('pressure').textContent = pressure;
-  byId('area').setAttribute('aria-valuetext', area+'%，流速'+speed+'，靜壓'+pressure);
-}
-byId('area').addEventListener('input', updateTube);
-updateTube();
 update();

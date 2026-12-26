@@ -1,0 +1,85 @@
+.tool {max-width:1200px;width:94%;padding:5px 0}
+.tool [hidden] {display:none}
+.tool header,.head,.tool footer,.pages,.element,form,.tool nav {display:flex;align-items:center}
+.tool header,.head,.tool footer {justify-content:space-between;padding:0;margin:0}
+.tool .back {padding:8px 0;font-size:15px}
+.tool nav {gap:6px}
+.tool nav a,.tool button {font:600 15px/1.4 "Segoe UI","Microsoft JhengHei",sans-serif;border:0;border-radius:20px;padding:8px 16px;cursor:pointer;background:var(--ice);color:var(--dark)}
+.tool nav a:hover,.tool button:hover:not(:disabled) {background:#d6f1ee}
+.tool nav a[aria-current],.tool button[aria-pressed=true],.tool form button,.tool button[aria-pressed=true]:hover,.tool form button:hover:not(:disabled) {background:linear-gradient(175deg,#0a8b86,#066963);color:white;box-shadow:inset 0 2px 3px #ffffff44,0 1px 3px #04575821}
+.head {margin:10px 0 14px;gap:8px}
+.tool h1 {margin:0;font-size:clamp(23px,2.35vw,31px);line-height:1.2}
+.tool h1 span {display:inline-block;font:400 16px "Segoe UI",sans-serif;color:var(--text);padding-left:6px}
+.tool form {gap:8px}
+.tool input {font:inherit;border:1px solid var(--edge);min-width:0;width:230px;border-radius:20px;padding:6px 14px;color:var(--ink)}
+.panel {border:1px solid var(--edge);box-shadow:var(--shadow);border-radius:18px;overflow:hidden}
+.table-layout,.plot-layout {display:grid;grid-template-columns:minmax(0,1fr) clamp(245px,25%,302px)}
+.table-layout>div,.chartbox {padding:14px;display:flex;flex-direction:column;justify-content:center}
+#periodic {display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px}
+#periodic button {border-radius:5px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;padding:0;font:bold clamp(14px,1.36vw,19px)/1.1 Arial;height:clamp(28px,2.85vw,40px)}
+#periodic small {font:normal 10px/1 Arial;align-self:flex-start;background:none;padding:0 0 0 3px;border-radius:0;color:inherit}
+#periodic span {text-align:center;align-self:center;color:var(--text);font-size:clamp(10px,.95vw,13px)}
+#periodic .missing:not([aria-pressed=true]) {background:#f1f3f6;color:#4d6474}
+#periodic button:focus-visible {z-index:1}
+.tool aside {padding:14px 18px;background:linear-gradient(165deg,#f0faf9,#fbfefe);border-left:1px solid var(--edge);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.element {gap:12px}
+.element b {font:bold 36px Arial;color:var(--dark)}
+.element span {font-size:15px}
+.tool aside a,.tool td a {display:block;color:var(--teal);font-weight:600;font-size:15px}
+.tool aside a:hover,.tool td a:hover {text-decoration:underline;text-underline-offset:3px}
+.chips {display:flex;flex-wrap:wrap;gap:5px}
+.chips button {padding:5px 8px;border:1px solid var(--edge);background:white;min-width:45px}
+.tool sup,.tool sub {line-height:0;font-size:.74em}
+#selected {font-size:15px;line-height:1.7}
+.tool .key,.tool footer,.tool #error {color:var(--text);font-size:14px}
+.key {margin-top:8px}
+.tool #error {color:#934608;padding:14px 0}
+#chart svg {display:block;width:100%;height:auto;stroke:none;fill:var(--ink);font-size:17px;max-height:320px}
+#chart g {cursor:pointer;fill:#07817a}
+#chart g path {stroke:#07817a}
+#chart g[aria-pressed=true] {fill:#bd7022}
+#chart g[aria-pressed=true] path {stroke:#bd7022}
+#chart g:hover rect {fill:#0b8c8315}
+.tool table {width:100%;border-collapse:collapse;text-align:left}
+.tool th,.tool td {padding:8px 14px;border-bottom:1px solid #e0eeee}
+.tool th {background:var(--ice);color:var(--dark)}
+.tool th:nth-child(1) {width:10%}
+.tool th:nth-child(2) {width:15%}
+.tool th:nth-child(3) {width:23%}
+.tool td {height:44px;font-size:16px}
+.tool td:last-child {font-size:17px}
+.tool .tip a {color:var(--teal);font-weight:600;margin-left:8px}
+.tool .tip a:hover {text-decoration:underline}
+.tool .tip {margin:0 0 10px;color:var(--text);font-size:15px}
+.tool td:last-child span {white-space:nowrap;display:inline-block;margin-right:.8em}
+.tool td:last-child {line-height:1.55}
+.pages {justify-content:center;gap:16px;color:var(--text);font-size:14px;padding:9px}
+.pages button:disabled {opacity:.45;cursor:default}
+@media(min-width:941px) and (max-width:1240px){
+ .tool {padding:2px 0}
+ .head {margin:5px 0 9px}
+ .tool aside {padding:8px 12px;gap:6px}
+ .table-layout>div,.chartbox {padding:8px 10px}
+ #periodic {gap:2px}
+ #periodic button {height:clamp(28px,2.78vw,32px)}
+ .key {margin-top:5px}
+ .tool td,.tool th {padding:9px 12px}
+}
+@media(max-width:940px){
+ .tool header,.head {flex-wrap:wrap;gap:8px}
+ .table-layout,.plot-layout {grid-template-columns:100%}
+ .tool aside {border-left:0;border-top:1px solid var(--edge)}
+ #periodic {gap:1px}
+ #periodic button {font-size:clamp(10px,2.3vw,16px)}
+ #periodic small {padding:0;align-self:center}
+ #periodic span {font-size:9px;overflow-wrap:anywhere}
+ .table-layout>div {padding:5px}
+ .tool nav a,.tool button {font-size:14px;padding:7px}
+ .tool footer {gap:12px}
+ .tool footer a {flex-shrink:0}
+ .tool th,.tool td {padding:7px;font-size:14px}
+ .tool td:last-child {font-size:14px}
+ .tool table {table-layout:fixed;overflow-wrap:anywhere}
+ .tool th:nth-child(1){width:15%}
+ .tool th:nth-child(2){width:20%}
+}

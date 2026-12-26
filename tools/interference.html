@@ -3,19 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>干擾查詢表 ｜ ICP-MS Explorer</title>
+  <title>質譜干擾查詢 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <script defer src="../data/isotopes.js"></script>
+  <script defer src="../data/polyatomic.js"></script>
+  <script defer src="../js/tools.js"></script>
 </head>
 <body>
-<main class="sub">
-  <header><a class="back" href="../index.html"><span aria-hidden="true">←</span> 返回首頁</a></header>
-  <article class="placeholder">
-    <svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="15" cy="15" r="11"/><path d="m23 23 10 10"/></svg>
-    <h1>干擾查詢表</h1>
-    <p>依元素或質量數查詢同重素與複合離子干擾。</p>
-    <small>工具建置中</small>
-  </article>
-  <footer><a href="../references.html">參考資料</a></footer>
+<main class="tool" id="interference">
+  <header>
+    <a class="back" href="../index.html">← 返回首頁</a>
+    <nav aria-label="學習工具"><a href="periodic-table.html">元素週期表</a><a href="spectrum.html">質譜圖模擬</a><a href="interference.html" aria-current="page">質譜干擾查詢</a></nav>
+  </header>
+  <div class="head">
+    <h1>質譜干擾查詢 <span lang="en">Mass spectral interferences</span></h1>
+    <form role="search">
+      <input id="find" type="search" autocomplete="off" list="options" aria-label="元素符號、質量數或同位素" placeholder="Fe、56、56Fe 或 As">
+      <datalist id="options"></datalist>
+      <button type="submit">查詢</button>
+    </form>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <p class="tip">可輸入元素符號、質量數或同位素，例如 Fe、56 或 56Fe。<a id="guide" href="overlap.html">如何判讀干擾？ →</a></p>
+  <div class="results panel">
+      <div id="result-table"></div>
+      <div class="pages"><button id="prior">上一頁</button><span id="position" role="status"></span><button id="more">下一頁</button></div>
+    </div>
+    <p class="key">假設離子均帶一個正電荷。同重素依天然同位素資料比對，多原子離子選自 Taylor 附錄 3。未列出不代表沒有干擾。</p>
+  <footer><span>同重素（isobar）與多原子離子（polyatomic ion）</span><a href="../references.html">參考資料</a></footer>
 </main>
 </body>
 </html>

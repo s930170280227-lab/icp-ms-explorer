@@ -3,27 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>電漿 ｜ ICP-MS Explorer</title>
+  <title>感應耦合電漿 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/lesson.css">
+  <script defer src="../js/lesson.js"></script>
 </head>
 <body>
-<main class="sub">
-  <header><a class="back" href="../index.html"><span aria-hidden="true">←</span> 返回首頁</a><span>03 / 07</span></header>
-  <article>
-    <img src="../assets/plasma.png" width="588" height="420" alt="感應耦合電漿">
-    <div>
-      <span class="kicker">離子生成與傳輸</span>
-      <h1>感應耦合電漿</h1>
-      <span class="english" lang="en">Inductively coupled plasma</span>
-      <p>細霧進入高溫氬電漿後，溶劑蒸發，樣品汽化並分解成原子。部分原子失去電子，形成正離子。</p>
-      <small>進階教學建置中</small>
+<main class="lesson module" id="plasma">
+  <header>
+    <a class="back" href="../index.html">← 返回首頁</a>
+    <span>離子生成與傳輸　03 / 07</span>
+  </header>
+  <div class="intro">
+    <h1>感應耦合電漿 <span lang="en">Inductively coupled plasma</span></h1>
+    <p>電漿中含有正離子、自由電子與中性粒子，整體近似電中性。霧化室送來的細小霧滴進入電漿後，樣品中的元素會形成原子與離子。</p>
+  </div>
+  <div class="panel work">
+    <div class="viewer">
+      <div class="tabs" role="group" aria-label="選擇圖解"><button aria-pressed="true" aria-controls="fig0 note0">炬管</button><button aria-pressed="false" aria-controls="fig1 note1">樣品變化</button><button aria-pressed="false" aria-controls="fig2 note2">游離</button></div>
+      <div class="frame" id="fig0"><svg class="figure" role="img" aria-label="電漿如何形成？" viewBox="0 0 640 238"><image href="../assets/plasma.png" x="69" y="-69" width="515" height="367.86"/><text x="224" y="25" >石英炬管</text><text x="332" y="229" >感應線圈</text><text x="506" y="216" >電漿</text><text x="42" y="73" class="teal">氣溶膠</text><path d="M44 84V117H242l-10-6m10 6-10 6" class="jet"/></svg></div>
+      <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="從霧滴到氣態原子" viewBox="0 0 640 238"><text x="320" y="25" >樣品在電漿中的變化</text><text x="66" y="201" >霧滴</text><circle cx="66" cy="116" r="29" class="blue"/><circle cx="60" cy="107" r="6" class="white"/><text x="129" y="66" class="gold">去溶劑化</text><path d="M101 116h53l-9-6m9 6-9 6" class="jet"/><text x="192" y="201" >乾燥微粒</text><circle cx="184" cy="110" r="10" class="teal"/><circle cx="200" cy="112" r="10" class="teal"/><circle cx="192" cy="122" r="10" class="teal"/><text x="255" y="66" class="gold">汽化</text><path d="M227 116h53l-9-6m9 6-9 6" class="jet"/><text x="318" y="201" >氣態分子</text><circle cx="308" cy="100" r="10" class="blue"/><circle cx="322" cy="100" r="9" class="teal"/><circle cx="329" cy="133.6" r="10" class="blue"/><circle cx="343" cy="133.6" r="9" class="teal"/><text x="381" y="66" class="gold">原子化</text><path d="M353 116h53l-9-6m9 6-9 6" class="jet"/><text x="444" y="201" >原子</text><circle cx="444" cy="116" r="21" class="teal"/><text x="444" y="123" class="white">M</text><text x="507" y="66" class="gold">游離</text><path d="M479 116h53l-9-6m9 6-9 6" class="jet"/><text x="570" y="201" >離子</text><circle cx="570" cy="116" r="21" class="teal"/><text x="570" y="123" class="white">M⁺</text><circle cx="599" cy="90" r="5" class="blue"/><text x="610" y="79" >e⁻</text></svg></div>
+      <div class="frame" id="fig2" hidden><svg class="figure" role="img" aria-label="原子如何帶電？" viewBox="0 0 640 238"><text x="320" y="38" class="gold">第一游離能　7.90 eV</text><circle cx="124" cy="120" r="55" class="pale"/><text x="124" y="130" class="chem">⁵⁶Fe</text><path d="M214 120H305l-12-9m12 9-12 9" class="jet"/><circle cx="390" cy="120" r="55" class="pale"/><text x="390" y="130" class="chem">⁵⁶Fe⁺</text><text x="490" y="130" class="chem">+</text><circle cx="555" cy="120" r="21" class="blue"/><text x="555" y="127" class="white">e⁻</text><text x="124" y="213" >中性原子</text><text x="390" y="213" class="teal">m/z ≈ 56</text><text x="554" y="213" >電子</text></svg></div>
+      <p class="caption">霧滴從炬管中央進入電漿。游離以鐵的同位素 ⁵⁶Fe 為例。</p>
     </div>
-  </article>
-  <nav class="pager" aria-label="依分析順序瀏覽">
-    <a rel="prev" href="spray-chamber.html">← 霧化室</a>
-    <a rel="next" href="interface.html">介面錐 →</a>
-  </nav>
-  <footer><a href="../references.html">參考資料</a></footer>
+    <div class="discussion">
+      <div aria-live="polite" aria-atomic="true">
+        <div id="note0"><h2>電漿如何形成？</h2><p>射頻（RF）電流通過感應線圈，產生交變電磁場。點火時產生的自由電子在電場中加速，與氬原子碰撞，使氬原子游離，釋出更多電子。射頻持續供給能量，維持電漿。</p></div>
+        <div id="note1" hidden><h2>從霧滴到氣態原子</h2><p>霧滴由炬管中央導入。溶劑蒸發後，留下的微粒汽化，氣態分子再解離成原子，稱為原子化（atomization）。部分原子繼續吸收能量而游離。</p></div>
+        <div id="note2" hidden><h2>原子如何帶電？</h2><p>氣態原子獲得足夠能量，失去一個電子，形成一價正離子。若電子只躍遷到較高的能階，仍留在原子內，稱為激發（excitation）。</p></div>
+      </div>
+      <a class="extend" href="ionization.html">游離能與游離程度　→</a>
+    </div>
+  </div>
+  <footer>
+    <a rel="prev" href="spray-chamber.html">← 霧化室</a><a rel="next" href="interface.html">介面錐 →</a>
+    <a href="../references.html">參考資料</a>
+  </footer>
 </main>
 </body>
 </html>

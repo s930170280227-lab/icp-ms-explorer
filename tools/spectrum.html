@@ -3,19 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>質譜模擬 ｜ ICP-MS Explorer</title>
+  <title>質譜圖模擬 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <script defer src="../data/isotopes.js"></script>
+  <script defer src="../js/tools.js"></script>
 </head>
 <body>
-<main class="sub">
-  <header><a class="back" href="../index.html"><span aria-hidden="true">←</span> 返回首頁</a></header>
-  <article class="placeholder">
-    <svg aria-hidden="true" viewBox="0 0 36 36"><path d="M2 28h5l3-9 3 9h4l3-23 3 23h4l2-13 3 13h3"/></svg>
-    <h1>質譜模擬</h1>
-    <p>選擇離子，觀察質荷比與訊號強度的關係。</p>
-    <small>工具建置中</small>
-  </article>
-  <footer><a href="../references.html">參考資料</a></footer>
+<main class="tool" id="spectrum">
+  <header>
+    <a class="back" href="../index.html">← 返回首頁</a>
+    <nav aria-label="學習工具"><a href="periodic-table.html">元素週期表</a><a href="spectrum.html" aria-current="page">質譜圖模擬</a><a href="interference.html">質譜干擾查詢</a></nav>
+  </header>
+  <div class="head">
+    <h1>質譜圖模擬 <span lang="en">Mass spectrum</span></h1>
+    <form role="search">
+      <input id="find" type="search" autocomplete="off" list="options" aria-label="元素符號或原子序" placeholder="元素符號或原子序">
+      <datalist id="options"></datalist>
+      <button type="submit">查詢</button>
+    </form>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <div class="plot-layout panel">
+      <div class="chartbox">
+        <div id="chart"></div>
+        <p class="key">點選譜峰可查看同位素。假設各同位素的響應相同，以最強峰為 100%。</p>
+      </div>
+      <aside>
+        <div class="element"><b id="symbol"></b><span id="name"></span></div>
+        <p id="selected" role="status"></p>
+        <div id="isotopes" class="chips" aria-label="同位素"></div>
+        <a id="to-query" href="interference.html">查詢質譜干擾 →</a>
+      </aside>
+    </div>
+  <footer><span>示意質譜圖只呈現單一元素的一價離子，未加入背景與干擾。</span><a href="../references.html">參考資料</a></footer>
 </main>
 </body>
 </html>

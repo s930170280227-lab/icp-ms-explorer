@@ -42,13 +42,17 @@ svg {width:1.58em;height:1.58em;stroke:var(--teal);stroke-width:2.25;stroke-line
 footer {text-align:right;margin:14px 8px 0;font-size:14px}
 footer a {display:inline-block;color:var(--text);padding:10px 4px}
 footer a:hover,.bibliography a:hover {color:var(--dark);text-decoration:underline;text-underline-offset:4px}
-.bibliography {max-width:850px;padding-inline:12px}
-.bibliography h1 {margin:20px 0 12px}
+.sub.bibliography {max-width:1120px;padding:4px 8px}
+.bibliography h1 {margin:0 0 8px;font-size:26px}
 .bibliography header,.bibliography .back {padding-left:0}
 .bibliography ul {margin:0;padding:0;list-style:none}
-.bibliography li {line-height:1.8;padding:18px 0;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
-.bibliography li a {color:var(--teal);font-weight:600}
-.bibliography li span {font-size:15px;color:var(--text)}
+.bibliography li {font-size:15px;line-height:1.45;padding:4px 0;break-inside:avoid;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
+.bibliography li a {color:var(--teal);font-weight:600;text-wrap:pretty}
+.bibliography li span {font-size:14px;color:var(--text)}
+@media(min-width:820px) {
+  .bibliography ul {columns:2;column-gap:4%}
+  .bibliography li:nth-child(6) {break-before:column}
+}
 summary {cursor:pointer;width:fit-content;margin:auto;padding:.4em .9em}
 .sub {max-width:1060px;padding:clamp(10px,3vw,42px) 0}
 header,.pager {display:flex;justify-content:space-between;align-items:center;padding:0 8px;color:var(--teal);font-weight:600}
@@ -73,6 +77,13 @@ small {display:inline-block;background:var(--ice);color:var(--dark);padding:.3em
   .tools a:hover,.back:hover,.pager a:hover {background-color:#dbf5f2;color:var(--dark);box-shadow:inset 0 2px 4px #fff,0 3px 10px #06696312}
   .pager a:last-child:hover {background-color:var(--dark);color:white}
   summary:hover {color:var(--teal)}
+}
+@media(min-width:941px) {
+  .sub {padding-block:4px}
+  .sub article {margin:6px 10px;padding:16px 24px}
+  .sub article img {max-height:clamp(216px,23vw,275px);object-fit:contain}
+  .sub article p {margin:.55em 0}
+  .sub footer {margin-top:2px}
 }
 @media(max-width:940px) {
   main {width:94%}

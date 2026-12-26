@@ -5,25 +5,45 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>介面錐 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/lesson.css">
+  <script defer src="../js/lesson.js"></script>
 </head>
 <body>
-<main class="sub">
-  <header><a class="back" href="../index.html"><span aria-hidden="true">←</span> 返回首頁</a><span>04 / 07</span></header>
-  <article>
-    <img src="../assets/interface.png" width="588" height="420" alt="採樣錐與截取錐">
-    <div>
-      <span class="kicker">離子生成與傳輸</span>
-      <h1>採樣錐與截取錐</h1>
-      <span class="english" lang="en">Sampler &amp; skimmer cones</span>
-      <p>離子先穿過採樣錐的小孔，再由截取錐取出部分離子束，從接近大氣壓的電漿區進入壓力更低的分析區。</p>
-      <small>進階教學建置中</small>
+<main class="lesson module" id="interface">
+  <header>
+    <a class="back" href="../index.html">← 返回首頁</a>
+    <span>離子生成與傳輸　04 / 07</span>
+  </header>
+  <div class="intro">
+    <h1>介面錐 <span lang="en">Interface cones</span></h1>
+    <p>介面錐將大氣壓下的高溫氬電漿與質譜儀的真空系統銜接起來。離子依序通過採樣錐與截取錐的小孔，進入離子透鏡。</p>
+  </div>
+  <div class="panel work">
+    <div class="viewer">
+      <div class="tabs" role="group" aria-label="選擇圖解"><button aria-pressed="true" aria-controls="fig0 note0">實物</button><button aria-pressed="false" aria-controls="fig1 note1">採樣錐</button><button aria-pressed="false" aria-controls="fig2 note2">截取錐</button></div>
+      <div class="frame" id="fig0"><svg class="figure" role="img" aria-label="兩個錐孔的位置" viewBox="0 0 640 238"><image href="../assets/interface.png" x="76" y="-50" width="488" height="348.57142857142856"/><text x="196" y="30" >採樣錐</text><text x="447" y="30" >截取錐</text><circle cx="196" cy="98" r="14" class="ring"/><circle cx="441" cy="79" r="14" class="ring"/><path d="M196 38V84M442 38V65" class="lead"/></svg></div>
+      <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="第一階段降壓" viewBox="0 0 640 238"><path d="M108 95Q10 44 4 125Q10 209 108 148L166 121Z" fill="#c6dff5"/>
+<path d="M182 36H202L178 115H164ZM164 134H178L202 213H182Z" class="metal"/>
+<path d="M415 49H439L314 120H292ZM292 129H314L439 200H415Z" class="metal"/>
+<path d="M178 116L266 91L305 124L266 157L178 133Z" fill="#a6e4db" opacity=".8"/><path d="M42 124H598l-11-6m11 6-11 6" class="jet"/><text x="69" y="100" >電漿</text><text x="527" y="106" >離子束</text><text x="186" y="26" >採樣錐</text><text x="420" y="34" >截取錐</text><text x="76" y="218" >大氣壓</text><text x="300" y="218" >2.5 Torr</text><text x="532" y="218" >10⁻⁵ Torr</text><circle cx="171" cy="124" r="26" class="ring"/></svg></div>
+      <div class="frame" id="fig2" hidden><svg class="figure" role="img" aria-label="第二階段降壓" viewBox="0 0 640 238"><path d="M108 95Q10 44 4 125Q10 209 108 148L166 121Z" fill="#c6dff5"/>
+<path d="M182 36H202L178 115H164ZM164 134H178L202 213H182Z" class="metal"/>
+<path d="M415 49H439L314 120H292ZM292 129H314L439 200H415Z" class="metal"/>
+<path d="M178 116L266 91L305 124L266 157L178 133Z" fill="#a6e4db" opacity=".8"/><path d="M42 124H598l-11-6m11 6-11 6" class="jet"/><text x="69" y="100" >電漿</text><text x="527" y="106" >離子束</text><text x="186" y="26" >採樣錐</text><text x="420" y="34" >截取錐</text><text x="76" y="218" >大氣壓</text><text x="300" y="218" >2.5 Torr</text><text x="532" y="218" >10⁻⁵ Torr</text><circle cx="304" cy="124" r="26" class="ring"/></svg></div>
+      <p class="caption">壓力採 Taylor 圖 4.2 的例子。不同儀器的壓力與錐孔尺寸會有差異。</p>
     </div>
-  </article>
-  <nav class="pager" aria-label="依分析順序瀏覽">
-    <a rel="prev" href="plasma.html">← 電漿</a>
-    <a rel="next" href="ion-lens.html">離子透鏡 →</a>
-  </nav>
-  <footer><a href="../references.html">參考資料</a></footer>
+    <div class="discussion">
+      <div aria-live="polite" aria-atomic="true">
+        <div id="note0"><h2>兩個錐孔的位置</h2><p>採樣錐（sampler cone）靠近電漿，截取錐（skimmer cone）位於採樣錐後方。兩個錐體通常以鎳或鉑製成，頂端各有一個小孔。</p></div>
+        <div id="note1" hidden><h2>第一階段降壓</h2><p>採樣錐頂端的小孔位於電漿的分析區。氣體與離子通過小孔後，在兩錐之間的低壓區迅速膨脹，形成超音速氣流。</p></div>
+        <div id="note2" hidden><h2>第二階段降壓</h2><p>截取錐的小孔截取氣流中央的一部分，讓離子進入壓力更低的區域。兩階段抽氣使質譜儀能維持所需的真空度。</p></div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <a rel="prev" href="plasma.html">← 電漿</a><a rel="next" href="ion-lens.html">離子透鏡 →</a>
+    <a href="../references.html">參考資料</a>
+  </footer>
 </main>
 </body>
 </html>

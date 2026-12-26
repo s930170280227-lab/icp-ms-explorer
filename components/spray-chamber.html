@@ -3,27 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>霧化室 ｜ ICP-MS Explorer</title>
+  <title>旋流式霧化室 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/lesson.css">
+  <script defer src="../js/lesson.js"></script>
 </head>
 <body>
-<main class="sub">
-  <header><a class="back" href="../index.html"><span aria-hidden="true">←</span> 返回首頁</a><span>02 / 07</span></header>
-  <article>
-    <img src="../assets/spray-chamber.png" width="588" height="420" alt="旋流式霧化室">
-    <div>
-      <span class="kicker">樣品導入</span>
-      <h1>旋流式霧化室</h1>
-      <span class="english" lang="en">Cyclonic spray chamber</span>
-      <p>霧滴進入霧化室後隨氣流旋轉。較大的霧滴容易撞上室壁，沿底部排出，細小霧滴則隨氣流前往炬管。</p>
-      <small>進階教學建置中</small>
+<main class="lesson module" id="spray-chamber">
+  <header>
+    <a class="back" href="../index.html">← 返回首頁</a>
+    <span>樣品導入　02 / 07</span>
+  </header>
+  <div class="intro">
+    <h1>旋流式霧化室 <span lang="en">Cyclonic spray chamber</span></h1>
+    <p>霧化器產生的霧滴大小不一。霧化室除去大部分較大的霧滴，讓細小霧滴隨氬氣進入炬管。</p>
+  </div>
+  <div class="panel work">
+    <div class="viewer">
+      <div class="tabs" role="group" aria-label="選擇圖解"><button aria-pressed="true" aria-controls="fig0 note0">實物</button><button aria-pressed="false" aria-controls="fig1 note1">小霧滴</button><button aria-pressed="false" aria-controls="fig2 note2">大霧滴</button></div>
+      <div class="frame" id="fig0"><svg class="figure" role="img" aria-label="霧滴從哪裡進入？" viewBox="0 0 640 238"><image href="../assets/spray-chamber.png" x="124" y="-12" width="365" height="260.7142857142857"/><path d="M85 129H191M376 25H453M363 217H441" class="lead"/><text x="107" y="112" >霧化器接頭</text><text x="518" y="32" >通往炬管</text><text x="498" y="226" >廢液出口</text></svg></div>
+      <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="隨氣流轉彎" viewBox="0 0 640 238"><path d="M47 96H210L306 50V6M47 142H210Q219 168 306 184V228M356 6V50L452 96V150Q443 171 336 184V228M306 51V89M306 133V142M356 142V133M356 89V51" class="metal" style="fill:none;stroke-width:6"/><path d="M306 89V133M356 89V133" class="axis"/><text x="439" y="26" >通往炬管</text><text x="407" y="222" >排出廢液</text><text x="116" y="76" >氣溶膠</text><path d="M52 116Q263 112 409 105C505 100 330 212 330 135V10l-8 12m8-12 8 12" class="jet"/><circle cx="101" cy="115" r="4" class="teal"/><circle cx="184" cy="113" r="4" class="teal"/><circle cx="240" cy="112" r="4" class="teal"/><circle cx="380" cy="106" r="4" class="teal"/><circle cx="409" cy="134" r="4" class="teal"/><circle cx="334" cy="149" r="4" class="teal"/><circle cx="330" cy="89" r="4" class="teal"/><circle cx="330" cy="51" r="4" class="teal"/></svg></div>
+      <div class="frame" id="fig2" hidden><svg class="figure" role="img" aria-label="撞上室壁後排出" viewBox="0 0 640 238"><path d="M47 96H210L306 50V6M47 142H210Q219 168 306 184V228M356 6V50L452 96V150Q443 171 336 184V228M306 51V89M306 133V142M356 142V133M356 89V51" class="metal" style="fill:none;stroke-width:6"/><path d="M306 89V133M356 89V133" class="axis"/><text x="439" y="26" >通往炬管</text><text x="407" y="222" >排出廢液</text><text x="116" y="76" >氣溶膠</text><path d="M53 115H443Q457 159 408 164L320 184V224l-8-8m8 8 8-8" class="ray"/><circle cx="109" cy="115" r="8" class="blue"/><circle cx="204" cy="115" r="8" class="blue"/><circle cx="289" cy="115" r="8" class="blue"/><circle cx="376" cy="115" r="8" class="blue"/><circle cx="439" cy="115" r="8" class="blue"/><circle cx="424" cy="160" r="8" class="blue"/><circle cx="364" cy="175" r="8" class="blue"/><circle cx="320" cy="211" r="8" class="blue"/></svg></div>
+      <p class="caption">流向圖為簡化示意，霧滴大小與路徑未按比例繪製。</p>
     </div>
-  </article>
-  <nav class="pager" aria-label="依分析順序瀏覽">
-    <a rel="prev" href="nebulizer.html">← 霧化器</a>
-    <a rel="next" href="plasma.html">電漿 →</a>
-  </nav>
-  <footer><a href="../references.html">參考資料</a></footer>
+    <div class="discussion">
+      <div aria-live="polite" aria-atomic="true">
+        <div id="note0"><h2>霧滴從哪裡進入？</h2><p>霧化器接在霧化室側面。霧滴隨氣流沿室壁切線方向進入，在室內旋轉。上方出口接炬管，下方出口排出廢液。</p></div>
+        <div id="note1" hidden><h2>隨氣流轉彎</h2><p>較小的霧滴容易隨著氣流改變方向，經中央出口離開霧化室，進入炬管。</p></div>
+        <div id="note2" hidden><h2>撞上室壁後排出</h2><p>較大的霧滴慣性較大，較難隨氣流轉彎，容易撞上室壁，聚集成液體後由底部排出。</p></div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <a rel="prev" href="nebulizer.html">← 霧化器</a><a rel="next" href="plasma.html">電漿 →</a>
+    <a href="../references.html">參考資料</a>
+  </footer>
 </main>
 </body>
 </html>

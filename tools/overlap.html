@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>質譜干擾的判讀 ｜ ICP-MS Explorer</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/lesson.css">
+  <script defer src="../js/lesson.js"></script>
+</head>
+<body>
+<main class="lesson module" id="overlap">
+  <header>
+    <a class="back return" href="interference.html">← 返回質譜干擾查詢</a>
+    <span>質譜干擾　／　延伸閱讀</span>
+  </header>
+  <div class="intro">
+    <h1>質譜干擾的判讀 <span lang="en">Mass spectral interferences</span></h1>
+    <p>當兩種離子的整數質荷比相同，一般四極柱難以將它們分開。此時測得的訊號可能同時來自待測離子與干擾離子。</p>
+  </div>
+  <div class="panel work">
+    <div class="viewer">
+      <div class="tabs" role="group" aria-label="選擇圖解"><button aria-pressed="true" aria-controls="fig0 note0">同重素</button><button aria-pressed="false" aria-controls="fig1 note1">多原子離子</button><button aria-pressed="false" aria-controls="fig2 note2">氧化物</button></div>
+      <div class="frame" id="fig0"><svg class="figure" role="img" aria-label="同重素干擾" viewBox="0 0 640 238"><rect x="22" y="25" width="187" height="75" rx="16" class="pale"/><rect x="22" y="132" width="187" height="75" rx="16" fill="#fff3d9" stroke="#e1b769"/><text x="116" y="72" class="chem">⁵⁸Ni⁺</text><text x="116" y="179" class="chem">⁵⁸Fe⁺</text><path d="M210 62H253L332 116H391l-10-7m10 7-10 7" class="jet"/><path d="M210 170H253L332 116" class="lost"/><text x="302" y="200" class="gold">質量數同為 58</text><path d="M421 41V183H600" class="lead"/><path d="M510 183V57" class="ray"/><text x="510" y="30" >重疊的訊號</text><text x="510" y="213" >m/z 58</text></svg></div>
+      <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="多原子離子干擾" viewBox="0 0 640 238"><rect x="22" y="25" width="187" height="75" rx="16" class="pale"/><rect x="22" y="132" width="187" height="75" rx="16" fill="#fff3d9" stroke="#e1b769"/><text x="116" y="72" class="chem">⁷⁵As⁺</text><text x="116" y="179" class="chem">⁴⁰Ar³⁵Cl⁺</text><path d="M210 62H253L332 116H391l-10-7m10 7-10 7" class="jet"/><path d="M210 170H253L332 116" class="lost"/><text x="302" y="200" class="gold">40 + 35 = 75</text><path d="M421 41V183H600" class="lead"/><path d="M510 183V57" class="ray"/><text x="510" y="30" >重疊的訊號</text><text x="510" y="213" >m/z 75</text></svg></div>
+      <div class="frame" id="fig2" hidden><svg class="figure" role="img" aria-label="氬與氧形成的離子" viewBox="0 0 640 238"><rect x="22" y="25" width="187" height="75" rx="16" class="pale"/><rect x="22" y="132" width="187" height="75" rx="16" fill="#fff3d9" stroke="#e1b769"/><text x="116" y="72" class="chem">⁵⁶Fe⁺</text><text x="116" y="179" class="chem">⁴⁰Ar¹⁶O⁺</text><path d="M210 62H253L332 116H391l-10-7m10 7-10 7" class="jet"/><path d="M210 170H253L332 116" class="lost"/><text x="302" y="200" class="gold">40 + 16 = 56</text><path d="M421 41V183H600" class="lead"/><path d="M510 183V57" class="ray"/><text x="510" y="30" >重疊的訊號</text><text x="510" y="213" >m/z 56</text></svg></div>
+      <p class="caption">譜峰僅表示訊號重疊，未顯示實際強度。</p>
+    </div>
+    <div class="discussion">
+      <div aria-live="polite" aria-atomic="true">
+        <div id="note0"><h2>同重素干擾</h2><p>鐵與鎳是不同元素，⁵⁸Fe 和 ⁵⁸Ni 的質量數都是 58。分析 ⁵⁸Ni⁺ 時，樣品中的 ⁵⁸Fe⁺ 也可能對 m/z 58 的訊號有貢獻。</p></div>
+        <div id="note1" hidden><h2>多原子離子干擾</h2><p>以砷為例，⁴⁰Ar 與 ³⁵Cl 形成的 ⁴⁰Ar³⁵Cl⁺，整數質荷比也是 75。若未區分這兩者，把全部訊號歸給 ⁷⁵As⁺，就可能高估砷的含量。</p></div>
+        <div id="note2" hidden><h2>氬與氧形成的離子</h2><p>⁴⁰Ar¹⁶O⁺ 與 ⁵⁶Fe⁺ 的訊號可能重疊。若改用另一個鐵同位素，仍須分別考量該同位素的天然豐度及可能的干擾。</p></div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <a rel="next" href="../index.html">返回首頁</a>
+    <a href="../references.html">參考資料</a>
+  </footer>
+</main>
+</body>
+</html>
