@@ -6,7 +6,9 @@
 
 | 要修改的內容 | 對應位置 |
 | --- | --- |
-| 首頁的七個步驟、工具入口、圖像出處 | `index.html` |
+| 首頁的七個步驟、工具入口 | `index.html` |
+| 全站共用參考資料與圖像出處 | `references.html` |
+| 霧化器剖面、噴嘴及白努利示範 | `components/nebulizer.html`、`css/nebulizer.css`、`js/nebulizer.js` |
 | 各部件簡介及相鄰頁面 | `components/` 下各自的 HTML |
 | 質譜模擬、元素週期表、干擾查詢表 | `tools/` 下三個建置中頁面 |
 | 部件圖片 | `assets/`，檔名對應部件頁 |

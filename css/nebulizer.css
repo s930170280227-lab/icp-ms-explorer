@@ -1,0 +1,104 @@
+.lesson {
+  width:min(94%,1100px);
+  padding:12px 0 18px;
+  font-size:17px;
+  line-height:1.75;
+}
+.lesson [hidden] {display:none}
+.lesson header {font-size:15px;padding:0}
+.lesson .back {margin-left:-14px}
+.intro {margin:16px 0 24px}
+.lesson h1 {line-height:1.4;font-size:clamp(26px,3vw,35px);margin:0 0 10px}
+.lesson h1 span,.lesson h3 span {display:inline-block;font:500 17px/1.4 "Segoe UI",sans-serif;color:var(--text);padding-left:8px}
+.lesson p {color:var(--text)}
+.lesson b {color:var(--dark)}
+.lesson h2,.lesson h3 {display:block;margin:0;font-size:21px;color:var(--dark);line-height:1.4}
+.lesson h2:before,.lesson h2:after {display:none}
+.panel {border:1px solid var(--edge);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.instrument {display:grid;grid-template-columns:minmax(0,1fr) minmax(308px,32%)}
+.viewer {display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:21px 20px 16px;background:linear-gradient(175deg,#f7fcfc,white 58%)}
+.tabs {display:flex;border:1px solid #cde6e3;border-radius:28px;padding:3px;background:#eef7f6}
+button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none;background:none;font-weight:600}
+.tabs button {min-width:80px;flex:1 0 auto;line-height:1.45;border-radius:24px;padding:9px 15px;transition:background .2s,color .2s}
+.tabs button:hover {background:#d9efec;color:var(--dark)}
+.tabs button[aria-pressed=true] {background:linear-gradient(175deg,#0a8b86,#066963);color:white;box-shadow:inset 0 2px 3px #ffffff44,0 1px 3px #04575821}
+.stage {display:grid;place-items:center;width:100%;max-width:632px;aspect-ratio:640/268;margin:14px 0}
+#photo {width:100%;height:auto;max-height:100%;object-fit:contain;position:absolute;inset:0}
+.stage {position:relative}
+.drawing {display:block;width:100%;height:auto;stroke:none;fill:none}
+.glass {stroke:#557992;stroke-width:1.7;fill:url(#glass)}
+.leaders {stroke:#62828e;stroke-width:1.5}
+.labels {fill:var(--ink);font-size:23px;font-weight:600}
+.jet,.stream {stroke-width:4.2}
+.jet {stroke:#00887d;stroke-dasharray:9 8;marker-end:url(#gasArrow)}
+.motion {stroke:#00887d;stroke-width:2.4;stroke-dasharray:3 14;animation:flow 1s linear infinite}
+.stream {stroke:#2462ae;marker-end:url(#waterArrow)}
+.spray {fill:#328acf}
+.spray circle {animation:mist 1.3s ease-out infinite}
+.drip {display:none}
+[data-state=drip] .drip {display:block}
+.instrument:not([data-state=mist]) :is(.mist,.spray),
+:is([data-state=drip],[data-state=off]) :is(.gas,.gas-fill),
+:is([data-state=air],[data-state=off]) .water {display:none}
+@keyframes flow {to{stroke-dashoffset:-34}}
+@keyframes mist {0%{transform:translateX(-4px);opacity:.3}45%{opacity:1}100%{transform:translateX(10px);opacity:.12}}
+@media (prefers-reduced-motion:reduce){.motion,.spray circle{animation:none}}
+#caption {font-size:15px;text-align:center;line-height:1.65}
+.controls {padding:23px;display:flex;flex-direction:column;background:#f6fbfa;border-left:1px solid var(--edge)}
+.control-title,.controls label,.venturi label,.bounds {display:flex;align-items:center;justify-content:space-between}
+#reset {color:var(--teal);padding:6px 8px;text-decoration:underline;text-underline-offset:4px}
+.mode {margin:14px 0 8px}
+.controls label {cursor:pointer;padding:10px 0;font-size:16px;font-weight:600}
+.controls label+label {border-top:1px solid #d9eae8}
+.controls label span:before {content:"";display:inline-block;vertical-align:middle;margin-right:9px;width:17px;border-top:3px solid #2462ae}
+.controls label+label span:before {border-top:3px dashed var(--teal)}
+.controls input {appearance:none;order:1;width:48px;height:26px;border-radius:16px;background:#738793;padding:3px;cursor:pointer;margin:0}
+.controls input:before {content:"";display:block;background:white;width:20px;height:20px;border-radius:100%;transition:margin .18s}
+.controls input:checked {background:var(--teal)}
+.controls input:checked:before {margin-left:22px}
+.feedback {margin-top:12px;padding:12px 15px;border:1px solid #cfeae5;border-radius:13px;background:white;min-height:135px}
+.feedback p {font-size:15px;line-height:1.6;margin-top:3px}
+.principle {margin:32px 0 0}
+.principle>h2 {font-size:clamp(21px,2.5vw,26px);border-left:4px solid var(--teal);padding-left:12px}
+.principle p {margin-top:10px}
+.venturi {display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center;padding:clamp(18px,3vw,34px);margin:22px 0 10px}
+.venturi p,details p {font-size:16px}
+.venturi label {font-size:16px;font-weight:600;margin-top:18px}
+output {font:700 21px Arial;color:var(--teal)}
+#area {width:100%;cursor:pointer;accent-color:var(--teal);height:26px;margin:5px 0 0;display:block}
+.bounds {color:var(--text);font-size:14px}
+.tube {text-align:center}
+.tube .assumption {font-size:14px;margin-top:12px}
+.metrics {display:grid;grid-template-columns:1fr 1fr;font-size:14px;color:var(--text)}
+.metrics div+div {border-left:1px solid var(--edge)}
+.metrics b {display:block;font-size:clamp(16px,1.75vw,21px);font-variant-numeric:tabular-nums}
+.lesson details {padding:0 4px}
+.lesson summary {font-weight:600;color:var(--dark);margin:0;padding:12px 0}
+.formula {text-align:center;font:italic 21px/1.6 Georgia,serif;padding:12px 0;color:var(--dark)}
+.takeaway {background:var(--ice);padding:17px 22px;border-radius:14px;margin:20px 0 24px;color:var(--text)}
+.lesson .pager {padding:0;font-size:16px}
+@media(max-width:820px){
+  .instrument,.venturi {grid-template-columns:minmax(0,1fr);gap:0}
+  .controls {border:0;border-top:1px solid var(--edge);padding:17px 20px}
+  .feedback {min-height:0}
+  .tube {margin-top:24px}
+  .lesson {font-size:16px}
+}
+@media(max-width:600px){
+  .lesson header {font-size:14px}
+  .intro {margin:9px 0 18px}
+  .lesson h1 span,.lesson h3 span {display:block;padding:2px 0;font-size:16px}
+  .viewer {padding:12px 5px}
+  #caption {text-align:left;padding:0 10px;font-size:14px}
+  .stage {margin:12px 0 4px}
+  .tabs button {font-size:14px;min-width:69px;padding:10px}
+  .controls {padding:14px}
+  .mode {margin:8px 0}
+  .feedback {margin-top:6px}
+  .venturi label {font-size:14px}
+  .formula {font-size:17px}
+  .metrics b {font-size:clamp(14px,4vw,17px)}
+  .takeaway {padding:15px}
+  .lesson .pager {font-size:15px}
+  .labels {font-size:24px}
+}

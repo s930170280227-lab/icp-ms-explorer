@@ -3,26 +3,152 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>霧化器 ｜ ICP-MS Explorer</title>
+  <title>同心式氣動霧化器 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/nebulizer.css">
+  <script src="../js/nebulizer.js" defer></script>
 </head>
 <body>
-<main class="sub">
-  <header><a class="back" href="../index.html"><span aria-hidden="true">←</span> 返回首頁</a><span>01 / 07</span></header>
-  <article>
-    <img src="../assets/nebulizer.png" width="588" height="420" alt="同心式氣動霧化器">
-    <div>
-      <span class="kicker">樣品導入</span>
-      <h1>同心式氣動霧化器</h1>
-      <span class="english" lang="en">Concentric nebulizer</span>
-      <p>液體沿中央細管流向尖端。周圍高速流動的氬氣把液體分散成大小不同的霧滴。</p>
-      <small>進階教學建置中</small>
+<main class="lesson">
+  <header>
+    <a class="back" href="../index.html">← 返回首頁</a>
+    <span>樣品導入　01 / 07</span>
+  </header>
+  <div class="intro">
+    <h1>同心式氣動霧化器 <span lang="en">Concentric nebulizer</span></h1>
+    <p>水樣沿中央毛細管（Capillary）前進，氬氣從外圈高速流出，在噴嘴把液體打散成霧滴。這些微小液滴懸浮在氣體中，形成氣膠（Aerosol）。</p>
+  </div>
+
+  <div class="instrument panel" id="instrument" data-state="mist">
+    <div class="viewer">
+      <div class="tabs" role="group" aria-label="霧化器視圖">
+        <button data-view="photo" aria-pressed="false">實物</button>
+        <button data-view="cut" aria-pressed="true">剖面</button>
+        <button data-view="tip" aria-pressed="false">噴嘴放大</button>
+      </div>
+      <div class="stage">
+        <img hidden id="photo" src="../assets/nebulizer.png" alt="同心式霧化器實物。左側細管送入水樣，氬氣從下方接頭進入，右端為噴嘴。">
+        <svg style="position:absolute;width:0;height:0;stroke:none" aria-hidden="true">
+          <defs>
+            <linearGradient id="glass" x2="0" y2="1">
+              <stop stop-color="#aec7d4"/><stop offset=".08" stop-color="#f9feff"/>
+              <stop offset=".4" stop-color="#e7f2f8"/><stop offset=".8" stop-color="#c8dce6"/><stop offset="1" stop-color="#90aabe"/>
+            </linearGradient>
+            <marker id="gasArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path fill="#00887d" d="M0 0 10 5 0 10Z"/></marker>
+            <marker id="waterArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path fill="#2462ae" d="M0 0 10 5 0 10Z"/></marker>
+          </defs>
+        </svg>
+        <svg id="cut" class="drawing" viewBox="0 0 640 268" role="img" aria-label="同心式霧化器剖面。水樣由左往右經過中央毛細管。氬氣從下方側管流入外圈，在尖端與水樣相遇。">
+          <g class="glass">
+            <path d="M121 110V57H302C373 57 424 82 506 91V98C424 91 373 70 302 70H135V110Z"/>
+            <path d="M121 130V183H197V232H210V170H135V130Z"/>
+            <path d="M248 232V183H302C373 183 424 158 506 149V142C424 149 373 170 302 170H235V232Z"/>
+            <path d="M24 103H501V111H24ZM24 129H501V137H24Z"/>
+          </g>
+          <g fill="#80dbcb" class="gas-fill">
+            <path d="M135 103V70H302C373 70 424 91 506 98V103Z"/>
+            <path d="M135 137H506V142C424 149 373 170 302 170H235V232H210V170H135Z"/>
+          </g>
+          <g class="gas">
+            <path class="jet" d="M163 86H287Q367 86 434 96" />
+            <path class="jet" d="M222 221V169Q222 154 241 154H287Q367 154 434 144"/>
+            <path class="motion" d="M150 86H287C369 86 421 97 504 100M222 221V169Q222 154 241 154H287C369 154 421 143 504 140"/>
+          </g>
+          <g class="water">
+            <path d="M24 111H502V129H24Z" fill="#b3d8ff"/>
+            <path class="stream" d="M34 120H152M179 120H309M336 120H479"/>
+          </g>
+          <g class="spray" transform="translate(505 120)"></g>
+          <path class="drip" fill="#459bd7" d="M502 120Q502 129 495 142A10 10 0 1 0 514 142Q506 126 502 120"/>
+          <g class="leaders"><path d="M60 99V72H80M249 213H270M351 114V35H332M504 86V46H522"/></g>
+          <g class="labels">
+            <text x="19" y="62" fill="#2462ae">水樣</text>
+            <text x="280" y="220" fill="#087d79">氬氣 Ar</text>
+            <text x="189" y="39">中央毛細管</text>
+            <text x="527" y="52">噴嘴</text>
+            <text x="541" y="224" class="mist">氣膠</text>
+          </g>
+        </svg>
+        <svg hidden id="tip" class="drawing" viewBox="0 0 640 268" role="img" aria-label="噴嘴縱剖面與正面。水樣走中央通道，氣體走外圍的環形空隙。">
+          <g class="glass">
+            <path d="M10 18Q130 18 265 78V98Q130 56 10 56ZM10 250Q130 250 265 190V170Q130 212 10 212Z"/>
+            <path d="M10 105H259V119H10ZM10 149H259V163H10Z"/>
+          </g>
+          <path class="gas-fill" fill="#80dbcb" d="M10 56Q130 56 265 98V105H10ZM10 212Q130 212 265 170V163H10Z"/>
+          <g class="gas">
+            <path class="jet" d="M37 80Q130 80 237 98M37 188Q130 188 237 170"/>
+            <path class="motion" d="M10 80Q130 80 266 102M10 188Q130 188 266 166"/>
+          </g>
+          <g class="water"><path fill="#b3d8ff" d="M10 119H259V149H10Z"/><path class="stream" d="M28 134H231"/></g>
+          <g class="spray" transform="translate(264 134) scale(1.34)"></g>
+          <path class="drip" fill="#459bd7" d="M259 133Q260 150 248 168A16 16 0 1 0 277 168Q264 145 259 133"/>
+          <g transform="translate(534 134)" class="glass">
+            <circle r="74"/><circle r="59" fill="white"/><circle r="59" class="gas-fill" fill="#b2ede3"/>
+            <circle r="34"/><circle r="23" fill="white"/><circle r="23" class="water" fill="#b3d8ff"/>
+          </g>
+          <g class="labels">
+            <text x="470" y="37">噴嘴正面</text>
+            <text x="534" y="142" class="water" fill="#2462ae" text-anchor="middle">水</text>
+            <text x="534" y="243" fill="#087d79" text-anchor="middle">外圈為氬氣通道</text>
+          </g>
+        </svg>
+      </div>
+      <p id="caption">藍色實線是水樣，綠色虛線是氬氣。點「噴嘴放大」可從正面看見兩條同心通道。</p>
     </div>
-  </article>
+    <div class="controls">
+      <div class="control-title"><h2>觀察霧化</h2><button id="reset">重設</button></div>
+      <div class="tabs mode" role="group" aria-label="送液方式">
+        <button data-mode="pump" aria-pressed="true">幫浦送液</button>
+        <button data-mode="free" aria-pressed="false">自吸送液</button>
+      </div>
+      <label><input id="water" type="checkbox" role="switch" checked><span>供應水樣</span></label>
+      <label><input id="gas" type="checkbox" role="switch" checked><span>通入氬氣</span></label>
+      <div class="feedback" role="status" aria-atomic="true">
+        <b id="state">形成氣膠</b>
+        <p id="result">蠕動幫浦送入水樣。高速氬氣在噴嘴處把水樣打散成大小不同的霧滴。</p>
+      </div>
+    </div>
+  </div>
+  <div class="principle" id="bernoulli">
+    <h2>沒有幫浦，水樣怎麼上來？</h2>
+    <p>在能自吸的霧化器中，氬氣流經噴嘴狹窄的環形空隙時加速，毛細管出口附近的靜壓降低。當樣品瓶液面和出口間的壓差足以克服液柱高度與流動阻力，水樣就會沿細管上升。</p>
+    <p><b>壓差幫助吸液，高速氣流使液體破碎。</b>用幫浦也能送液，但只有送液，無法產生同樣的細霧。</p>
+    <div class="panel venturi">
+      <div>
+        <h3>白努利定律 <span lang="en">Bernoulli’s principle</span></h3>
+        <p>試著把通道縮窄。流量固定時，窄處的流速增加，靜壓降低。這就是文氏效應（Venturi effect）。</p>
+        <label for="area">窄處截面積占入口的比例 <output id="percent" for="area">50%</output></label>
+        <input id="area" type="range" min="25" max="100" value="50" step="5">
+        <div class="bounds"><span>25%　較窄</span><span>與入口相同　100%</span></div>
+      </div>
+      <div class="tube">
+        <svg class="drawing" viewBox="0 0 480 145" role="img" aria-label="示意流道。從左邊入口流向中央窄處，再向右擴張。">
+          <defs><linearGradient id="fade"><stop stop-color="#e8f7f5"/><stop id="centre" offset=".5" stop-color="#94dfd1"/><stop offset="1" stop-color="#e8f7f5"/></linearGradient></defs>
+          <path id="lumen" fill="url(#fade)" d="M8 32H90C150 32 150 52 205 52H275C330 52 330 32 390 32H472V112H390C330 112 330 92 275 92H205C150 92 150 112 90 112H8Z"/>
+          <path id="walls" fill="none" stroke="#3e8992" stroke-width="3"/>
+          <path class="jet" d="M20 72H68M401 72H449"/>
+          <path class="jet" id="speed-arrow" d="M192 72H288"/>
+          <g font-size="19" text-anchor="middle" fill="#39576a"><text x="50" y="21">入口</text><text x="240" y="21">中央</text><text x="430" y="21">出口</text></g>
+        </svg>
+        <div class="metrics"><div>中央流速<b id="speed">入口的 2 倍</b></div><div>中央靜壓<b id="pressure">比入口低 3 Pa</b></div></div>
+        <p class="assumption">理想流道示例，假設入口動壓為 1 Pa。</p>
+      </div>
+    </div>
+    <details>
+      <summary>看懂公式與適用條件</summary>
+      <p>在等高、穩定、密度近似不變、忽略摩擦且沒有外加功的流動中，沿同一條流線可以寫成</p>
+      <div class="formula">A₁v₁ = A₂v₂　　 P + ½ρv² = 常數</div>
+      <p>A 是通道截面積，v 是流速，P 是靜壓，ρ 是密度。流量守恆說明面積減半時流速加倍。白努利定律則說明流速增加時靜壓如何改變。</p>
+      <p>動壓（½ρv²）與流速的平方成正比。當截面積縮到 50%，流速變成 2 倍，動壓就從 1 Pa 增加到 4 Pa。因為靜壓與動壓的總和不變，中央靜壓比入口低 3 Pa。</p>
+      <p>示意圖以通道高度代表截面積。實際噴嘴內的高速氬氣可能有明顯的密度變化，也有能量損失。這個簡化模型不能直接換算實機的吸液量或霧滴大小。</p>
+    </details>
+  </div>
+  <div class="takeaway"><b>霧滴接著去哪裡？</b> 這時水樣仍是液滴，還沒進入電漿。下一站是霧化室，它讓較小的液滴隨氣流繼續前進，並排出大部分較大的液滴。</div>
   <nav class="pager" aria-label="依分析順序瀏覽">
-    <span></span>
+    <a href="../index.html">返回首頁</a>
     <a rel="next" href="spray-chamber.html">霧化室 →</a>
   </nav>
+  <footer><a href="../references.html">參考資料</a></footer>
 </main>
 </body>
 </html>
