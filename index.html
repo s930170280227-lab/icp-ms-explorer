@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ICP-MS Explorer</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<main class="home">
+  <h1 class="sr">ICP-MS Explorer 儀器總覽</h1>
+  <div class="flow">
+    <section aria-label="樣品導入">
+      <h2>樣品導入</h2>
+      <a class="part" href="components/nebulizer.html">
+        <img src="assets/nebulizer.png" alt="" width="588" height="420">
+        <span class="num">01</span>
+        <strong>霧化器</strong>
+        <span class="hint">把液體分散成霧滴</span>
+      </a>
+      <a class="part" href="components/spray-chamber.html">
+        <img src="assets/spray-chamber.png" alt="" width="588" height="420">
+        <span class="num">02</span>
+        <strong>霧化室</strong>
+        <span class="hint">選出較小的霧滴</span>
+      </a>
+    </section>
+    <section aria-label="離子生成與傳輸">
+      <h2>離子生成與傳輸</h2>
+      <a class="part" href="components/plasma.html">
+        <img src="assets/plasma.png" alt="" width="588" height="420">
+        <span class="num">03</span>
+        <strong>電漿</strong>
+        <span class="hint">使樣品中的原子游離</span>
+      </a>
+      <a class="part" href="components/interface.html">
+        <img src="assets/interface.png" alt="" width="588" height="420">
+        <span class="num">04</span>
+        <strong>介面錐</strong>
+        <span class="hint">將離子引入真空區</span>
+      </a>
+      <a class="part" href="components/ion-lens.html">
+        <img src="assets/ion-lens.png" alt="" width="588" height="420">
+        <span class="num">05</span>
+        <strong>離子透鏡</strong>
+        <span class="hint">聚焦離子束</span>
+      </a>
+    </section>
+    <section aria-label="質量篩選與偵測">
+      <h2>質量篩選與偵測</h2>
+      <a class="part" href="components/quadrupole.html">
+        <img src="assets/quadrupole.png" alt="" width="588" height="420">
+        <span class="num">06</span>
+        <strong>四極桿</strong>
+        <span class="hint">依質荷比篩選離子</span>
+      </a>
+      <a class="part" href="components/detector.html">
+        <img src="assets/detector.png" alt="" width="588" height="420">
+        <span class="num">07</span>
+        <strong>偵測器</strong>
+        <span class="hint">將離子轉為電訊號</span>
+      </a>
+    </section>
+  </div>
+  <p class="guide">點選部件，查看構造與原理。</p>
+  <nav class="tools" aria-label="學習工具">
+    <a href="tools/spectrum.html"><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M2 28h5l3-9 3 9h4l3-23 3 23h4l2-13 3 13h3"/></svg>質譜模擬<span aria-hidden="true">↗</span></a>
+    <a href="tools/periodic-table.html"><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M3 30V5h6v11h18V5h6v25zM3 23h30M9 16v14m6-14v14m6-14v14m6-14v14"/></svg>元素週期表<span aria-hidden="true">↗</span></a>
+    <a href="tools/interference.html"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="15" cy="15" r="11"/><path d="m23 23 10 10"/></svg>干擾查詢表<span aria-hidden="true">↗</span></a>
+  </nav>
+  <details class="sources">
+    <summary>圖像來源</summary>
+    <p>霧化器、霧化室、介面錐照片取自 Glass Expansion <a target="_blank" rel="noopener" href="https://www.geicp.com/docs/ge-catalogue/Agilent-7700">ICP-MS 配件型錄</a>，第 33–35 頁。</p>
+    <p>電漿、離子透鏡、四極桿、偵測器節錄自 Howard E. Taylor（2001），<cite>Inductively Coupled Plasma-Mass Spectrometry: Practices and Techniques</cite>，圖 3.1、4.3、4.4、4.14。部分示意圖已調整方向，各部件未按實際比例排列。</p>
+  </details>
+</main>
+</body>
+</html>
