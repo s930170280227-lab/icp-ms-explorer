@@ -15,17 +15,6 @@ if (lodLink && search.get('view') === '5') {
   if (Number.isInteger(parentView) && parentView > 0) lodLink.search = '?from=' + parentView;
   location.replace(lodLink.href);
 }
-const standardsToggle = document.getElementById('standards-toggle');
-function showStandards(show) {
-  document.getElementById('ratio-curve').toggleAttribute('hidden', show);
-  document.getElementById('ratio-note').hidden = show;
-  document.getElementById('standards').hidden = !show;
-  document.getElementById('standards-note').hidden = !show;
-  standardsToggle.setAttribute('aria-expanded', String(show));
-  standardsToggle.textContent = show ? '返回內標法檢量線' : '如何選擇內標元素？';
-  setCalibrationReturn(show ? 4 : 1);
-}
-standardsToggle?.addEventListener('click', () => showStandards(standardsToggle.getAttribute('aria-expanded') !== 'true'));
 function setCalibrationReturn(tab) {
   const params = new URLSearchParams();
   if (Number.isInteger(parentView) && parentView > 0) params.set('from', parentView);
@@ -74,10 +63,7 @@ if(strength){
   drawPeaks();
 }
 function choose(index) {
-  if (lodLink) {
-    if (index === 1) showStandards(false);
-    else setCalibrationReturn(index);
-  }
+  if (lodLink) setCalibrationReturn(index);
   if(strength){
     const {ion,interferent,mass,query}=options[index].dataset;
     document.getElementById('ion0').textContent=ion;
@@ -156,10 +142,9 @@ const savedView = options.findIndex(button => button.dataset.viewId === search.g
 const requestedView = savedView >= 0 ? savedView : Number(search.get('view'));
 // Preserve links to the two former lens views and the later diagrams.
 const viewIndex = document.getElementById('ion-lens') && requestedView>=2 ? requestedView-1 : requestedView;
-if (standardsToggle && requestedView === 4) {
-  choose(1);
-  showStandards(true);
-} else if (options.length) choose(options[viewIndex] ? viewIndex : 0);
+// The former internal-standard element table is now part of the method.
+if (lodLink && requestedView === 4) choose(1);
+else if (options.length) choose(options[viewIndex] ? viewIndex : 0);
 
 const ignitionSteps = document.querySelectorAll('#ignition button');
 for (const step of ignitionSteps) {

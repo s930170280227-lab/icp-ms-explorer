@@ -26,7 +26,7 @@
   } else {
     const tab = Number(params.get('tab'));
     const target = new URLSearchParams();
-    if (Number.isInteger(tab) && tab > 0 && tab <= 4) target.set('view', tab);
+    if (Number.isInteger(tab) && tab > 0 && tab <= 4) target.set('view', tab === 4 ? 1 : tab);
     if (detectorTab) target.set('from', detectorTab);
     parent.search = target;
   }
