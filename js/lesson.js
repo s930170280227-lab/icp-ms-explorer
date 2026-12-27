@@ -10,7 +10,13 @@ if (back && parentView === 3 && ignitionStep > 0 && ignitionStep < 5) back.searc
 if(document.getElementById('sample-introduction') || document.getElementById('isotopes')) back.search=location.search;
 const related=document.querySelector('.related');
 // A concept page can be opened from a lesson that already has a parent view.
-const mzOrigin=document.getElementById('mz-origin');
+// Bookmarks to the former Fe/ArO example now open the resolution lesson.
+if(document.getElementById('mz') && search.get('view')==='2'){
+  const moved=new URLSearchParams(search);
+  moved.set('view','4');
+  location.replace('mass-scan.html?'+moved);
+}
+const mzOrigin=document.querySelector('#mz-origin, #mass-scan .return');
 if(mzOrigin){
   const origin=search.get('origin');
   if(['quadrupole','ionization','sector'].includes(origin)){
@@ -22,7 +28,7 @@ if(mzOrigin){
     params.delete('tab');
     mzOrigin.href=origin+'.html?'+params;
     mzOrigin.textContent='← 返回'+titles[origin];
-    document.getElementById('mz-home').hidden=false;
+    document.getElementById('mz-home')?.removeAttribute('hidden');
   }
 }
 if (document.getElementById('overlap')) {

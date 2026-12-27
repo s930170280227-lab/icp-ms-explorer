@@ -6,7 +6,7 @@
   <title>質荷比 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css">
   <link rel="stylesheet" href="../css/lesson.css?v=6876024">
-  <script defer src="../js/lesson.js"></script>
+  <script defer src="../js/lesson.js?v=resolution-2"></script>
 </head>
 <body>
 <main class="lesson module detail" id="mz">
@@ -20,7 +20,6 @@
       <div class="tabs" role="group" aria-label="質荷比與質譜峰">
         <button aria-pressed="true" aria-controls="iron1 note0">一價鐵離子</button>
         <button aria-pressed="false" aria-controls="iron2 note1">二價鐵離子</button>
-        <button aria-pressed="false" aria-controls="peaks56 note2">m/z 56 的干擾</button>
       </div>
       <div class="frame" id="iron1">
         <svg class="figure" viewBox="0 0 640 238" role="img" aria-label="質量數 56 的一價鐵離子，整數質荷比為 56。">
@@ -50,23 +49,6 @@
           <text x="298" y="226">28</text><text x="513" y="226">56</text><text x="599" y="226">m/z</text>
         </svg>
       </div>
-      <div class="frame" id="peaks56" hidden>
-        <svg class="figure" viewBox="0 0 640 238" role="img" aria-label="低解析度下，鐵離子與氬氧離子在 m/z 56 附近的訊號重疊成一個峰。高解析度下，兩個峰可以分開。">
-          <text x="174" y="26">低解析度</text>
-          <text x="478" y="26">高解析度</text>
-          <path class="lead" d="M49 52V188H304M351 52V188H606"/>
-          <text transform="translate(24 121) rotate(-90)" class="small">訊號強度</text>
-          <path class="ray" d="M103 187C159 187 139 90 175 90S191 187 247 187"/>
-          <text x="175" y="72" class="blue">⁵⁶Fe⁺、⁴⁰Ar¹⁶O⁺</text>
-          <text x="175" y="217">56</text>
-          <path class="jet" d="M388 187C405 187 404 166 413 166S421 187 438 187"/>
-          <path stroke="#b56012" stroke-width="3" d="M492 187C531 187 515 79 535 79S539 187 578 187"/>
-          <text x="413" y="146" class="teal">⁵⁶Fe⁺</text>
-          <text x="535" y="61" class="gold">⁴⁰Ar¹⁶O⁺</text>
-          <text x="413" y="217">55.935</text><text x="535" y="217">55.957</text>
-          <text x="300" y="217" class="small">m/z</text><text x="607" y="217" class="small">m/z</text>
-        </svg>
-      </div>
     </div>
     <div class="discussion" aria-live="polite">
       <div id="note0">
@@ -78,11 +60,6 @@
         <h2>為什麼峰移到 28？</h2>
         <p>⁵⁶Fe⁺ 再失去一個電子，就成為 ⁵⁶Fe²⁺。原子核沒有改變，質量數仍是 56，電荷數卻從 1 增加到 2。</p>
         <p>質荷比約為原來的一半，因此四極柱選擇 <b>m/z 28</b> 時，這些二價鐵離子也能通過。</p>
-      </div>
-      <div id="note2" hidden>
-        <h2>一個峰就代表一種離子嗎？</h2>
-        <p>⁵⁶Fe⁺ 和 ⁴⁰Ar¹⁶O⁺ 的質荷比很接近。一般四極柱在 <b>m/z 56</b> 量到的訊號，可能同時來自兩種離子。</p>
-        <p>若把全部訊號都算成鐵，就會高估鐵的濃度。解析度夠高時，才能從峰的位置分辨兩者。</p>
       </div>
     </div>
   </div>

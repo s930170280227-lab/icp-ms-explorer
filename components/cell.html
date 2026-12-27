@@ -25,6 +25,7 @@
       </div>
       <div class="frame">
         <svg class="figure" viewBox="0 0 660 246" role="group" aria-label="單四極柱儀器的離子路徑">
+          <defs><marker id="ion-tip-1" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M1 1L13 7L1 13Z" fill="var(--teal)" stroke="none"/></marker><marker id="other-tip-1" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M1 1L13 7L1 13Z" fill="#ba6716" stroke="none"/></marker></defs>
           <defs>
             <linearGradient id="exit-field">
               <stop stop-color="#cab8ed" stop-opacity="0"/>
@@ -37,7 +38,7 @@
           <text x="605" y="27">偵測器</text>
           <rect x="120" y="44" width="242" height="171" rx="14" class="chamber"/>
           <rect x="404" y="44" width="106" height="171" rx="12" class="pale"/>
-          <rect x="563" y="108" width="84" height="92" rx="14" fill="#f4f7fa" stroke="#9bafbe"/>
+          <rect x="563" y="96" width="84" height="116" rx="14" fill="#f4f7fa" stroke="#9bafbe"/>
           <path class="ray" d="M573 175H583C600 175 593 130 605 130S610 175 627 175H637"/>
           <g id="fig0" role="img" aria-label="入射離子由室內的離子導引器傳送至四極柱質量分析器，通過的離子到達偵測器。">
             <text x="241" y="78">離子導引器</text>
@@ -47,7 +48,7 @@
             <rect x="414" y="104" width="86" height="14" rx="5" fill="#9ed9cf" stroke="#64b9ae"/>
             <rect x="414" y="189" width="86" height="14" rx="5" fill="#9ed9cf" stroke="#64b9ae"/>
             <text x="56" y="161" class="teal">正離子</text>
-            <path class="jet" d="M98 154H556l-11-6m11 6-11 6"/>
+            <path class="jet" d="M98 154H551" marker-end="url(#ion-tip-1)"/>
             <g class="teal"><circle cx="154" cy="154" r="5"/><circle cx="241" cy="154" r="5"/><circle cx="328" cy="154" r="5"/><circle cx="457" cy="154" r="5"/></g>
           </g>
           <g id="fig1" hidden role="img" aria-label="未通入氣體時，砷離子及氬氯離子均可通過設定在質荷比 75 的四極柱。">
@@ -56,9 +57,9 @@
             <text class="chem teal" x="56" y="127">⁷⁵As⁺</text>
             <text class="chem gold" x="56" y="196">⁴⁰Ar³⁵Cl⁺</text>
             <text class="chem" x="457" y="162">m/z 75</text>
-            <path class="jet" d="M110 119H510Q530 119 555 147l-12-3m12 3-2-12"/>
-            <path class="lost" d="M110 188H510Q530 188 555 161"/>
-            <path class="tip-gold" d="M543 164L555 161L553 173"/>
+            <path class="jet" d="M110 119H551" marker-end="url(#ion-tip-1)"/>
+            <path class="lost" d="M110 188H551" marker-end="url(#other-tip-1)"/>
+
           </g>
           <g id="fig2" hidden role="img" aria-label="氬氯離子與氦原子碰撞後平均損失較多動能，較難通過電位較高的出口。">
             <path class="gas-band" d="M121 85V58Q121 45 134 45H348Q361 45 361 58V85Z"/>
@@ -67,9 +68,9 @@
             <text class="chem gold" x="56" y="196">⁴⁰Ar³⁵Cl⁺</text>
             <text class="chem" x="457" y="162">m/z 75</text>
             <rect x="344" y="90" width="58" height="121" fill="url(#exit-field)"/>
-            <path class="jet" d="M110 119H167L231 112L292 119H510Q530 119 555 151l-12-4m12 4-2-12"/>
-            <path class="lost" d="M110 188H147L184 176L222 193L261 176L301 191L332 186H350Q380 186 369 166L363 157"/>
-            <path class="tip-gold" d="M362 170L363 157L375 162"/>
+            <path class="jet" d="M110 119H167L231 112L292 119H551" marker-end="url(#ion-tip-1)"/>
+            <path class="lost" d="M110 188H147L184 176L222 193L261 176L301 191L332 186H350Q384 186 376 166L366 148" marker-end="url(#other-tip-1)"/>
+
             <g fill="#619ac3">
               <circle cx="167" cy="125" r="5"/><circle cx="231" cy="106" r="5"/><circle cx="292" cy="125" r="5"/>
               <circle cx="147" cy="194" r="5"/><circle cx="184" cy="170" r="5"/><circle cx="222" cy="199" r="5"/>
@@ -85,7 +86,8 @@
             <text class="chem teal" x="56" y="127">⁷⁵As⁺</text>
             <text class="chem gold" x="56" y="196">⁴⁰Ar³⁵Cl⁺</text>
             <text class="chem" x="457" y="162">m/z 91</text>
-            <path class="jet" d="M110 119H172l-10-6m10 6-10 6M310 119H510Q530 119 555 151l-12-4m12 4-2-12"/>
+            <path class="jet" d="M110 119H171" marker-end="url(#ion-tip-1)"/>
+            <path class="jet" d="M310 119H551" marker-end="url(#ion-tip-1)"/>
             <text x="241" y="127" class="chem teal">⁷⁵As¹⁶O⁺</text>
             <path class="lost" d="M110 188H190M292 188H367"/>
             <text x="241" y="195" class="gold">m/z 75</text>

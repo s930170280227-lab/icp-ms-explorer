@@ -65,30 +65,35 @@
       </div>
       <div class="frame" id="orthogonal" hidden>
         <svg class="figure" viewBox="0 0 640 264" role="img" aria-label="上方沿離子束方向加速，下方的脈衝電場垂直於入射離子束，將離子分批推入飛行管。">
+          <defs><marker id="ion-tip-2" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M1 1L13 7L1 13Z" fill="var(--teal)" stroke="none"/></marker><marker id="fly-tip-2" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M1 1L13 7L1 13Z" fill="#296cb1" stroke="none"/></marker></defs>
           <text x="80" y="32" class="teal">軸向加速</text>
           <text x="208" y="32">加速區</text><text x="410" y="32">飛行管</text><text x="582" y="32">偵測器</text>
           <rect x="163" y="49" width="90" height="55" rx="8" class="pale"/>
           <rect x="163" y="157" width="90" height="55" rx="8" class="pale"/>
           <text x="80" y="147" class="teal">正交加速</text>
           <path class="axis" d="M21 126H616"/>
-          <path class="jet" d="M25 76H191l-10-6m10 6-10 6M208 249V193l-6 10m6-10 6 10"/>
+          <path class="jet" d="M25 76H197" marker-end="url(#ion-tip-2)"/>
+          <path class="jet" d="M208 249V193" marker-end="url(#ion-tip-2)"/>
           <text x="115" y="246">入射離子束</text>
-          <path class="lead" d="M208 207H229V186"/>
-          <text x="266" y="234" class="blue">90°</text>
+          <path class="lead" d="M208 203H227V184"/>
+          <text x="260" y="237" class="blue">90°</text>
           <path class="metal" d="M568 47h24v59h-24zM568 155h24v59h-24z"/>
           <path class="lead" d="M323 50H547M323 102H547M323 158H547M323 210H547"/>
-          <path class="ray" d="M208 76H557l-10-6m10 6-10 6M208 184H557l-10-6m10 6-10 6"/>
+          <path class="ray" d="M208 76H556" marker-end="url(#fly-tip-2)"/>
+          <path class="ray" d="M208 184H556" marker-end="url(#fly-tip-2)"/>
           <path stroke="#296cb1" stroke-width="9" d="M278 62v28M303 62v28M278 170v28M303 170v28"/>
         </svg>
       </div>
       <div class="frame" id="reflectron" hidden>
         <svg class="figure" viewBox="0 0 640 264" role="img" aria-label="離子沿飛行管向右飛行，進入離子反射鏡後減速、折返，抵達左側的偵測器。">
+          <defs><marker id="ion-tip-3" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M1 1L13 7L1 13Z" fill="var(--teal)" stroke="none"/></marker></defs>
           <text x="67" y="43">離子束</text><text x="321" y="32">飛行管</text><text x="536" y="32">離子反射鏡</text>
           <path d="M126 53H442V221H126Z" fill="#f4f9fc" stroke="#9ec2d7"/>
           <path d="M442 53H610V221H442Z" fill="#f5f2fb"/>
           <path stroke="#957cb2" stroke-width="5" d="M451 54v25m0 116v25M467 54v25m0 116v25M483 54v25m0 116v25M499 54v25m0 116v25M515 54v25m0 116v25M531 54v25m0 116v25M547 54v25m0 116v25M563 54v25m0 116v25M579 54v25m0 116v25M595 54v25m0 116v25"/>
           <rect class="metal" x="94" y="159" width="20" height="69" rx="5"/>
-          <path class="jet" d="M25 91H443Q551 91 551 142T443 193H123l12-7m-12 7 12 7M337 84l12 7-12 7M337 186l-12 7 12 7"/>
+          <path class="jet" d="M25 91H320" marker-end="url(#ion-tip-3)"/>
+          <path class="jet" d="M321 91H443Q551 91 551 142T443 193H135" marker-end="url(#ion-tip-3)"/>
           <text x="71" y="148">偵測器</text>
           <text x="310" y="147" class="teal">離子折返</text>
         </svg>

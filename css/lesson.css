@@ -198,7 +198,6 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 :is(#cell,#tandem) .viewer {justify-content:space-between;gap:5px;padding-block:7px}
 :is(#cell,#tandem) .discussion {justify-content:center}
 :is(#cell,#tandem) .discussion p {line-height:1.55}
-:is(#cell,#tandem) .figure .tip-gold {stroke:#ba6716;stroke-width:3}
 :is(#cell,#tandem) .figure .gas {fill:#28638b;font-size:21px}
 :is(#cell,#tandem) .figure .chamber {fill:#f4f9fc;stroke:#9ec2d7}
 :is(#cell,#tandem) .figure .gas-band {fill:#daedf9}
