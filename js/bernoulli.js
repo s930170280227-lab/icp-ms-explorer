@@ -29,7 +29,7 @@ function updateTube() {
   const pressure = area === 100 ? '與入口相同' : '比入口低 ' + dropRatio + ' q₁';
   byId('speed').textContent = speed;
   byId('pressure').textContent = pressure;
-  byId('area').setAttribute('aria-valuetext', area+'%，流速'+speed+'，靜壓力'+pressure);
+  byId('area').setAttribute('aria-valuetext', area+'%，流速'+speed+'，靜壓'+pressure);
 }
 byId('area').addEventListener('input', updateTube);
 updateTube();

@@ -6,7 +6,7 @@
   <title>ICP-MS 能做什麼？ ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css">
   <link rel="stylesheet" href="../css/lesson.css?v=6876024">
-  <link rel="stylesheet" href="../css/intro.css?v=overview2">
+  <link rel="stylesheet" href="../css/intro.css?v=steps4">
   <script defer src="../js/lesson.js"></script>
   <script defer src="../js/intro.js?v=peaks4"></script>
 </head>
@@ -79,11 +79,11 @@
             </g>
           </g>
         </svg>
-        <div class="sequence" role="group" aria-label="選擇從樣品到質譜的步驟">
-          <button aria-pressed="true">1 導入</button>
+        <div class="sequence" role="group" aria-label="選擇從樣品導入到偵測的步驟">
+          <button aria-pressed="true">1 樣品導入</button>
           <button aria-pressed="false">2 游離</button>
           <button aria-pressed="false">3 篩選</button>
-          <button aria-pressed="false">4 質譜</button>
+          <button aria-pressed="false">4 偵測</button>
         </div>
       </div>
       <div id="scale" class="frame" hidden>
@@ -129,12 +129,12 @@
         <div hidden>
           <h2>四極柱如何篩選離子？</h2>
           <p>離子穿過介面錐進入真空區，再由離子透鏡導向四極柱。四極柱依<b>質荷比（m/z）</b>篩選離子。</p>
-          <p>¹⁴⁰Ce⁺ 的整數 m/z 為 140 ÷ 1 = 140。四極柱選定 m/z 140 時，¹⁴⁰Ce⁺ 就能通過，偵測器再將它轉成電訊號。</p>
+          <p>¹⁴⁰Ce⁺ 的整數 m/z 為 140 ÷ 1 = 140。四極柱選定 m/z 140 時，¹⁴⁰Ce⁺ 就能通過。</p>
           <a class="concept" href="mz.html?origin=intro&amp;step=3">什麼是質荷比（m/z）？</a>
         </div>
         <div id="spectrum-note" hidden>
-          <h2>怎麼看質譜圖？</h2>
-          <p>峰的位置代表質荷比，峰高表示相對訊號強度。點選各峰，查看對應的離子。</p>
+          <h2>從離子訊號到質譜圖</h2>
+          <p>偵測器將離子轉換成電訊號。峰的位置代表質荷比，峰高代表相對訊號強度。點選圖中的峰，查看對應的離子。</p>
           <div class="peak-info">
             <b id="ion"></b>
             <p id="explanation"></p>
@@ -144,8 +144,8 @@
       </div>
       <div id="sensitivity" hidden>
         <h2>ICP-MS 能測多低？</h2>
-        <p>有些元素在一公升水中只有<b>幾奈克</b>，ICP-MS 仍能偵測得到。實際能測多低，取決於元素和分析條件。</p>
-        <p>濃度越低，訊號就越難與空白區分。能可靠區分兩者的最低濃度，稱為<b>偵測極限（LOD）</b>。</p>
+        <p>即使每公升水中只有<b>幾奈克</b>的待測元素，ICP-MS 也可能偵測到。實際能測多低，取決於元素和分析條件。</p>
+        <p>濃度越低，訊號越接近空白溶液的背景訊號。能可靠區分兩者的最低濃度，稱為<b>偵測極限（LOD）</b>。</p>
         <a class="concept" href="detection-limit.html?origin=intro">偵測極限怎麼算？ →</a>
       </div>
     </div>

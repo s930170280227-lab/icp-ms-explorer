@@ -54,7 +54,7 @@
           <text x="392.5" y="188">110</text><text x="505" y="188">120</text>
           <text x="280" y="216">訊號（cps）</text>
         </svg>
-        <div class="legend"><span class="threshold">偵測門檻</span><span class="sample">樣品訊號</span></div>
+        <div class="legend"><span class="threshold">訊號門檻</span><span class="sample">樣品訊號</span></div>
       </div>
       <div class="frame" id="line-plot" hidden>
         <svg class="figure" viewBox="0 0 560 239" role="img" id="calibration-line">
@@ -76,11 +76,11 @@
     <div class="discussion">
       <div id="blank-note">
         <h2>背景訊號會上下波動</h2>
-        <p>反覆量測不含待測物的空白溶液，每秒計數（cps）仍有高有低。用<b>平均值</b>表示背景高低，用<b>標準差 s</b> 表示波動大小。</p>
+        <p>反覆量測不含待測物的空白溶液，每秒計數（cps）仍有高有低。<b>平均值</b>表示背景高低，<b>標準差 s</b> 表示波動大小。</p>
         <label for="noise">空白標準差 s <output id="noise-out" for="noise"></output></label>
         <input id="noise" type="range" min="1" max="6" step="0.5" value="3">
         <div class="ends"><span>1 cps</span><span>6 cps</span></div>
-        <p>這 24 次讀值的平均是 100 cps。標準差越大，就越難分辨微弱的樣品訊號。</p>
+        <p>空白訊號的波動越大，微弱的樣品訊號就越難辨認。</p>
       </div>
       <div id="curve-note" hidden>
         <h2>訊號要比背景高多少？</h2>
@@ -92,8 +92,8 @@
         <p id="verdict" role="status"></p>
       </div>
       <div id="line-note" hidden>
-        <h2>把訊號換算成濃度</h2>
-        <p>從訊號門檻扣掉空白平均值，得到所需的淨訊號 <b id="net-signal"></b>。再除以檢量線斜率 m。</p>
+        <h2>扣除空白後換算濃度</h2>
+        <p>淨訊號為 <b id="net-signal"></b>。除以檢量線斜率 m，即可估算偵測極限。</p>
         <label for="sigma">空白標準差 s <output id="sigma-out" for="sigma"></output></label>
         <input id="sigma" type="range" min="1" max="6" step="0.5" value="3">
         <label for="slope">檢量線斜率 m <output id="slope-out" for="slope"></output></label>

@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>白努利定理 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css">
-  <link rel="stylesheet" href="../css/nebulizer.css?v=6876024">
-  <script src="../js/bernoulli.js" defer></script>
+  <link rel="stylesheet" href="../css/nebulizer.css?v=review1">
+  <script src="../js/bernoulli.js?v=review1" defer></script>
 </head>
 <body>
 <main class="lesson">
   <header>
     <a class="back" href="nebulizer.html">← 返回霧化器</a>
-    <span>樣品導入　／　霧化器</span>
+    <a href="../index.html">首頁</a>
   </header>
   <div class="intro">
     <h1>白努利定理 <span lang="en">Bernoulli’s theorem</span></h1>
@@ -22,12 +22,12 @@
     <div class="experiment">
       <div id="explanation">
         <h2>為什麼管口附近的壓力會降低？</h2>
-        <p>當流體進入狹窄部分時，由於管道的截面積減少，流體必須加速以保持流量不變。隨著流速的增加，靜壓會下降。</p>
+        <p>流量不變時，管道越窄，流體就流得越快，靜壓也越低。</p>
       </div>
       <div id="equation" hidden>
         <h2>白努利方程式</h2>
         <p class="formula">P + ½ρv² = 常數</p>
-        <p>流量守恆時，A₁v₁ = A₂v₂。A 為截面積，P 為靜壓力，ρ 為流體密度，v 為流速。沿同一條流線，靜壓力與動壓力（½ρv²）的總和不變。</p>
+        <p>流量守恆時，A₁v₁ = A₂v₂。A 為截面積，P 為靜壓，ρ 為流體密度，v 為流速。沿同一條流線，靜壓與動壓（½ρv²）的總和不變。</p>
       </div>
       <button id="formula-toggle" aria-controls="equation" aria-expanded="false">查看公式</button>
     </div>
@@ -40,13 +40,13 @@
           <path class="jet" id="speed-arrow" d="M192 72H288"/>
           <g font-size="19" text-anchor="middle" fill="#39576a"><text x="50" y="21">入口</text><text x="240" y="21">中央</text><text x="430" y="21">出口</text></g>
         </svg>
-        <div class="metrics"><div>中央流速<b id="speed">入口的 2 倍</b></div><div>中央靜壓力<b id="pressure">比入口低 3 q₁</b></div></div>
-      <label for="area">中央截面積占入口的比例 <output id="percent" for="area">50%</output></label>
+        <div class="metrics"><div>中央流速<b id="speed">入口的 2 倍</b></div><div>中央靜壓<b id="pressure">比入口低 3 q₁</b></div></div>
+      <label for="area">中央與入口的截面積比 <output id="percent" for="area">50%</output></label>
       <input id="area" type="range" min="25" max="100" value="50" step="5">
     </div>
   </div>
-  <p class="assumption">假設等高、穩流、定密度且忽略摩擦。q₁ 代表入口動壓力（½ρv₁²）。自吸流量也受液面高度、黏度與管路影響。</p>
-  <footer><a class="next" href="../index.html">返回首頁</a><a href="../references.html#bernoulli">參考資料</a></footer>
+  <p class="assumption">假設等高、穩流、定密度且忽略摩擦。q₁ 代表入口動壓（½ρv₁²）。自吸流量也受液面高度、黏度與管路影響。</p>
+  <footer><a href="../references.html#bernoulli">參考資料</a></footer>
 </main>
 </body>
 </html>

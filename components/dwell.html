@@ -6,20 +6,20 @@
   <title>停留時間 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css">
   <link rel="stylesheet" href="../css/lesson.css?v=6876024">
-  <script defer src="../js/lesson.js"></script>
+  <script defer src="../js/lesson.js?v=review1"></script>
 </head>
 <body>
 <main class="lesson module detail" id="dwell-time">
   <header><a class="back return" href="detector.html">← 返回偵測器</a><a href="../index.html">首頁</a></header>
   <div class="intro">
     <h1>停留時間 <span lang="en">Dwell time</span></h1>
-    <p>四極柱依序選擇不同的質荷比。每次掃描時，儀器在一個量測點收集訊號的時間稱為停留時間，常以毫秒（millisecond, ms）表示。</p>
+    <p>四極柱依序選擇不同的質荷比。每次掃描時，儀器在單一量測點收集訊號的時間稱為停留時間，通常以毫秒（ms）表示。</p>
   </div>
   <div class="panel work">
     <div class="viewer">
       <div class="frame" id="time-plot">
         <svg class="figure" role="img" aria-label="一次掃描依序量測三個質荷比，色塊表示收集訊號的時段，間隙表示切換時間。" viewBox="0 0 640 238">
-          <text x="320" y="23">一次掃描（Sweep）</text>
+          <text x="320" y="23">一次掃描</text>
           <g id="windows"></g>
           <path class="lead" d="M29 156H611l-10-6m10 6-10 6"/>
           <text x="80" y="182">時間</text>
@@ -30,12 +30,11 @@
     </div>
     <div class="discussion">
       <div>
-        <h2>每個質荷比量了多久？</h2>
-        <p>每個質荷比只量一點時，停留時間乘以掃描次數，就是該點的總積分時間。</p>
-        <p>例如每次停留 50 毫秒，掃描 20 次，每個量測點便累積了 1 秒的訊號。</p>
+        <h2>如何計算總積分時間？</h2>
+        <p>每個質荷比只量測一點時，將停留時間乘以掃描次數，就得到該點的總積分時間。</p>
       </div>
       <div id="dwell-control" class="counter">
-        <label for="dwell">每次停留</label><input id="dwell" type="range" min="10" max="100" step="10" value="50"><output id="dwell-value" for="dwell"></output>
+        <label for="dwell">停留時間</label><input id="dwell" type="range" min="10" max="100" step="10" value="50"><output id="dwell-value" for="dwell"></output>
         <label for="sweeps">掃描次數</label><input id="sweeps" type="range" min="1" max="40" value="20"><output id="sweeps-value" for="sweeps"></output>
       </div>
     </div>

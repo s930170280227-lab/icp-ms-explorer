@@ -39,6 +39,7 @@
 #formula-toggle,.lesson .next {color:var(--teal);font-weight:600;padding:6px 2px}
 #formula-toggle:hover,.lesson .next:hover {color:var(--dark);text-decoration:underline;text-underline-offset:4px}
 .lesson footer {margin:4px 0 0}
+.lesson footer > a:only-child {margin-left:auto}
 .lesson .next {font-size:15px}
 .venturi {display:grid;grid-template-columns:46% 54%;align-items:center;background:linear-gradient(140deg,#f5fbfa,white)}
 .experiment,.tube {padding:16px clamp(20px,2.4vw,32px)}

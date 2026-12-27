@@ -105,14 +105,6 @@ function choose(index) {
     link.search=params;
   }
 
-  if (document.getElementById('spray-chamber')) {
-    document.querySelector('.caption').textContent = [
-      '氣溶膠從側面進入，較小的霧滴由上方出口離開。',
-      '小霧滴隨氬氣改變方向，經中央出口進入炬管。',
-      '大霧滴撞上室壁後，聚集成液體，由底部排出。',
-      '雙通式設計讓氣流通過霧化室兩次。'
-    ][index];
-  }
   if (document.getElementById('plasma')) {
     document.querySelector('.caption').hidden = !document.getElementById('fig4').hidden;
     document.querySelector('.caption').textContent = [
@@ -166,7 +158,9 @@ if (events) {
     const n = Number(events.value), ms = Number(document.getElementById('duration').value);
     document.getElementById('events-value').value = n;
     document.getElementById('time-value').value = ms + ' ms';
-    document.getElementById('rate').textContent = n + ' ÷ ' + (ms/1000) + ' = ' + Math.round(n*1000/ms) + ' cps';
+    const rate = n * 1000 / ms;
+    const sign = Number.isInteger(rate) ? ' = ' : ' ≈ ';
+    document.getElementById('rate').textContent = n + ' ÷ ' + (ms/1000) + sign + Math.round(rate) + ' cps';
     const d = Array.from({length:n},(_,i) => 'H' + (48 + i*550/n) + 'v-78h5v78').join('');
     document.getElementById('pulses').setAttribute('d','M32 158'+d+'H610');
     document.getElementById('end').textContent = ms + ' ms';
@@ -186,7 +180,7 @@ if (dwell) {
     document.getElementById('windows').innerHTML = ['A','B','C'].map((m,i)=>{
       const x = left + i*(width+18);
       return '<rect x="'+x+'" y="69" rx="5" width="'+width+'" height="70" fill="'+(i===0?'#087d79':'#9edbd2')+'"/>' +
-        '<text x="'+(x+width/2)+'" y="'+(width<32?57:111)+'" class="'+(width>=32 && i===0?'white':'')+'">'+(width >= 80 ? '質量 ' : '')+m+'</text>';
+        '<text x="'+(x+width/2)+'" y="'+(width<32?57:111)+'" class="'+(width>=32 && i===0?'white':'')+'">'+(width >= 80 ? 'm/z ' : '')+m+'</text>';
     }).join('');
     document.getElementById('dwell-total').textContent = '每個 m/z 的總積分時間　'+ms+' ms × '+n+' = '+ms*n/1000+' s';
   }

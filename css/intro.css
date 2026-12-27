@@ -53,5 +53,7 @@
 }
 @media(max-width:660px){
   #overview .tabs button {padding-inline:12px}
+  #journey .sequence button:first-child {flex:1.6}
+  #journey .sequence button {white-space:nowrap}
   .sequence button {min-height:42px}
 }
