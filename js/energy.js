@@ -13,26 +13,54 @@ function cell(raw){
   const shown=Number(value).toFixed(Math.min(2,value.split('.')[1]?.length||0));
   return '<td title="'+raw+'">'+raw.replace(value,shown)+'</td>';
 }
+const tables=$('energy-results');
 let page=0;
-function show(index,selected=-1,mass="",restore=false){
+function chooseRow(selected,mass='',restore=false){
+  const symbol=energies[selected]?.[0]||'';
+  for(const row of tables.querySelectorAll('tbody tr')){
+    const chosen=Number(row.dataset.index)===selected;
+    row.classList.toggle('chosen',chosen);
+    row.querySelector('button').setAttribute('aria-pressed',String(chosen));
+  }
+  $('find').value=symbol;
+  toolNav.set(symbol?mass+symbol:'',{range:symbol?0:page,restore});
+}
+tables.addEventListener('click',event=>{
+  const row=event.target.closest('tr[data-index]');
+  if(!row)return;
+  chooseRow(row.classList.contains('chosen')?-1:Number(row.dataset.index));
+  row.querySelector('button').focus({preventScroll:true});
+});
+tables.addEventListener('keydown',event=>{
+  if(event.altKey || event.ctrlKey || event.metaKey)return;
+  const row=event.target.closest('tr[data-index]');
+  const step={ArrowUp:-1,ArrowDown:1,ArrowLeft:-perColumn,ArrowRight:perColumn}[event.key];
+  if(!row || !step)return;
+  const index=Number(row.dataset.index),next=index+step;
+  if(Math.floor(next/perPage)!==page || !energies[next])return;
+  event.preventDefault();
+  chooseRow(next);
+  tables.querySelector('[data-index="'+next+'"] button').focus();
+});
+function show(index,selected=-1,mass='',restore=false){
   page=Math.max(0,Math.min(index,pages-1));
   $('error').hidden=true;
   document.querySelector('.panel').hidden=false;
-  $('find').value=energies[selected]?.[0]||'';
-  const selection=selected<0?'':mass+energies[selected][0];
-  toolNav.set(selection,{range:selected<0?page:0,restore});
   $('position').value=page;
   $('prior').disabled=page===0;
   $('more').disabled=page===pages-1;
-  $('energy-results').innerHTML=[0,1].map(column=>{
+  tables.innerHTML=[0,1].map(column=>{
     const start=page*perPage+column*perColumn;
     return '<table><thead><tr><th>原子序</th><th>元素</th><th>第一游離能</th><th>第二游離能</th></tr></thead><tbody>'+
       energies.slice(start,start+perColumn).map(([s,first,second],i)=>
-        '<tr'+(start+i===selected?' class="chosen"':'')+'><td>'+(start+i+1)+'</td><td><a href="periodic-table.html?q='+s+'">'+s+'</a></td>'+cell(first)+cell(second)+'</tr>'
+        '<tr data-index="'+(start+i)+'"><td>'+(start+i+1)+'</td><td><button type="button" aria-label="選取 '+s+'">'+s+'</button></td>'+cell(first)+cell(second)+'</tr>'
       ).join('')+'</tbody></table>';
   }).join('');
-  const chosen=document.querySelector('.chosen a');
-  if(chosen)chosen.href=$('periodic-link').href;
+  const notation=[];
+  if(tables.textContent.includes('['))notation.push('[ ] 依實驗資料估算');
+  if(tables.textContent.includes('('))notation.push('( ) 理論計算等非實驗值');
+  $('notation').textContent=notation.join('　');
+  chooseRow(selected,mass,restore);
 }
 function search(term,restore=false){
   const key=term.normalize('NFKC').trim();
@@ -44,9 +72,10 @@ function search(term,restore=false){
   const mass=parts?.[1]||'';
   const el=/^\d+$/.test(key)?elements[Number(key)-1]:byName(parts?.[2]||key);
   if(!el || el.z>energies.length || (mass&&!el.a[mass])){
+    $('find').value=term;
     $('error').hidden=false;
     document.querySelector('.panel').hidden=true;
-    if(el)toolNav.set(el.s,{restore});
+    toolNav.set(el?.s||'',{restore});
     return;
   }
   const i=el.z-1;
@@ -56,7 +85,8 @@ $('prior').onclick=()=>show(page-1);
 $('more').onclick=()=>show(page+1);
 $('position').onchange=()=>show(Number($('position').value));
 document.querySelector('form').onsubmit=e=>{e.preventDefault();search($('find').value)};
-$('find').oninput=()=>{
+$('find').oninput=event=>{
+  if(event.isComposing)return;
   const term=$('find').value;
   if(!term)show(0);
   else if(energies.some(([s])=>s===term))search(term);

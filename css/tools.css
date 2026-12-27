@@ -14,7 +14,7 @@
 .tool input {font:inherit;border:1px solid var(--edge);min-width:0;width:230px;border-radius:20px;padding:6px 14px;color:var(--ink)}
 .panel {border:1px solid var(--edge);box-shadow:var(--shadow);border-radius:18px;overflow:hidden}
 .table-layout {display:grid;grid-template-columns:minmax(0,1fr) clamp(245px,25%,302px)}
-.table-layout>div {padding:14px;display:flex;flex-direction:column;justify-content:center}
+.table-layout>div {padding:14px}
 #periodic {display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px}
 #periodic button {border-radius:5px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;padding:0;font:bold clamp(14px,1.36vw,19px)/1.1 Arial;height:clamp(28px,2.85vw,40px)}
 #periodic small {font:normal 10px/1 Arial;align-self:flex-start;background:none;padding:0 0 0 3px;border-radius:0;color:inherit}
@@ -53,7 +53,9 @@
  .tool aside {padding:8px 12px;gap:6px}
  .table-layout>div {padding:8px 10px}
  #periodic {gap:2px}
- #periodic button {height:clamp(28px,2.78vw,32px)}
+ /* Reserve room for the ten tin isotopes, regardless of the selection. */
+ .table-layout {min-height:326px}
+ #periodic button {height:32px}
  .key {margin-top:5px}
  .tool td,.tool th {padding:9px 12px}
 }
@@ -65,7 +67,12 @@
 #energy-results th:nth-child(1),#energy-results th:nth-child(2) {width:19%}
 #energy-results th:nth-child(3) {width:31%}
 #energy-results td:first-child {font-size:14px;color:var(--text)}
-#energy-results .chosen td {color:var(--dark);background:#d9f3ed;font-weight:700}
+#energy-results tbody tr {cursor:pointer}
+#energy-results tbody tr:not(.chosen):hover td {background:#eef8f8}
+#energy-results tbody tr.chosen td {color:var(--dark);background:#d9f3ed;font-weight:700}
+#energy-results td button {padding:0;background:none;color:var(--dark);font:600 16px/1.25 "Segoe UI",sans-serif;box-shadow:none;border-radius:4px;min-width:28px}
+#energy-results td button:focus-visible {outline-offset:1px}
+#energy-results .chosen button:focus-visible {outline:none}
 #energy .pages {padding:5px}
 #energy .pages button {padding-block:5px}
 #energy .tip {margin:0 0 6px}
@@ -92,21 +99,23 @@
 .ratios {display:grid;gap:1px}
 .tool aside:has(.ratios a:nth-child(9)) {gap:3px;padding-block:6px}
 .tool aside .ratios:has(a:nth-child(9)) a {line-height:1.35;padding-block:1px}
-.tool aside .ratios a {display:grid;grid-template-columns:44px minmax(26px,1fr) 73px 9px;align-items:center;gap:5px;padding:2px 4px;border-radius:6px;color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+.tool aside .ratios a {display:grid;grid-template-columns:44px minmax(26px,1fr) 73px;align-items:center;gap:5px;padding:2px 7px;border-radius:6px;color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
 .ratios a span:nth-child(3) {text-align:right}
-.tool aside .ratios a:hover,.tool aside .ratios a.highlight {background:#ddf4f0;color:var(--dark);text-decoration:none}
+.tool aside .ratios a:is(:hover,:focus-visible) {background:#e7f5f3;color:var(--dark);text-decoration:none}
+.tool aside .ratios a.highlight {background:#d4f1ec;color:var(--dark)}
 .ratios .bar {height:7px;border-radius:4px;background:#d3e5e8}
 .ratios i {display:block;height:100%;border-radius:inherit;background:#00847f}
+.ratios .peak i {background:#d58a20}
+.ratios .peak span:nth-child(3) {color:#914e06;font-weight:700}
 #selected {color:var(--text)}
 #interference .tip {display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}
-.shortcuts,.actions,.actions a {display:flex;align-items:center}
-.shortcuts {gap:5px;flex-wrap:wrap}
-.shortcuts button {padding:5px clamp(10px,1vw,14px);font-size:15px}
-.shortcuts button:not([aria-pressed=true]) {background:#edf5f7;color:#34536a}
-.actions a+a {margin-left:12px;border-left:1px solid var(--edge);padding-left:16px;gap:5px}
+.actions,.actions a {display:flex;align-items:center}
+#all {padding:5px 13px}
+#interference #guide {margin-left:0}
+.actions a {margin-left:12px;border-left:1px solid var(--edge);padding-left:16px;gap:5px}
 .actions svg {width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#interference tbody tr:is(:hover,:focus-within) {background:#f4fafb}
-#interference tbody tr:is(:hover,:focus-within) td:nth-child(2) {background:#daf4ee}
+#interference tbody tr:not(.target):is(:hover,:focus-within) {background:#f4fafb}
+#interference tbody tr:not(.target):is(:hover,:focus-within) td:nth-child(2) {background:#daf4ee}
 #interference td a.isobar {display:inline-block;color:#55438d;font-size:16px;font-weight:600}
 #interference td a.isobar:hover {background:#e9e2fb;text-decoration:none}
 #interference td a:focus-visible {outline-offset:0}
@@ -128,6 +137,10 @@
 #interference td:first-child {font-weight:600;color:var(--text)}
 #interference td:nth-child(2) {background:#f0faf8}
 #interference td:nth-child(3) {font-size:15px}
+#interference tbody tr.target td {background:#e3f6f2}
+#interference tbody tr.target td:nth-child(2) {background:#c6ede7}
+#interference tbody tr.target .formula {background:white}
+#interference tbody tr.target .software-group .formula {background:#f4effa}
 #interference td a {white-space:nowrap;font-size:18px;color:var(--dark);font-weight:700}
 .isobar {display:inline-block;white-space:nowrap;border-radius:6px;color:#55438d;background:#f2effa;padding:3px 6px;font-weight:600}
 .ions {display:flex;flex-wrap:wrap;gap:4px 5px;align-items:center}
@@ -138,7 +151,7 @@
 .tool footer a {flex-shrink:0}
 @media(min-width:941px) and (max-width:1240px) {
  .tool aside {gap:3px}
- .tool aside .ratios a {padding:1px 3px;line-height:1.45}
+ .tool aside .ratios a {padding:1px 6px;line-height:1.45}
  .tool .element b {font-size:29px}
  #interference td,#interference th {padding:4px 9px}
  #interference .formula {padding:3px 5px}

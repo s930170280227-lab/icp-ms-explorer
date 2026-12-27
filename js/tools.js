@@ -5,7 +5,7 @@ const lookup = !!$('interference');
 const params = new URLSearchParams(location.search);
 const iso = (s,m) => '<sup>'+m+'</sup>'+s;
 const abundance = e => Object.keys(e.a);
-const most = e => abundance(e).sort((a,b)=>e.a[b]-e.a[a])[0];
+const groupURL = (symbol,mass) => 'interference.html?q='+symbol+(mass?'&focus='+mass:'');
 const named = e => (common[e.s]?common[e.s]+'　':'')+'原子序 '+e.z;
 const button = (html,action) => {
   const b = document.createElement('button');
@@ -45,7 +45,7 @@ function grid() {
     b.style.gridArea = row+' / '+col;
     b.title = named(e);
     b.setAttribute('aria-label',e.s+' '+named(e));
-    if (!most(e)) b.className='missing';
+    if (!abundance(e).length) b.className='missing';
     $('periodic').append(b);
   }
   for(const [row,col,width,label] of [[6,3,1,'57–71'],[7,3,1,'89–103'],[8,1,3,'鑭系元素'],[9,1,3,'錒系元素']]) {
@@ -56,32 +56,43 @@ function grid() {
   }
 }
 function select(e,mass='',restore=false) {
-  const m=mass||most(e);
+  const masses=abundance(e);
+  const peak=Math.max(...Object.values(e.a));
   $('error').hidden=true;
   document.querySelector('.panel').hidden=false;
-  toolNav.set((mass||'')+e.s,{restore});
   $('find').value=e.s;
   $('symbol').textContent=e.s;
-  document.querySelector('.more-topic').search=$('periodic-link').search;
   $('name').textContent=named(e);
   const old=$('periodic').querySelector('[aria-pressed=true]');
   if(old){old.setAttribute('aria-pressed','false');old.tabIndex=-1}
   $('el-'+e.s).tabIndex=0;
   $('el-'+e.s).setAttribute('aria-pressed','true');
   $('isotopes').replaceChildren();
-  for(const a of abundance(e)){
+  for(const a of masses){
     const row=document.createElement('a');
-    row.href='interference.html?q='+a+e.s;
-    row.setAttribute('aria-label',a+e.s+'，天然豐度 '+e.a[a]+'%，查詢干擾');
-    if(m===a)row.className='highlight';
+    row.href=groupURL(e.s,a);
+    row.setAttribute('aria-label',a+e.s+'，天然豐度 '+e.a[a]+'%，查看 '+e.s+' 的干擾');
+    if(e.a[a]===peak)row.classList.add('peak');
+    if(mass===a)row.classList.add('highlight');
+    row.addEventListener('click',event=>{
+      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+      $('isotopes').querySelector('.highlight')?.classList.remove('highlight');
+      row.classList.add('highlight');
+      updateLinks(a,false);
+    });
     row.innerHTML='<span>'+iso(e.s,a)+'</span><span class="bar"><i style="width:'+e.a[a]+'%"></i></span>'+
-      '<span>'+e.a[a]+'%</span><span aria-hidden="true">›</span>';
+      '<span>'+e.a[a]+'%</span>';
     $('isotopes').append(row);
   }
-  $('selected').textContent=m?'同位素與天然豐度':'天然豐度　—';
-  $('to-query').hidden=!m;
+  $('selected').textContent=masses.length?'同位素與天然豐度':'天然豐度　—';
+  $('to-query').hidden=!masses.length;
   $('to-query').textContent='查詢 '+e.s+' 的干擾 →';
-  $('to-query').search='?q='+e.s;
+  $('to-query').href=groupURL(e.s);
+  function updateLinks(a,resume){
+    toolNav.set((a||'')+e.s,{restore:resume});
+    document.querySelector('.more-topic').search=$('periodic-link').search;
+  }
+  updateLinks(mass,restore);
 }
 function ion(formula){
   const atoms=formula.match(/\d+[A-Z][a-z]?/g);
@@ -113,7 +124,7 @@ function coverHeight() {
   return 683;
 }
 let reflowResults;
-function results(e,m,initialPage=0,restore=false) {
+function results(e,m,initialPage=0,restore=false,focus='') {
   const rows=[];
   const masses=m?[m]:e?abundance(e):[...new Set(elements.flatMap(abundance))].sort((a,b)=>+a-+b);
   for (const a of masses) {
@@ -121,18 +132,17 @@ function results(e,m,initialPage=0,restore=false) {
     const targets=e?[e]:atoms.length?atoms:[null];
     const poly=(polyatomic[a]||'').split(' ').filter(Boolean);
     for(const el of targets){
-      const same=atoms.filter(other=>other!==el).map(other=>'<a class="isobar" href="?q='+a+other.s+'" aria-label="查詢 '+a+other.s+' 的干擾">'+iso(other.s,a)+'⁺</a>');
+      const same=atoms.filter(other=>other!==el).map(other=>'<a class="isobar" href="'+groupURL(other.s,a)+'" aria-label="查詢 '+a+other.s+' 的干擾">'+iso(other.s,a)+'⁺</a>');
       const label=el?'<a href="periodic-table.html?q='+a+el.s+'" aria-label="在元素週期表查看 '+a+el.s+'">'+iso(el.s,a)+'⁺</a>':'—';
       const percent=el?el.a[a]+'%':'—';
+      const mark=e && !m && focus===a?' class="target"':'';
       rows.push({mass:a,selection:el?a+el.s:'',html:
-        '<tr><td>'+a+'</td><td>'+label+'</td><td>'+percent+'</td><td>'+(same.join(' ')||'—')+
+        '<tr'+mark+'><td>'+a+'</td><td>'+label+'</td><td>'+percent+'</td><td>'+(same.join(' ')||'—')+
         '</td><td><div class="ions">'+(candidateList(poly)||'—')+'</div></td></tr>'});
     }
   }
   const activeKey=(m||'')+(e?.s||'')||'all';
-  for(const shortcut of document.querySelectorAll('[data-query]')){
-    shortcut.setAttribute('aria-pressed',String(shortcut.dataset.query===activeKey));
-  }
+  const target=e && !m && focus ? rows.find(r=>r.mass===focus) : null;
   const host=$('result-table'), controls=$('position').parentElement;
   const main=document.querySelector('main');
   if (!rows.length) rows.push({mass:'',html:'<tr><td>—</td><td>'+e.s+'</td><td>—</td><td>—</td><td>—</td></tr>'});
@@ -141,7 +151,11 @@ function results(e,m,initialPage=0,restore=false) {
   const height=el=>el.getBoundingClientRect().height;
   let sheets=[],page=0;
   function paint(){
-    toolNav.set(e?activeKey:sheets[page][0].selection,{key:activeKey,page,restore});
+    const marked=target && sheets[page].includes(target);
+    let selection=e?activeKey:'';
+    if(marked)selection=target.selection;
+    else if(m && rows.length===1)selection=rows[0].selection;
+    toolNav.set(selection,{key:activeKey,page,restore});
     const guide=new URLSearchParams($('query-link').search);
     if(['75','75As','As'].includes(activeKey))guide.set('view',1);
     if(['56','56Fe','Fe'].includes(activeKey))guide.set('view',2);
@@ -153,7 +167,9 @@ function results(e,m,initialPage=0,restore=false) {
     $('more').disabled=page+1===sheets.length;
   }
   function layout(){
-    const anchor=sheets[page]?.[0];
+    // Locate the isotope after measuring rows, including after a width change.
+    const visible=sheets[page];
+    const anchor=target && (!visible || visible.includes(target))?target:visible?.[0];
     host.style.minHeight='';
     controls.hidden=true;
     body.innerHTML=rows.map(r=>r.html).join('');
@@ -190,9 +206,7 @@ function results(e,m,initialPage=0,restore=false) {
   layout();
 }
 if(lookup) {
-  for(const shortcut of document.querySelectorAll('[data-query]')){
-    shortcut.onclick=()=>searchElements(shortcut.dataset.query);
-  }
+  $('all').onclick=()=>searchElements('all');
   let width=document.documentElement.clientWidth;
   window.addEventListener('resize',()=>{
     const next=document.documentElement.clientWidth;
@@ -201,7 +215,7 @@ if(lookup) {
     if($('error').hidden)reflowResults?.();
   });
 }
-function searchElements(value,start=0,restore=false) {
+function searchElements(value,start=0,restore=false,focus='') {
   if(lookup && value.trim().toLowerCase()==='all'){
     $('find').value='';
     $('error').hidden=true;
@@ -217,7 +231,7 @@ function searchElements(value,start=0,restore=false) {
   let el=name?byName(name):null, m=num?String(+num):null;
   if(!name&&!lookup&&m){el=elements[+m-1];m=null}
   if(!parts || (name&&!el) || (!el&&(!lookup||!m||+m<1||+m>294)) || (el&&m&&!el.a[m])){
-    if(lookup)document.querySelectorAll('[data-query]').forEach(b=>b.setAttribute('aria-pressed','false'));
+    $('find').value=value;
     $('error').hidden=false;
     $('error').textContent=lookup?'查無相符的離子':'查無相符的元素';
     document.querySelector('.tool .panel').hidden=true;
@@ -226,7 +240,7 @@ function searchElements(value,start=0,restore=false) {
   document.querySelector('.tool .panel').hidden=false;
   $('error').hidden=true;
   $('find').value=(m||'')+(el?.s||'');
-  if(lookup)results(el,m,start,restore);
+  if(lookup)results(el,m,start,restore,focus);
   else select(el,m,restore);
 }
 if(periodic)grid();
@@ -244,5 +258,4 @@ $('find').oninput=event=>{
     if(!$('symbol').textContent)select(byName('Fe'));
   }else if(elements.some(e=>e.s===term))searchElements(term);
 };
-searchElements(params.get('q')||'Fe',Number(params.get('page')),true);
-if(lookup && !params.has('q'))$('find').value='';
+searchElements(params.get('q')||(lookup?'all':'Fe'),Number(params.get('page')),true,params.get('focus'));

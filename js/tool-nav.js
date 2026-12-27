@@ -27,7 +27,7 @@ const toolNav = (() => {
   }
   document.addEventListener('click',event=>{
     if(event.target.closest('a'))remember();
-  },true);
+  });
   find.addEventListener('focus',()=>find.select());
   find.addEventListener('keydown',event=>{
     if(event.key==='Escape'){
@@ -45,7 +45,10 @@ const toolNav = (() => {
   });
   function set(selection,{key='',page=0,range=0,restore=false}={}){
     const resume=restore && (!incoming||selection===incoming) && /^(all|\d{1,3}|\d{0,3}[A-Z][a-z]?)$/.test(saved);
-    const term=key||(resume?saved:selection);
+    const isotope=selection.match(/^(\d+)([A-Z][a-z]?)$/);
+    const grouping=current===periodic && isotope;
+    const term=key||(resume?saved:grouping?isotope[2]:selection);
+    const focus=isotope && term===isotope[2]?isotope[1]:'';
     const rememberedRange=Number(params.get('range'));
     const energyRange=range||(restore && Number.isInteger(rememberedRange) && rememberedRange>0?rememberedRange:0);
     const index=resume && Number.isInteger(savedPage) && savedPage>0?savedPage:page;
@@ -54,9 +57,11 @@ const toolNav = (() => {
       const q=link===query?term:selection;
       if(q)args.set('q',q);
       if(link===query){
+        if(focus)args.set('focus',focus);
         if(index)args.set('page',index);
       }else{
-        if(term && (term!==selection || index))args.set('backQuery',term);
+        // Keep exact isotope searches distinct from links to the whole element.
+        if(term && (term!==selection || index || (isotope && (current===query || resume))))args.set('backQuery',term);
         if(index)args.set('backPage',index);
       }
       if(energyRange){
