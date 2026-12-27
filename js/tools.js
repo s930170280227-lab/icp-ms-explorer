@@ -86,10 +86,18 @@ function select(e,mass='',restore=false) {
   }
   $('selected').textContent=masses.length?'同位素與天然豐度':'天然豐度　—';
   $('to-query').hidden=!masses.length;
-  $('to-query').textContent='查詢 '+e.s+' 的干擾 →';
+  $('to-query').setAttribute('aria-label','查詢 '+e.s+' 的干擾');
+  $('to-energy').hidden=!energies.some(([symbol])=>symbol===e.s);
+  $('to-energy').setAttribute('aria-label','查詢 '+e.s+' 的游離能');
   $('to-query').href=groupURL(e.s);
   function updateLinks(a,resume){
-    toolNav.set((a||'')+e.s,{restore:resume});
+    const selection=(a||'')+e.s;
+    toolNav.set(selection,{restore:resume});
+    // The element link always selects a row, even after browsing an energy range.
+    const energy=new URLSearchParams($('see-energy').search);
+    energy.delete('range');
+    energy.set('q',selection);
+    $('to-energy').search=energy;
     document.querySelector('.more-topic').search=$('periodic-link').search;
   }
   updateLinks(mass,restore);

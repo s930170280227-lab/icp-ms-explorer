@@ -25,6 +25,9 @@
 .element {gap:12px}
 .element b {font:bold 36px Arial;color:var(--dark)}
 .element span {font-size:15px}
+.element-links {display:flex;align-items:center;gap:clamp(12px,1.3vw,20px)}
+.element-links a {white-space:nowrap}
+.element-links a:not([hidden])+a {padding-left:clamp(12px,1.3vw,20px);border-left:1px solid var(--edge)}
 .tool aside a,.tool td a {display:block;color:var(--teal);font-weight:600;font-size:15px}
 .tool aside a:hover,.tool td a:hover {text-decoration:underline;text-underline-offset:3px}
 .tool sup,.tool sub {line-height:0;font-size:.74em}
@@ -76,6 +79,8 @@
 #energy .pages {padding:5px}
 #energy .pages button {padding-block:5px}
 #energy .tip {margin:0 0 6px}
+#notation {display:flex;flex-wrap:wrap;column-gap:22px}
+#notation b {color:var(--ink);margin-right:3px}
 @media(max-width:1240px){#energy-results th,#energy-results td {font-size:15px;height:31px}}
 @media(max-width:940px){
  .tool header,.head {flex-wrap:wrap;gap:8px}

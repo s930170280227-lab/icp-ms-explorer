@@ -56,10 +56,6 @@ function show(index,selected=-1,mass='',restore=false){
         '<tr data-index="'+(start+i)+'"><td>'+(start+i+1)+'</td><td><button type="button" aria-label="選取 '+s+'">'+s+'</button></td>'+cell(first)+cell(second)+'</tr>'
       ).join('')+'</tbody></table>';
   }).join('');
-  const notation=[];
-  if(tables.textContent.includes('['))notation.push('[ ] 依實驗資料估算');
-  if(tables.textContent.includes('('))notation.push('( ) 理論計算等非實驗值');
-  $('notation').textContent=notation.join('　');
   chooseRow(selected,mass,restore);
 }
 function search(term,restore=false){
