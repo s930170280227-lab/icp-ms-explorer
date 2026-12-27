@@ -50,6 +50,7 @@
   function updateBlank(s) {
     readout(noise, s + ' cps');
     readout(sigma, s + ' cps');
+    set('band-label', '平均值 ± s（' + (mean - s) + '–' + (mean + s) + ' cps）');
     attr('spread', 'y', 106 - 6.5 * s);
     attr('spread', 'height', 13 * s);
     const coords = points.map(({x, z, dot}) => {
@@ -70,7 +71,8 @@
     const cutX = 280 + 11.25 * (threshold - mean);
     path('cut', 'M' + cutX + ' 30V166');
     set('cut-label', '門檻 ' + threshold + ' cps');
-    set('cut-formula', '100 + 3 × ' + s + ' = ' + threshold + ' cps');
+    set('cut-formula', mean + ' + 3 × ' + s + ' = ' + threshold + ' cps');
+    set('net-signal', threshold + ' − ' + mean + ' = ' + 3 * s + ' cps');
   }
 
   function updateSignal() {
@@ -101,7 +103,7 @@
     attr('crossing', 'cy', y(3 * s));
     attr('dl-label', 'x', x(dl) + 36);
     attr('dl-label', 'y', y(3 * s) + 15);
-    set('dl-result', 'LOD ≈ ' + (3 * s) + ' ÷ ' + number(m) + ' ≈ ' + label);
+    set('dl-result', (3 * s) + ' ÷ ' + number(m) + ' ≈ ' + label);
     describe('calibration-line', '淨訊號 ' + 3 * s + ' cps 除以斜率 ' + number(m) + '，偵測極限約為 ' + label + '。');
   }
 
@@ -120,6 +122,20 @@
     signal.value = signal.defaultValue;
     updateSpread(noise.defaultValue);
   }
+  const tabs = [...document.querySelectorAll('.tabs button')];
+  const advance = byId('advance');
+  function updateNext() {
+    const index = tabs.findIndex(tab => tab.getAttribute('aria-pressed') === 'true');
+    advance.textContent = ['算訊號門檻 →', '換算成濃度 →', '回到背景波動'][index];
+    advance.onclick = () => {
+      const next = tabs[(index + 1) % tabs.length];
+      next.click();
+      next.focus({preventScroll:true});
+      next.scrollIntoView({block:'nearest'});
+    };
+  }
+  for (const tab of tabs) tab.addEventListener('click', updateNext);
+  updateNext();
   byId('reset').addEventListener('click', reset);
   reset();
 })();

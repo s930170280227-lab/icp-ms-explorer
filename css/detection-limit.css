@@ -1,5 +1,5 @@
 #detection-limit .viewer {justify-content:flex-start;gap:6px}
-#detection-limit .intro b,.formula {white-space:nowrap}
+#detection-limit .intro b,#net-signal {white-space:nowrap}
 #detection-limit .work {min-height:clamp(310px,30vw,348px)}
 #detection-limit .frame {margin-block:auto;max-width:550px}
 #detection-limit .discussion {padding:14px clamp(16px,2vw,26px)}
@@ -20,15 +20,19 @@
 #detection-limit output {padding:1px 8px;background:#d9f2ee;border-radius:7px}
 #signal {--slider:#296cb1}
 #detection-limit #signal-out {color:#255b92;background:#e1edfc}
-.result {margin-top:10px;padding:8px 6px;border-radius:10px;background:#dcf2ed;color:var(--dark);font:600 clamp(16px,1.5vw,19px)/1.4 "Segoe UI",sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+.result {margin-top:7px;padding:6px;border-radius:10px;background:#dcf2ed;color:var(--dark);font:600 clamp(16px,1.5vw,19px)/1.4 "Segoe UI",sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+.result span {display:block;font-size:14px;font-weight:500}
 #curve-note .result {background:#ffeed9;color:#8c4909}
 #curve-note #verdict {color:#255b92;font-weight:600}
-#reset {color:var(--dark);background:white;border:1px solid var(--edge);border-radius:12px;padding:7px 12px}
-#reset {background:var(--ice);font-size:14px}
+#detection-limit footer {gap:10px}
+#advance,#reset {color:var(--dark);background:var(--ice);border:1px solid var(--edge);border-radius:10px;padding:7px 12px;font-size:14px}
+#advance {background:var(--teal);color:white;border-color:var(--teal)}
 #reset:hover {background:#d5efeb}
+#advance:hover {background:var(--dark)}
 #detection-limit .tabs button {padding-inline:clamp(12px,2.1vw,28px)}
 #detection-limit .discussion label {margin-top:9px}
 @media(min-width:821px) and (max-width:1100px){
+  #detection-limit .discussion label {margin-top:5px}
   #detection-limit .viewer {padding:6px 10px;gap:5px}
   #detection-limit .discussion {font-size:15px;padding:10px 14px}
   #detection-limit .discussion p,#detection-limit label {margin-top:6px}
@@ -38,6 +42,8 @@
   #detection-limit .discussion {padding:15px}
 }
 @media(max-width:540px){
+  #detection-limit footer {gap:5px}
+  #advance,#reset {padding:7px 8px}
   #detection-limit .tabs {width:98%;max-width:355px}
   #detection-limit .tabs button {padding:6px 4px}
   #detection-limit .figure text {font-size:20px}
