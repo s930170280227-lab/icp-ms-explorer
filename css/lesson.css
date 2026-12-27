@@ -94,7 +94,8 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 #calibration .figure .small {font-size:17px}
 #sample-introduction .viewer,#calibration .viewer,#mass-scan .viewer {justify-content:flex-start;gap:6px}
 #sample-introduction .frame,#calibration .frame,#mass-scan .frame {margin-block:auto}
-#mass-scan .work,#sector .work,#mz .work {min-height:clamp(280px,26vw,336px)}
+#mass-scan .work,#sector .work {min-height:clamp(280px,26vw,336px)}
+#mz .work {min-height:clamp(280px,calc(26vw + 4px),336px)}
 #calibration :is(th,td) {padding-block:5px}
 #calibration .discussion p,#mass-scan .discussion p {line-height:1.53}
 #calibration .discussion,#mass-scan .discussion {padding-block:12px}
@@ -142,6 +143,12 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 #sector .frame,#mz .frame {max-width:100%;min-height:0}
 #sector .figure text,#mz .figure text {font-size:19px}
 #mz .figure .chem {font-size:26px}
+#mz .viewer {justify-content:flex-start}
+#mz .frame {margin-block:auto}
+#mz .discussion {padding-block:12px}
+#mz :is(th,td) {text-align:center;padding-block:10px}
+#mz tbody :is(th,td) {font:600 clamp(17px,1.6vw,21px)/1.4 "Segoe UI",sans-serif}
+#mz tbody td:last-child {color:var(--dark)}
 
 .lesson .discussion h2 span[lang="en"] {display:inline-block;font:500 clamp(16px,1.35vw,18px)/1.35 "Segoe UI",sans-serif;color:var(--text)}
 .lesson .discussion p {text-wrap:pretty}

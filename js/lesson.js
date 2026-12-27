@@ -19,8 +19,8 @@ if(document.getElementById('mz') && search.get('view')==='2'){
 const mzOrigin=document.querySelector('#mz-origin, #mass-scan .return');
 if(mzOrigin){
   const origin=search.get('origin');
-  if(['quadrupole','ionization','sector'].includes(origin)){
-    const titles={quadrupole:'四極柱',ionization:'游離能與質荷比',sector:'扇形磁場質量分析器'};
+  const titles={plasma:'電漿',quadrupole:'四極柱',ionization:'游離能與二價離子',sector:'扇形磁場質量分析器',tof:'飛行時間式質量分析器'};
+  if(Object.hasOwn(titles,origin)){
     const params=new URLSearchParams(search);
     params.delete('origin');
     params.delete('view');
@@ -67,13 +67,12 @@ function choose(index) {
       document.getElementById(id).toggleAttribute('hidden',index !== n);
     }
   });
+  const activeStep = index===ignitionView
+    ? [...document.querySelectorAll('#ignition button')].findIndex(b=>b.getAttribute('aria-pressed')==='true') : -1;
   for(const more of document.querySelectorAll('.extend, .more-topic')) {
     if (more.pathname.endsWith('/ionization-energy.html')) continue;
     const state=new URLSearchParams({from:index});
-    if (document.getElementById('plasma') && index===ignitionView) {
-      const current = [...document.querySelectorAll('#ignition button')].findIndex(b=>b.getAttribute('aria-pressed')==='true');
-      if (current>0) state.set('step',current);
-    }
+    if(activeStep>0)state.set('step',activeStep);
     more.search=state;
   }
   const stages=document.getElementById('stages');
@@ -90,19 +89,18 @@ function choose(index) {
     const pulses=options[index].getAttribute('aria-controls').includes('count-control');
     document.querySelector('.caption').textContent=pulses?'無感時間（dead time）內，偵測器無法分辨下一個脈衝。':'';
   }
-  for(const link of document.querySelectorAll('.mz-link')){
+  for(const link of document.querySelectorAll('.mz-link, .topics a[href*="mz.html"]')){
     const params=new URLSearchParams(location.search);
     params.delete('view');
     for(const [key,val] of new URL(link.href).searchParams) params.set(key,val);
     params.set('tab',index);
+    if(document.getElementById('plasma')){
+      params.delete('step');
+      if(activeStep>0)params.set('step',activeStep);
+    }
     link.search=params;
   }
 
-  if (document.getElementById('ionization')) {
-    document.querySelector('.caption').textContent=[
-      '','質量數相同時，二價正離子的質荷比為一價正離子的一半。',''
-    ][index];
-  }
   if (document.getElementById('spray-chamber')) {
     document.querySelector('.caption').textContent = [
       '氣溶膠從側面進入，較小的霧滴由上方出口離開。',

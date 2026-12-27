@@ -3,7 +3,13 @@ const time = document.getElementById('flight-time');
 const tracks = [...document.querySelectorAll('#flight [data-arrival]')];
 const cursor = document.getElementById('time-cursor');
 const total = document.getElementById('arrivals');
+const savedTime = new URLSearchParams(location.search).get('time');
+if (savedTime !== null && /^\d{1,3}$/.test(savedTime)) time.value = savedTime;
 function showFlight() {
+  const concept = document.querySelector('.mz-link');
+  const params = new URLSearchParams(concept.search);
+  params.set('time', time.value);
+  concept.search = params;
   const t = Number(time.value);
   let arrived = 0;
   for (const group of tracks) {

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>游離能與質荷比 ｜ ICP-MS Explorer</title>
+  <title>游離能與二價離子 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css">
   <link rel="stylesheet" href="../css/lesson.css?v=6876024">
-  <script defer src="../js/lesson.js"></script>
+  <script defer src="../js/lesson.js?v=mz-23"></script>
 </head>
 <body>
 <main class="lesson module" id="ionization">
@@ -15,15 +15,15 @@
     <span>電漿　／　延伸閱讀</span>
   </header>
   <div class="intro">
-    <h1>游離能與質荷比 <span lang="en">Ionization energy and mass-to-charge ratio</span></h1>
+    <h1>游離能與二價離子 <span lang="en">Ionization energy and doubly charged ions</span></h1>
     <p><b>游離能</b>是使基態的氣態原子或離子失去一個電子所需的最低能量，常以電子伏特（electronvolt, eV）表示。</p>
-    <p>將離子質量以原子質量單位（u）表示，再除以電荷數的絕對值，就得到<a class="mz-link" href="mz.html?origin=ionization">質荷比（m/z）</a>。</p>
+    <p>一價正離子再失去一個電子，就形成<b>二價正離子</b>。它的<a class="mz-link" href="mz.html?origin=ionization">質荷比（m/z）</a>約為原來的一半。</p>
   </div>
   <div class="panel work">
     <div class="viewer">
       <div class="tabs" role="group" aria-label="選擇圖解"><button aria-pressed="true" aria-controls="fig0 note0">第一次游離</button><button aria-pressed="false" aria-controls="fig1 note1">第二次游離</button><button aria-pressed="false" aria-controls="fig2 note2">二價離子干擾</button></div>
-      <div class="frame" id="fig0"><svg class="figure" role="img" aria-label="從原子移去一個電子" viewBox="0 0 640 238"><text x="320" y="38" class="gold">第一游離能　7.90 eV</text><circle cx="124" cy="120" r="55" class="pale"/><text x="124" y="130" class="chem">⁵⁶Fe</text><path d="M214 120H305l-12-9m12 9-12 9" class="jet"/><circle cx="390" cy="120" r="55" class="pale"/><text x="390" y="130" class="chem">⁵⁶Fe⁺</text><text x="490" y="130" class="chem">+</text><circle cx="555" cy="120" r="21" class="blue"/><text x="555" y="127" class="white">e⁻</text><text x="124" y="213" >中性原子</text><text x="390" y="213" class="teal">m/z 56</text><text x="554" y="213" >電子</text></svg></div>
-      <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="從一價正離子再移去一個電子" viewBox="0 0 640 238"><text x="320" y="38" class="gold">第二游離能　16.20 eV</text><circle cx="124" cy="120" r="55" class="pale"/><text x="124" y="130" class="chem">⁵⁶Fe⁺</text><path d="M214 120H305l-12-9m12 9-12 9" class="jet"/><circle cx="390" cy="120" r="55" class="pale"/><text x="390" y="130" class="chem">⁵⁶Fe²⁺</text><text x="490" y="130" class="chem">+</text><circle cx="555" cy="120" r="21" class="blue"/><text x="555" y="127" class="white">e⁻</text><text x="124" y="213" >一價正離子</text><text x="390" y="213" class="teal">m/z 28</text><text x="554" y="213" >電子</text></svg></div>
+      <div class="frame" id="fig0"><svg class="figure" role="img" aria-label="從原子移去一個電子" viewBox="0 0 640 238"><text x="320" y="38" class="gold">第一游離能　7.90 eV</text><circle cx="124" cy="120" r="55" class="pale"/><text x="124" y="130" class="chem">⁵⁶Fe</text><path d="M214 120H305l-12-9m12 9-12 9" class="jet"/><circle cx="390" cy="120" r="55" class="pale"/><text x="390" y="130" class="chem">⁵⁶Fe⁺</text><text x="490" y="130" class="chem">+</text><circle cx="555" cy="120" r="21" class="blue"/><text x="555" y="127" class="white">e⁻</text><text x="124" y="213" >中性原子</text><text x="390" y="213" class="teal">一價正離子</text><text x="554" y="213" >電子</text></svg></div>
+      <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="從一價正離子再移去一個電子" viewBox="0 0 640 238"><text x="320" y="38" class="gold">第二游離能　16.20 eV</text><circle cx="124" cy="120" r="55" class="pale"/><text x="124" y="130" class="chem">⁵⁶Fe⁺</text><path d="M214 120H305l-12-9m12 9-12 9" class="jet"/><circle cx="390" cy="120" r="55" class="pale"/><text x="390" y="130" class="chem">⁵⁶Fe²⁺</text><text x="490" y="130" class="chem">+</text><circle cx="555" cy="120" r="21" class="blue"/><text x="555" y="127" class="white">e⁻</text><text x="124" y="213" >一價正離子</text><text x="390" y="213" class="teal">二價正離子</text><text x="554" y="213" >電子</text></svg></div>
       <div class="frame" id="fig2" hidden>
         <svg class="figure" viewBox="0 0 640 238" role="img" aria-label="砷離子與二價釹離子的整數質荷比都是 75。一般四極柱量到的總訊號是兩者的訊號相加。">
           <defs>
@@ -47,12 +47,11 @@
           <text x="93" y="222">m/z 75</text><text x="320" y="222">m/z 75</text><text x="547" y="222">m/z 75</text>
         </svg>
       </div>
-      <p class="caption">質量數相同時，二價正離子的質荷比為一價正離子的一半。</p>
     </div>
     <div class="discussion">
       <div aria-live="polite" aria-atomic="true">
-        <div id="note0"><h2>第一次游離</h2><p>⁵⁶Fe 原子失去一個電子，形成一價正離子 ⁵⁶Fe⁺。質量數仍為 56，電荷數為 1，因此訊號出現在 m/z 56 附近。</p></div>
-        <div id="note1" hidden><h2>為什麼要減少二次游離？</h2><p>⁵⁶Fe⁺ 再失去一個電子，成為 ⁵⁶Fe²⁺。質量數仍為 56，電荷數變成 2，因此訊號出現在 m/z 28 附近。形成二價離子的比例越高，測量一價離子時的靈敏度就越低。</p></div>
+        <div id="note0"><h2>第一次游離</h2><p>從中性原子移走第一個電子所需的最低能量稱為第一游離能。鐵的第一游離能約為 7.90 eV。</p><p>各元素的電子組態不同，第一游離能也不同。游離能愈高，移走電子所需的能量就愈多。</p></div>
+        <div id="note1" hidden><h2>為什麼要減少二次游離？</h2><p>鐵的第二游離能約為 16.20 eV。這是從基態的一價氣態鐵離子移走一個電子所需的最低能量。</p><p>形成二價離子的比例愈高，可供量測的一價離子就愈少，靈敏度也會降低。</p></div>
         <div id="note2" hidden><h2>為什麼砷的測值會偏高？</h2><p>⁷⁵As⁺ 帶一個正電荷，¹⁵⁰Nd²⁺ 則是二價離子（doubly charged ion）。兩者都能通過設定在 m/z 75 的四極柱。</p><p>偵測器量到的是兩者的總訊號。若全數歸給砷，釹的訊號也會算進去，使砷的測值偏高。</p></div>
       </div>
     </div>
