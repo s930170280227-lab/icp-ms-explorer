@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>從訊號到濃度 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css">
-  <link rel="stylesheet" href="../css/lesson.css?v=dl-1">
-  <script defer src="../js/lesson.js?v=calibration-3"></script>
+  <link rel="stylesheet" href="../css/lesson.css?v=calibration-4">
+  <script defer src="../js/lesson.js?v=calibration-4"></script>
 </head>
 <body>
 <main class="lesson module detail" id="calibration">
@@ -17,14 +17,12 @@
       <div class="tabs" role="group" aria-label="從訊號到濃度">
         <button aria-pressed="true" aria-controls="fig0 note0">外標法</button>
         <button aria-pressed="false" aria-controls="internal note1">內標法</button>
-        <button aria-pressed="false" aria-controls="fig1 standards-note" data-view-id="4">內標元素</button>
         <button aria-pressed="false" aria-controls="additions addition-note" data-view-id="2">標準添加法</button>
         <button aria-pressed="false" aria-controls="copper isotope-note" data-view-id="3">同位素稀釋法</button>
-        <button aria-pressed="false" aria-controls="fig2 note2">偵測極限</button>
       </div>
       <div class="frame" id="fig0"><svg class="figure" role="img" aria-label="橫軸為標準溶液濃度，縱軸為每秒計數。" viewBox="0 0 640 244"><path class="lead" d="M63 27V188H613"/><text x="334" y="237" class="">濃度（µg/L）</text><text transform="translate(21 108) rotate(-90)" class="small">每秒計數</text><path class="jet" d="M64 185L602 31"/><text x="65" y="207" class="small">0</text><text x="44" y="192" class="small">0</text><text x="199" y="207" class="small">0.2</text><text x="44" y="153" class="small">200</text><text x="333" y="207" class="small">0.4</text><text x="44" y="114" class="small">400</text><text x="467" y="207" class="small">0.6</text><text x="44" y="75" class="small">600</text><text x="601" y="207" class="small">0.8</text><text x="44" y="36" class="small">800</text><circle cx="140" cy="168" r="5" class="blue"/><circle cx="220" cy="145" r="5" class="blue"/><circle cx="292" cy="128" r="5" class="blue"/><circle cx="393" cy="89" r="5" class="blue"/><circle cx="574" cy="39" r="5" class="blue"/></svg></div>
       <div class="frame" id="internal" hidden>
-        <svg class="figure" viewBox="0 0 640 244" role="img" aria-label="火焰光譜法以鋰為內標準。鈉與鋰訊號比為 0.0463，對應鈉濃度 3.55 ppm。">
+        <svg id="ratio-curve" class="figure" viewBox="0 0 640 244" role="img" aria-label="火焰光譜法以鋰為內標準。鈉與鋰訊號比為 0.0463，對應鈉濃度 3.55 ppm。">
           <path class="lead" d="M96 19V189H610"/>
           <text transform="translate(29 104) rotate(-90)" class="small">鈉與鋰的訊號比</text>
           <text x="331" y="238" class="small">鈉濃度（ppm）</text>
@@ -39,6 +37,14 @@
           <path class="lost" d="M96 130H273V189"/><circle class="gold" cx="273" cy="130" r="6"/>
           <text class="gold" x="158" y="117">0.0463</text><text class="gold" x="273" y="213">3.55</text>
         </svg>
+        <table id="standards" hidden>
+          <tr><th scope="col">內標元素</th><th scope="col">可用同位素</th></tr>
+          <tr><th scope="row">鍺（Ge）</th><td>⁷²Ge、⁷⁴Ge</td></tr>
+          <tr><th scope="row">銦（In）</th><td>¹¹³In、¹¹⁵In</td></tr>
+          <tr><th scope="row">銠（Rh）</th><td>¹⁰³Rh</td></tr>
+          <tr><th scope="row">鈧（Sc）</th><td>⁴⁵Sc</td></tr>
+          <tr><th scope="row">釔（Y）</th><td>⁸⁹Y</td></tr>
+        </table>
       </div>
       <div class="frame" id="additions" hidden>
         <svg class="figure" viewBox="0 0 640 244" role="img" aria-label="鐵標準液添加體積為 0 至 20 毫升，吸光度檢量線向左外推，橫軸截距為負 6.314 毫升。">
@@ -81,28 +87,23 @@
           <text x="320" y="238" class="small">⁶⁵Cu／⁶³Cu　同位素比值</text>
         </svg>
       </div>
-      <div class="frame" id="fig1" hidden><table><tr><th scope="col">內標準元素</th><th scope="col">可用同位素</th></tr><tr><th scope="row">鍺（Ge）</th><td>⁷²Ge、⁷⁴Ge</td></tr><tr><th scope="row">銦（In）</th><td>¹¹³In、¹¹⁵In</td></tr><tr><th scope="row">銠（Rh）</th><td>¹⁰³Rh</td></tr><tr><th scope="row">鈧（Sc）</th><td>⁴⁵Sc</td></tr><tr><th scope="row">釔（Y）</th><td>⁸⁹Y</td></tr></table></div>
-      <div class="frame" id="fig2" hidden>
-        <table>
-          <tr><th scope="col">由空白換算偵測極限</th><th scope="col">計算示例</th></tr>
-          <tr><th scope="row">空白標準差 s</th><td>3 cps</td></tr>
-          <tr><th scope="row">檢量線斜率 m</th><td>1,400 cps/(µg/L)</td></tr>
-          <tr><th scope="row">所需淨訊號 3s</th><td>9 cps</td></tr>
-          <tr><th scope="row">偵測極限 LOD ≈ 3s / m</th><td>約 0.00643 µg/L</td></tr>
-        </table>
-      </div>
     </div>
     <div class="discussion" aria-live="polite">
       <div id="note0"><h2>外標法 <span lang="en">External standard calibration</span></h2><p>將標準溶液與樣品分開配製。量測各標準溶液的訊號，以濃度 x 為橫軸、訊號 y 為縱軸，建立檢量線（calibration curve）。</p><p>若檢量線為 y = mx + b，從樣品訊號扣除截距 b，再除以斜率 m，即得濃度。圖中每秒約 400 次計數對應約 0.4 µg/L。</p></div>
-      <div id="note1" hidden><h2>內標法 <span lang="en">Internal standard method</span></h2><p>在空白溶液、標準溶液和樣品中加入內標準，使其濃度相同。待測元素和內標準的訊號若按相同比例變化，比值就不變。</p><p>以火焰光譜法測鈉為例，鋰是內標準。鈉、鋰訊號比為 4.4 ÷ 95 ≈ 0.0463，對應的鈉濃度約為 3.55 ppm。</p></div>
+      <div id="note1" hidden>
+        <h2>內標法 <span lang="en">Internal standard method</span></h2>
+        <div id="ratio-note">
+          <p>在空白溶液、標準溶液和樣品中加入內標準，使其最終濃度相同。待測元素與內標準的訊號若按相同比例變化，兩者的比值就不變。</p>
+          <p>以火焰光譜法測鈉為例，鋰是內標準。鈉與鋰的訊號比為 4.4 ÷ 95 ≈ 0.0463，對應的鈉濃度約為 3.55 ppm。</p>
+        </div>
+        <div id="standards-note" hidden>
+          <p>在 ICP-MS 分析中，選擇樣品中含量可忽略、沒有明顯質譜干擾，且能反映待測元素訊號變化的同位素作為內標準。</p>
+          <p>分析多種元素時，可依待測離子的質荷比範圍選用不同的內標元素。</p>
+        </div>
+        <button type="button" id="standards-toggle" aria-expanded="false" aria-controls="standards standards-note">如何選擇內標元素？</button>
+      </div>
       <div id="addition-note" hidden><h2>標準添加法 <span lang="en">Standard additions</span></h2><p>以比色法測鐵，各取 10.00 mL 水樣，分別加入 0、5、10、15、20 mL 的 11.1 ppm 鐵標準液，顯色後定容至 50.00 mL。外推至吸光度為零，得 −6.314 mL。原樣濃度為 11.1 × 6.314 ÷ 10.00 ≈ 7.01 ppm。</p><p>在線性範圍內，各份基質效應相同時可補償靈敏度變化。空白或重疊離子的額外訊號仍須另行扣除。</p></div>
       <div id="isotope-note" hidden><h2>同位素稀釋法 <span lang="en">Isotope dilution</span></h2><p>加入已知量、富含 ⁶⁵Cu 的標準品，充分混合並達到平衡後，⁶⁵Cu／⁶³Cu 由約 0.45 增至 1。原樣中銅的莫耳數約為添加量的 2.62 倍，除以取樣體積即得莫耳濃度。</p><p>量測時須排除兩個峰的干擾，並依方法校正質量歧視（mass bias）。</p></div>
-      <div id="standards-note" hidden><h2>如何選擇內標準？</h2><p>選用樣品中含量可忽略、沒有明顯質譜干擾，又能反映待測元素訊號變化的同位素。</p><p>分析多種元素時，可依待測離子的質荷比範圍選用不同的內標準。</p></div>
-      <div id="note2" hidden>
-        <h2>多低的濃度能與空白區分？</h2>
-        <p>空白訊號會波動。這裡取空白標準差的 3 倍作為淨訊號門檻，再除以檢量線斜率，估算偵測極限（LOD）。</p>
-        <p>空白波動越小，或相同濃度產生的訊號越強，就越容易辨認低濃度的待測物。</p>
-      </div>
     </div>
   </div>
   <footer><a class="concept dl-demo" href="detection-limit.html">偵測極限怎麼算？</a><a href="../references.html#calibration">參考資料</a></footer>

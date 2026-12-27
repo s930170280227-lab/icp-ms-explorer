@@ -9,12 +9,28 @@ if (back && Number.isInteger(parentView) && parentView > 0) back.search = '?view
 if (back && parentView === 3 && ignitionStep > 0 && ignitionStep < 5) back.search += '&step='+ignitionStep;
 if(document.getElementById('sample-introduction') || document.getElementById('isotopes')) back.search=location.search;
 const related=document.querySelector('.related');
-if (parentView > 0 && Number.isInteger(parentView)) {
-  for (const link of document.querySelectorAll('.dl-demo')) {
-    const params = new URLSearchParams(link.search);
-    params.set('from', parentView);
-    link.search = params;
-  }
+const lodLink = document.querySelector('#calibration .dl-demo');
+if (lodLink && search.get('view') === '5') {
+  // Old bookmarks to the removed LOD tab now open the interactive lesson.
+  if (Number.isInteger(parentView) && parentView > 0) lodLink.search = '?from=' + parentView;
+  location.replace(lodLink.href);
+}
+const standardsToggle = document.getElementById('standards-toggle');
+function showStandards(show) {
+  document.getElementById('ratio-curve').toggleAttribute('hidden', show);
+  document.getElementById('ratio-note').hidden = show;
+  document.getElementById('standards').hidden = !show;
+  document.getElementById('standards-note').hidden = !show;
+  standardsToggle.setAttribute('aria-expanded', String(show));
+  standardsToggle.textContent = show ? '返回內標法檢量線' : '如何選擇內標元素？';
+  setCalibrationReturn(show ? 4 : 1);
+}
+standardsToggle?.addEventListener('click', () => showStandards(standardsToggle.getAttribute('aria-expanded') !== 'true'));
+function setCalibrationReturn(tab) {
+  const params = new URLSearchParams();
+  if (Number.isInteger(parentView) && parentView > 0) params.set('from', parentView);
+  if (tab > 0) params.set('tab', tab);
+  lodLink.search = params;
 }
 // A concept page can be opened from a lesson that already has a parent view.
 // Bookmarks to the former Fe/ArO example now open the resolution lesson.
@@ -58,6 +74,10 @@ if(strength){
   drawPeaks();
 }
 function choose(index) {
+  if (lodLink) {
+    if (index === 1) showStandards(false);
+    else setCalibrationReturn(index);
+  }
   if(strength){
     const {ion,interferent,mass,query}=options[index].dataset;
     document.getElementById('ion0').textContent=ion;
@@ -136,7 +156,10 @@ const savedView = options.findIndex(button => button.dataset.viewId === search.g
 const requestedView = savedView >= 0 ? savedView : Number(search.get('view'));
 // Preserve links to the two former lens views and the later diagrams.
 const viewIndex = document.getElementById('ion-lens') && requestedView>=2 ? requestedView-1 : requestedView;
-if (options.length) choose(options[viewIndex] ? viewIndex : 0);
+if (standardsToggle && requestedView === 4) {
+  choose(1);
+  showStandards(true);
+} else if (options.length) choose(options[viewIndex] ? viewIndex : 0);
 
 const ignitionSteps = document.querySelectorAll('#ignition button');
 for (const step of ignitionSteps) {

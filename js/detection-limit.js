@@ -23,8 +23,12 @@
   } else if (params.get('origin') === 'detector') {
     parent.href = 'detector.html?view=' + detectorTab;
     parent.textContent = '← 返回偵測器';
-  } else if (detectorTab) {
-    parent.search = new URLSearchParams({view: 5, from: detectorTab});
+  } else {
+    const tab = Number(params.get('tab'));
+    const target = new URLSearchParams();
+    if (Number.isInteger(tab) && tab > 0 && tab <= 4) target.set('view', tab);
+    if (detectorTab) target.set('from', detectorTab);
+    parent.search = target;
   }
 
   // Standardize a fixed series so changing s changes only its sample spread.
