@@ -22,19 +22,19 @@
     });
   });
 
-  const details = {
-    16: '氧 16 原子失去一個電子，形成 ¹⁶O⁺。它的整數 m/z 為 16。',
-    40: '氬氣用來產生電漿。⁴⁰Ar 原子失去一個電子，就形成 ⁴⁰Ar⁺。',
-    80: '兩個 ⁴⁰Ar 原子組成的離子只帶一個正電荷，因此整數 m/z 為 40 + 40 = 80。',
-    140: '¹⁴⁰Ce⁺ 的質量數為 140，帶一個正電荷，峰位在 m/z 140。'
-  };
+  const elementNames = {16:'氧', 40:'氬', 140:'鈰'};
+  function explainPeak(mass, ion) {
+    if (mass === '80') return '兩個 ⁴⁰Ar 原子組成的 ⁴⁰Ar⁴⁰Ar⁺ 只帶一個正電荷，峰位在 m/z 80（40 + 40）。';
+    return elementNames[mass] + ' ' + mass + ' 原子失去一個電子，形成 ' + ion + '，峰位在 m/z ' + mass + '。';
+  }
   const peaks = [...document.querySelectorAll('#spectrum [data-peak]')];
   const link = document.getElementById('peak-link');
   function selectPeak(peak) {
     const mass = peak.dataset.peak;
     for (const item of peaks) item.setAttribute('aria-pressed', item === peak);
-    document.getElementById('ion').textContent = 'm/z ' + mass + '　' + peak.querySelector('text').textContent;
-    document.getElementById('explanation').textContent = details[mass];
+    const ion = peak.querySelector('text').textContent;
+    document.getElementById('ion').textContent = 'm/z ' + mass + '　' + ion;
+    document.getElementById('explanation').textContent = explainPeak(mass, ion);
     link.search = new URLSearchParams({origin:'intro', step:4, peak:mass, view:mass === '80' ? 1 : 0});
   }
   peaks.forEach((peak, index) => {
