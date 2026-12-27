@@ -25,7 +25,7 @@
 @media (prefers-reduced-motion:reduce){.motion,.spray circle{animation:none}}
 #caption {font-size:14px;text-align:center;line-height:1.5}
 .controls {padding:14px 22px;display:flex;flex-direction:column;justify-content:space-evenly;gap:6px;background:#f6fbfa;border-left:1px solid var(--edge)}
-.controls label,.venturi label,.theory,.lesson footer {display:flex;align-items:center;justify-content:space-between}
+.controls label,.venturi label,.lesson footer {display:flex;align-items:center;justify-content:space-between}
 .controls label {cursor:pointer;min-height:42px;font-weight:600}
 .controls label+label {border-top:1px solid #d9eae8}
 .controls label span:before {content:"";display:inline-block;vertical-align:middle;margin-right:9px;width:17px;border-top:3px solid #2462ae}
@@ -36,9 +36,8 @@
 .controls input:checked:before {margin-left:22px}
 .feedback {padding:10px 14px;border:1px solid #cfeae5;border-radius:13px;background:white;min-height:96px}
 .feedback p {font-size:15px;line-height:1.5;margin-top:2px}
-.theory,#formula-toggle,.lesson .next {color:var(--teal);font-weight:600;padding:6px 2px}
-.theory span {font:20px Arial}
-.theory:hover,#formula-toggle:hover,.lesson .next:hover {color:var(--dark);text-decoration:underline;text-underline-offset:4px}
+#formula-toggle,.lesson .next {color:var(--teal);font-weight:600;padding:6px 2px}
+#formula-toggle:hover,.lesson .next:hover {color:var(--dark);text-decoration:underline;text-underline-offset:4px}
 .lesson footer {margin:4px 0 0}
 .lesson .next {font-size:15px}
 .venturi {display:grid;grid-template-columns:46% 54%;align-items:center;background:linear-gradient(140deg,#f5fbfa,white)}

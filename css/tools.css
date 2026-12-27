@@ -62,7 +62,7 @@
  .key {margin-top:5px}
  .tool td,.tool th {padding:9px 12px}
 }
-.tool .more-topic {white-space:nowrap;font-weight:600;color:var(--dark);margin-right:14px}
+.tool .more-topic {margin-right:14px}
 #energy-results {display:grid;grid-template-columns:1fr 1fr}
 #energy-results table {table-layout:fixed}
 #energy-results table+table {border-left:3px solid #c7e3e1}
@@ -116,7 +116,7 @@
 #interference .tip {display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}
 .actions,.actions a {display:flex;align-items:center}
 #all {padding:5px 13px}
-#interference #guide {margin-left:0}
+#interference #guide {margin-left:0;padding-block:4px}
 .actions a {margin-left:12px;border-left:1px solid var(--edge);padding-left:16px;gap:5px}
 .actions svg {width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #interference tbody tr:not(.target):is(:hover,:focus-within) {background:#f4fafb}

@@ -9,6 +9,8 @@ if (back && Number.isInteger(parentView) && parentView > 0) back.search = '?view
 if (back && parentView === 3 && ignitionStep > 0 && ignitionStep < 5) back.search += '&step='+ignitionStep;
 if(document.getElementById('sample-introduction') || document.getElementById('isotopes')) back.search=location.search;
 const related=document.querySelector('.related');
+const sibling=document.querySelector('.sibling');
+if(sibling && parentView>0 && Number.isInteger(parentView))sibling.search='?from='+parentView;
 if (document.getElementById('overlap')) {
   const origin=new URLSearchParams(search);
   origin.delete('view');
