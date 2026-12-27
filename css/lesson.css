@@ -77,7 +77,15 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 #isotopes .abundance span+span {background:#355d97}
 #isotopes .discussion .calc {margin-block:3px}
 #isotopes .discussion p {margin-top:5px}
-.lesson .discussion .mz-link {padding:0;border:0;font-size:inherit}
+.lesson .discussion :is(.mz-link,.dl-demo) {padding:0;border:0;font-size:inherit}
+#calibration .discussion .dl-demo {text-decoration:underline;text-underline-offset:3px}
+@media(min-width:821px) and (max-width:940px){
+  #calibration .tabs button {padding-inline:4px;font-size:14px}
+}
+@media(min-width:941px) and (max-width:1020px){
+  #detector .topics {gap:5px}
+  #detector .topics a {padding-inline:6px;gap:4px}
+}
 .lesson footer a {white-space:nowrap}
 #sample-introduction .work {min-height:clamp(292px,calc(20vw + 85px),326px)}
 #calibration .work {min-height:clamp(286px,calc(23vw + 50px),336px)}

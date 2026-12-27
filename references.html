@@ -36,6 +36,7 @@
       <a href="#mcp">微通道板偵測器</a>
       <a href="#dwell">停留時間</a>
       <a href="#calibration">從訊號到濃度</a>
+      <a href="#detection-limit">檢出極限</a>
       <a href="#periodic-table">元素週期表</a>
       <a href="#isotopes">同位素與天然豐度</a>
       <a href="#ionization-energy">游離能表</a>
@@ -252,7 +253,16 @@
           <li>Taylor（2001），頁 110，圖 7.2，依原圖近似重繪。頁 113–114，表 7.3 節錄，圖 7.5 的內標準訊號比。</li>
           <li>Skoog、Holler 與 Crouch，《Principles of Instrumental Analysis》第 7 版，頁 10–16。外標法、例 1-1 和圖 1-10 的鐵比色分析、圖 1-12 的鈉與鋰火焰光譜分析。</li>
           <li>Taylor（2001），頁 115–120，圖 7.7–7.10、式 7.4、表 7.5。頁 116 說明標準添加法的線性與背景條件。圖 7.8 的比值疑似顛倒，本站依表 7.5 採 ⁶⁵Cu／⁶³Cu，代入式 7.4 的 R 時須取倒數。由兩種銅的莫耳分率計算，原樣與添加量之比為 (321/323) ÷ (0.55/1.45) ≈ 2.62。</li>
-          <li>Taylor（2001），頁 151–152，第 10.2 節與附錄 4。以原書鎘的例子重算，保留原例的雙尾 95% 條件。</li>
+          <li>Taylor（2001），頁 151–152，第 10.2 節與附錄 4。以鎘的數據比較 Skoog 與 Taylor 的算法，詳見<a href="#detection-limit">檢出極限</a>。</li>
+        </ul>
+      </div>
+      <div data-page="detection-limit" hidden>
+        <h2><a href="components/detection-limit.html">檢出極限 →</a></h2>
+        <ul>
+          <li>Skoog、Holler 與 Crouch，《Principles of Instrumental Analysis》第 7 版，頁 18–19，式 1-12、1-13、例 1-2 與圖 1-13。訊號門檻為空白平均值加 k 倍標準差，鉛例取 k = 3。頁 267–268 圖 11-17 比較不同儀器的檢出極限。</li>
+          <li>前 3 個分頁採 24 次模擬空白量測與常態分布示意，固定平均值為 100 cps。檢量線假設截距等於空白平均值，扣除空白後通過原點。</li>
+          <li>Taylor（2001），頁 151–152 式 10.2 及附錄 4。鎘例原採雙尾 95% 的 t 值。兩種算法以相同的標準差與斜率比較。</li>
+          <li>國家環境研究院，<a href="https://www.nera.gov.tw/upload/cmNormalFile/2025-12-11/0f0a5f04-7c76-4734-8b1d-2450c5c77657/M10302C.pdf" target="_blank" rel="noopener">重金屬檢測方法總則 ↗</a>、<a href="https://www.nera.gov.tw/zh-tw/Guidelines.html" target="_blank" rel="noopener">環境檢驗方法偵測極限測定指引 NIEA-PA107 ↗</a>。美國 EPA，<a href="https://www.epa.gov/sites/default/files/2016-12/documents/mdl-procedure_rev2_12-13-2016.pdf" target="_blank" rel="noopener">MDL 修訂版 2，步驟 2 與表 1 ↗</a>。</li>
         </ul>
       </div>
       <div data-page="periodic-table" hidden>

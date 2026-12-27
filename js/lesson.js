@@ -9,6 +9,13 @@ if (back && Number.isInteger(parentView) && parentView > 0) back.search = '?view
 if (back && parentView === 3 && ignitionStep > 0 && ignitionStep < 5) back.search += '&step='+ignitionStep;
 if(document.getElementById('sample-introduction') || document.getElementById('isotopes')) back.search=location.search;
 const related=document.querySelector('.related');
+if (parentView > 0 && Number.isInteger(parentView)) {
+  for (const link of document.querySelectorAll('.dl-demo')) {
+    const params = new URLSearchParams(link.search);
+    params.set('from', parentView);
+    link.search = params;
+  }
+}
 // A concept page can be opened from a lesson that already has a parent view.
 // Bookmarks to the former Fe/ArO example now open the resolution lesson.
 if(document.getElementById('mz') && search.get('view')==='2'){
@@ -72,6 +79,7 @@ function choose(index) {
   for(const more of document.querySelectorAll('.extend, .more-topic')) {
     if (more.pathname.endsWith('/ionization-energy.html')) continue;
     const state=new URLSearchParams({from:index});
+    if(more.dataset.origin)state.set('origin',more.dataset.origin);
     if(activeStep>0)state.set('step',activeStep);
     more.search=state;
   }
