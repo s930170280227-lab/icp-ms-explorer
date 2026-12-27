@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>質荷比 ｜ ICP-MS Explorer</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/lesson.css">
+  <script defer src="../js/lesson.js"></script>
+</head>
+<body>
+<main class="lesson module detail" id="mz">
+  <header><a class="back" id="mz-origin" href="../index.html">← 返回首頁</a><a id="mz-home" href="../index.html" hidden>首頁</a></header>
+  <div class="intro">
+    <h1>質荷比 <span lang="en">Mass-to-charge ratio, m/z</span></h1>
+    <p>質量分析器依<b>質荷比</b>分離離子。質譜圖的<b>峰位</b>能幫助辨認離子，再由<b>訊號強度</b>與檢量線求出待測元素的濃度。</p>
+  </div>
+  <div class="panel work">
+    <div class="viewer">
+      <div class="tabs" role="group" aria-label="質荷比與質譜峰">
+        <button aria-pressed="true" aria-controls="iron1 note0">一價鐵離子</button>
+        <button aria-pressed="false" aria-controls="iron2 note1">二價鐵離子</button>
+        <button aria-pressed="false" aria-controls="peaks56 note2">m/z 56 的干擾</button>
+      </div>
+      <div class="frame" id="iron1">
+        <svg class="figure" viewBox="0 0 640 238" role="img" aria-label="質量數 56 的一價鐵離子，整數質荷比為 56。">
+          <rect class="pale" x="42" y="5" width="556" height="60" rx="13"/>
+          <text class="chem teal" x="158" y="44">⁵⁶Fe⁺</text>
+          <text class="chem" x="331" y="44">56 ÷ 1</text>
+          <path class="jet" d="M409 35H459l-10-6m10 6-10 6"/>
+          <text class="chem teal" x="527" y="44">m/z 56</text>
+          <path class="lead" d="M83 79V194H598M298 194v7M513 194v7"/>
+          <text transform="translate(54 136) rotate(-90)">訊號強度</text>
+          <path class="jet" fill="none" d="M473 193c29 0 25-69 40-69s11 69 40 69"/>
+          <text class="teal chem" x="513" y="109">⁵⁶Fe⁺</text>
+          <text x="298" y="226">28</text><text x="513" y="226">56</text><text x="599" y="226">m/z</text>
+        </svg>
+      </div>
+      <div class="frame" id="iron2" hidden>
+        <svg class="figure" viewBox="0 0 640 238" role="img" aria-label="質量數 56 的二價鐵離子，整數質荷比為 28。">
+          <rect class="pale" x="42" y="5" width="556" height="60" rx="13"/>
+          <text class="chem teal" x="158" y="44">⁵⁶Fe²⁺</text>
+          <text class="chem" x="331" y="44">56 ÷ 2</text>
+          <path class="jet" d="M409 35H459l-10-6m10 6-10 6"/>
+          <text class="chem teal" x="527" y="44">m/z 28</text>
+          <path class="lead" d="M83 79V194H598M298 194v7M513 194v7"/>
+          <text transform="translate(54 136) rotate(-90)">訊號強度</text>
+          <path class="jet" fill="none" d="M258 193c29 0 25-69 40-69s11 69 40 69"/>
+          <text class="teal chem" x="298" y="109">⁵⁶Fe²⁺</text>
+          <text x="298" y="226">28</text><text x="513" y="226">56</text><text x="599" y="226">m/z</text>
+        </svg>
+      </div>
+      <div class="frame" id="peaks56" hidden>
+        <svg class="figure" viewBox="0 0 640 238" role="img" aria-label="單位質量解析度下，鐵離子與氬氧離子在 m/z 56 的訊號重疊。提高解析度後，可看見兩個峰。">
+          <text x="174" y="26">單位質量解析度</text>
+          <text x="478" y="26">高解析度</text>
+          <path class="lead" d="M49 52V188H304M351 52V188H606"/>
+          <text transform="translate(24 121) rotate(-90)" class="small">訊號強度</text>
+          <path class="ray" d="M103 187C159 187 139 90 175 90S191 187 247 187"/>
+          <text x="175" y="72" class="blue">⁵⁶Fe⁺、⁴⁰Ar¹⁶O⁺</text>
+          <text x="175" y="217">56</text>
+          <path class="jet" d="M388 187C405 187 404 166 413 166S421 187 438 187"/>
+          <path stroke="#b56012" stroke-width="3" d="M492 187C531 187 515 79 535 79S539 187 578 187"/>
+          <text x="413" y="146" class="teal">⁵⁶Fe⁺</text>
+          <text x="535" y="61" class="gold">⁴⁰Ar¹⁶O⁺</text>
+          <text x="413" y="217">55.935</text><text x="535" y="217">55.957</text>
+          <text x="300" y="217" class="small">m/z</text><text x="607" y="217" class="small">m/z</text>
+        </svg>
+      </div>
+    </div>
+    <div class="discussion" aria-live="polite">
+      <div id="note0">
+        <h2>質荷比怎麼算？</h2>
+        <p>離子質量以原子質量單位（u）表示。將這個數值除以電荷數的絕對值，就得到質荷比。</p>
+        <p>以 ⁵⁶Fe⁺ 為例，左上角的 56 是質量數，右上角的 ⁺ 表示帶一個正電荷。用質量數估算，峰出現在 <b>m/z 56</b> 附近。</p>
+      </div>
+      <div id="note1" hidden>
+        <h2>為什麼峰移到 28？</h2>
+        <p>⁵⁶Fe⁺ 再失去一個電子，就成為 ⁵⁶Fe²⁺。原子核沒有改變，質量數仍是 56，電荷數卻從 1 增加到 2。</p>
+        <p>質荷比約為原來的一半，因此四極柱選擇 <b>m/z 28</b> 時，這些二價鐵離子也能通過。</p>
+      </div>
+      <div id="note2" hidden>
+        <h2>一個峰就代表一種離子嗎？</h2>
+        <p>⁵⁶Fe⁺ 和 ⁴⁰Ar¹⁶O⁺ 的質荷比很接近。一般四極柱在 <b>m/z 56</b> 量到的訊號，可能同時來自兩種離子。</p>
+        <p>若把全部訊號都算成鐵，就會高估鐵的濃度。解析度夠高時，才能從峰的位置分辨兩者。</p>
+      </div>
+    </div>
+  </div>
+  <footer><a href="../references.html#mz">參考資料</a></footer>
+</main>
+</body>
+</html>

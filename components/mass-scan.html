@@ -11,22 +11,52 @@
 <body>
 <main class="lesson module detail" id="mass-scan">
   <header><a class="back return" href="quadrupole.html">← 返回四極柱</a><a href="../index.html">首頁</a></header>
-  <div class="intro"><h1>質量掃描與解析度</h1><p>四極柱的電壓決定哪些質荷比（mass-to-charge ratio, m/z）的離子能通過。選擇量測的質荷比和停留時間，就能記錄質譜圖或追蹤特定離子的訊號。</p></div>
+  <div class="intro"><h1>質量掃描與解析度</h1>
+    <p>四極柱進行<b>質量掃描（mass scan）</b>時，依序改變電壓，記錄不同質荷比（mass-to-charge ratio, m/z）的離子訊號。</p>
+    <p><b>解析度（resolution）</b>表示儀器分開相鄰質譜峰的能力。解析度愈高，愈能分辨質荷比相近的離子。</p></div>
   <div class="panel work">
     <div class="viewer">
       <div class="tabs" role="group" aria-label="質量掃描與解析度">
         <button aria-pressed="true" aria-controls="fig0 note0">量測方式</button>
         <button aria-pressed="false" aria-controls="fig1 note1">質譜圖</button>
         <button aria-pressed="false" aria-controls="fig2 note2">解析度</button>
+        <button aria-pressed="false" aria-controls="fig3 note3">低解析度</button>
+        <button aria-pressed="false" aria-controls="fig4 note4">高解析度</button>
       </div>
       <div class="frame" id="fig0"><table><tr><th scope="col">量測方式</th><th scope="col">量測位置</th><th scope="col">常見用途</th></tr><tr><th scope="row">單離子監測</th><td>固定一個 m/z</td><td>追蹤特定離子</td></tr><tr><th scope="row">掃描</th><td>依序掃過質量範圍</td><td>觀察質譜圖</td></tr><tr><th scope="row">跳峰</th><td>依序切換指定的 m/z</td><td>多元素定量、同位素比值</td></tr></table></div>
       <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="鉈和鉛的質譜示意，203 與 205 以鉈為主，206、207、208 為鉛，204 標為鉛。" viewBox="0 0 640 244"><path class="lead" d="M63 27V188H613"/><text x="334" y="237" class="">m/z</text><text transform="translate(21 108) rotate(-90)" class="small">離子訊號</text><path class="ray" d="M70 188C95 188 88 121 112 121S132 188 154 188"/><text x="112" y="111" class="">Tl</text><text x="112" y="209" class="small">203</text><path class="jet" d="M160 188C185 188 178 181 202 181S222 188 244 188"/><text x="202" y="171" class="">Pb</text><text x="202" y="209" class="small">204</text><path class="ray" d="M250 188C275 188 268 45 292 45S312 188 334 188"/><text x="292" y="35" class="">Tl</text><text x="292" y="209" class="small">205</text><path class="jet" d="M340 188C365 188 358 132 382 132S402 188 424 188"/><text x="382" y="122" class="">Pb</text><text x="382" y="209" class="small">206</text><path class="jet" d="M430 188C455 188 448 139 472 139S492 188 514 188"/><text x="472" y="129" class="">Pb</text><text x="472" y="209" class="small">207</text><path class="jet" d="M520 188C545 188 538 82 562 82S582 188 604 188"/><text x="562" y="72" class="">Pb</text><text x="562" y="209" class="small">208</text></svg></div>
       <div class="frame" id="fig2" hidden><svg class="figure" role="img" aria-label="兩個相鄰質譜峰之間的距離為 Δm，以峰谷高度判斷分離程度。" viewBox="0 0 640 244"><path class="lead" d="M63 27V188H613"/><text x="334" y="237" class="">m/z</text><text transform="translate(21 108) rotate(-90)" class="small">離子訊號</text><path class="jet" d="M80 187H165C222 187 209 55 264 55C322 55 294 175 337 175C380 175 365 34 412 34S454 187 519 187H592"/><path class="axis" d="M264 56V187M412 34V187"/><path class="ray" d="M264 89H412m-9-5 9 5-9 5M273 84l-9 5 9 5"/><text x="338" y="78" class="blue">Δm</text><text x="264" y="211" class="">m₁</text><text x="412" y="211" class="">m₂</text><text x="495" y="136" class="">峰谷</text><path class="lead" d="M471 136L337 175"/></svg></div>
+      <div class="frame" id="fig3" hidden>
+        <svg class="figure" viewBox="0 0 640 244" role="img" aria-label="在低解析度下，鐵離子與氬氧離子的訊號重疊成一個峰。">
+          <path class="lead" d="M76 24V188H613"/>
+          <text transform="translate(38 108) rotate(-90)" class="small">離子訊號</text>
+          <text x="601" y="221">m/z</text>
+          <path class="ray" d="M76 187H118C154 187 140 158 162 158S170 187 208 187H257C304 187 293 68 336 68S367 187 414 187H464C493 187 488 171 510 171S526 187 554 187H608"/>
+          <text x="162" y="141">⁵⁵Mn⁺</text><text class="chem blue" x="336" y="46">⁵⁶Fe⁺、⁴⁰Ar¹⁶O⁺</text>
+          <text x="510" y="154">⁵⁷Fe⁺</text>
+          <text x="162" y="221">55</text><text x="336" y="221">56</text><text x="510" y="221">57</text>
+        </svg>
+      </div>
+      <div class="frame" id="fig4" hidden>
+        <svg class="figure" viewBox="0 0 640 244" role="img" aria-label="提高解析度後，左方的鐵峰與右方的氬氧峰可以分開。">
+          <path class="lead" d="M76 24V188H613"/>
+          <text transform="translate(38 108) rotate(-90)" class="small">離子訊號</text>
+          <text x="601" y="221">m/z</text>
+          <path class="axis" d="M206 160V190M470 160V190"/>
+          <text x="206" y="221">55.935</text><text x="470" y="221">55.957</text>
+          <path class="jet" d="M108 187H143C188 187 174 156 206 156S224 187 269 187H340"/>
+          <text x="206" y="132" class="chem teal">⁵⁶Fe⁺</text>
+          <path stroke="#ae5a11" stroke-width="3" d="M340 187H375C454 187 430 76 470 76S486 187 565 187H576"/>
+          <text x="470" y="53" class="chem gold">⁴⁰Ar¹⁶O⁺</text>
+        </svg>
+      </div>
     </div>
     <div class="discussion" aria-live="polite">
-      <div id="note0"><h2>掃描與跳峰</h2><p>掃描（scanning）會記錄一段質量範圍內的訊號。跳峰（peak hopping）直接切換到預先選好的質荷比，減少量測其他位置所花的時間。</p><p>單離子監測（single-ion monitoring）則將四極柱固定在一個質荷比，記錄該離子的訊號變化。</p></div>
+      <div id="note0"><h2>掃描與跳峰</h2><p>要觀察整段質譜，可連續掃描一段質量範圍。若只量測幾種離子，跳峰（peak hopping）能直接切換到指定的質荷比。</p><p>單離子監測（single-ion monitoring）則將四極柱固定在一個質荷比，記錄該離子的訊號變化。</p></div>
       <div id="note1" hidden><h2>讀取鉈與鉛的質譜</h2><p>質譜圖（mass spectrum）的橫軸是質荷比，縱軸是離子訊號。鉈的兩個峰在 m/z 203 和 205，鉛的峰分布在 204、206、207 和 208。</p><p>m/z 204 也可能有 ²⁰⁴Hg⁺，須另行判斷。</p></div>
-      <div id="note2" hidden><h2>兩個峰能否分開？</h2><p>質量解析力（resolving power）可表示為 R = m / Δm。m 為兩峰的平均質量，Δm 為剛好能分辨的質量差。</p><p>以峰谷法為例，峰谷高度低於兩峰平均高度的 10% 時，視為可分辨。一般四極柱可分開相鄰整數質荷比，卻難以區分同一整數質荷比的干擾。</p></div>
+      <div id="note2" hidden><h2>解析度 <span lang="en">Resolution</span></h2><p>解析力（resolving power）可表示為 R = m / Δm。m 為兩峰的平均質量，Δm 為剛好能分辨的質量差。</p><p>以峰谷法為例，峰谷高度低於兩峰平均高度的 10% 時，視為可分辨。一般四極柱可分開相鄰整數質荷比，卻難以區分同一整數質荷比的干擾。</p></div>
+      <div id="note3" hidden><h2>低解析度 <span lang="en">Low resolution</span></h2><p>一般四極柱能分開 m/z 55、56 和 57 的峰。⁵⁶Fe⁺ 和 ⁴⁰Ar¹⁶O⁺ 卻都落在 56 附近，兩者只相差約 0.022。</p><p>兩種離子的訊號重疊成一個峰，無法從峰高判斷有多少訊號來自鐵。</p></div>
+      <div id="note4" hidden><h2>高解析度 <span lang="en">High resolution</span></h2><p>以雙聚焦扇形磁場質譜儀量測 m/z 56 附近的訊號，可分開這兩個峰。左邊是 ⁵⁶Fe⁺，右邊是 ⁴⁰Ar¹⁶O⁺。量測左邊的峰，就能避開氬氧離子的干擾。</p><p>所需的解析力約為 56 ÷ 0.022 ≈ 2,550。縮小狹縫能提高解析度，通過的離子也會減少。</p></div>
     </div>
   </div>
   <footer><a href="../references.html#mass-scan">參考資料</a></footer>

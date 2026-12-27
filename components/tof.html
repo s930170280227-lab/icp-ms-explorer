@@ -14,10 +14,15 @@
   <header><a class="back return" href="quadrupole.html">← 返回四極柱</a><a href="../index.html">首頁</a></header>
   <div class="intro">
     <h1>飛行時間式質量分析器 <span lang="en">Time-of-flight mass analyzer</span></h1>
-    <p>四極柱以電場篩選特定質荷比（m/z）的離子。飛行時間式質量分析器則量測離子從加速脈衝開始到抵達偵測器的飛行時間（time of flight, TOF）。</p>
+    <p>從加速脈衝開始到離子抵達偵測器所經過的時間，稱為飛行時間（time of flight, TOF）。儀器依飛行時間換算離子的質荷比（m/z）。</p>
   </div>
   <div class="panel work">
     <div class="viewer">
+      <div class="tabs" role="group" aria-label="飛行時間式質量分析器">
+        <button aria-pressed="true" aria-controls="flight separation">直線飛行</button>
+        <button aria-pressed="false" aria-controls="orthogonal acceleration">正交加速</button>
+        <button aria-pressed="false" aria-controls="reflectron mirror">離子反射鏡</button>
+      </div>
       <div class="frame" id="flight">
         <svg class="figure" role="img" aria-label="同時出發的三組離子，質荷比愈小愈早到達。每組到達時，時間軸上出現對應的訊號峰。" viewBox="0 0 640 264">
           <text x="121" y="25">脈衝加速</text><text x="335" y="25">飛行管</text><text x="556" y="25">偵測器</text>
@@ -58,13 +63,53 @@
             </g>
         </svg>
       </div>
+      <div class="frame" id="orthogonal" hidden>
+        <svg class="figure" viewBox="0 0 640 264" role="img" aria-label="上方沿離子束方向加速，下方的脈衝電場垂直於入射離子束，將離子分批推入飛行管。">
+          <text x="80" y="32" class="teal">軸向加速</text>
+          <text x="208" y="32">加速區</text><text x="410" y="32">飛行管</text><text x="582" y="32">偵測器</text>
+          <rect x="163" y="49" width="90" height="55" rx="8" class="pale"/>
+          <rect x="163" y="157" width="90" height="55" rx="8" class="pale"/>
+          <text x="80" y="147" class="teal">正交加速</text>
+          <path class="axis" d="M21 126H616"/>
+          <path class="jet" d="M25 76H191l-10-6m10 6-10 6M208 249V193l-6 10m6-10 6 10"/>
+          <text x="115" y="246">入射離子束</text>
+          <path class="lead" d="M208 207H229V186"/>
+          <text x="266" y="234" class="blue">90°</text>
+          <path class="metal" d="M568 47h24v59h-24zM568 155h24v59h-24z"/>
+          <path class="lead" d="M323 50H547M323 102H547M323 158H547M323 210H547"/>
+          <path class="ray" d="M208 76H557l-10-6m10 6-10 6M208 184H557l-10-6m10 6-10 6"/>
+          <path stroke="#296cb1" stroke-width="9" d="M278 62v28M303 62v28M278 170v28M303 170v28"/>
+        </svg>
+      </div>
+      <div class="frame" id="reflectron" hidden>
+        <svg class="figure" viewBox="0 0 640 264" role="img" aria-label="離子沿飛行管向右飛行，進入離子反射鏡後減速、折返，抵達左側的偵測器。">
+          <text x="67" y="43">離子束</text><text x="321" y="32">飛行管</text><text x="536" y="32">離子反射鏡</text>
+          <path d="M126 53H442V221H126Z" fill="#f4f9fc" stroke="#9ec2d7"/>
+          <path d="M442 53H610V221H442Z" fill="#f5f2fb"/>
+          <path stroke="#957cb2" stroke-width="5" d="M451 54v25m0 116v25M467 54v25m0 116v25M483 54v25m0 116v25M499 54v25m0 116v25M515 54v25m0 116v25M531 54v25m0 116v25M547 54v25m0 116v25M563 54v25m0 116v25M579 54v25m0 116v25M595 54v25m0 116v25"/>
+          <rect class="metal" x="94" y="159" width="20" height="69" rx="5"/>
+          <path class="jet" d="M25 91H443Q551 91 551 142T443 193H123l12-7m-12 7 12 7M337 84l12 7-12 7M337 186l-12 7 12 7"/>
+          <text x="71" y="148">偵測器</text>
+          <text x="310" y="147" class="teal">離子折返</text>
+        </svg>
+      </div>
     </div>
     <div class="discussion" aria-live="polite">
       <div id="separation">
         <h2>哪一組離子先到？</h2>
         <p>同一批離子經相同電位差加速後，進入無電場的飛行管。質荷比愈小，速度愈快，愈早到達偵測器。</p>
-        <p>每個訊號峰對應一組離子。儀器將飛行時間換算成質荷比，一次脈衝就能量到多個質荷比。</p>
+        <p>一次脈衝就能量到多個質荷比的離子。</p>
         <div class="counter"><label for="flight-time">相對時間</label><input id="flight-time" type="range" min="0" max="100" value="56"><output id="arrivals" for="flight-time"></output></div>
+      </div>
+      <div id="acceleration" hidden>
+        <h2>正交加速 <span lang="en">Orthogonal acceleration</span></h2>
+        <p>電漿持續產生離子。儀器用脈衝電場將離子分批送入飛行管，每次脈衝就是一次計時的起點。</p>
+        <p>軸向加速沿著原來的離子束方向施加電場。正交加速的電場方向則與入射離子束垂直，兩者相差 90°。</p>
+      </div>
+      <div id="mirror" hidden>
+        <h2>離子反射鏡 <span lang="en">Reflectron</span></h2>
+        <p>離子進入反射鏡後，在電場作用下減速、折返，因而延長飛行路徑。</p>
+        <p>質荷比相同的離子中，動能較高的離子進入反射鏡較深，走的路較長。這能縮小抵達時間的差異，提高解析度。正交加速也可搭配離子反射鏡。</p>
       </div>
     </div>
   </div>

@@ -9,8 +9,22 @@ if (back && Number.isInteger(parentView) && parentView > 0) back.search = '?view
 if (back && parentView === 3 && ignitionStep > 0 && ignitionStep < 5) back.search += '&step='+ignitionStep;
 if(document.getElementById('sample-introduction') || document.getElementById('isotopes')) back.search=location.search;
 const related=document.querySelector('.related');
-const sibling=document.querySelector('.sibling');
-if(sibling && parentView>0 && Number.isInteger(parentView))sibling.search='?from='+parentView;
+// A concept page can be opened from a lesson that already has a parent view.
+const mzOrigin=document.getElementById('mz-origin');
+if(mzOrigin){
+  const origin=search.get('origin');
+  if(['quadrupole','ionization','sector'].includes(origin)){
+    const titles={quadrupole:'四極柱',ionization:'游離能與質荷比',sector:'扇形磁場質量分析器'};
+    const params=new URLSearchParams(search);
+    params.delete('origin');
+    params.delete('view');
+    params.set('view',params.get('tab')||'0');
+    params.delete('tab');
+    mzOrigin.href=origin+'.html?'+params;
+    mzOrigin.textContent='← 返回'+titles[origin];
+    document.getElementById('mz-home').hidden=false;
+  }
+}
 if (document.getElementById('overlap')) {
   const origin=new URLSearchParams(search);
   origin.delete('view');
@@ -66,16 +80,16 @@ function choose(index) {
     state.set('previous',index);
     related.search=state;
   }
-  const count = document.getElementById('count-control');
-  if (count) {
-    count.hidden = index !== 2;
-    document.getElementById('dwell-control').hidden = index !== 3;
-    document.querySelector('.caption').textContent = [
-      '', '',
-      '無感時間（dead time）內，偵測器無法分辨下一個脈衝。',
-      '切換質荷比所需的時間不計入積分時間。',
-      ''
-    ][index];
+  if(document.getElementById('count-control')){
+    const pulses=options[index].getAttribute('aria-controls').includes('count-control');
+    document.querySelector('.caption').textContent=pulses?'無感時間（dead time）內，偵測器無法分辨下一個脈衝。':'';
+  }
+  for(const link of document.querySelectorAll('.mz-link')){
+    const params=new URLSearchParams(location.search);
+    params.delete('view');
+    for(const [key,val] of new URL(link.href).searchParams) params.set(key,val);
+    params.set('tab',index);
+    link.search=params;
   }
 
   if (document.getElementById('ionization')) {

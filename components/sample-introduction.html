@@ -11,7 +11,7 @@
 <body>
 <main class="lesson module detail" id="sample-introduction">
   <header><a class="back return" href="nebulizer.html">← 返回霧化器</a><a href="../index.html">首頁</a></header>
-  <div class="intro"><h1>樣品導入方式</h1><p>氣動式霧化器（pneumatic nebulizer）利用高速氣流分散液體。毛細管的排列和樣品流量都會影響霧滴的形成。</p></div>
+  <div class="intro"><h1>樣品導入方式</h1><p>氣動式霧化器（pneumatic nebulizer）利用高速氣流產生霧滴，超音波霧化器則利用壓電晶體的振動產生霧滴。</p></div>
   <div class="panel work">
     <div class="viewer">
       <div class="tabs" role="group" aria-label="樣品導入方式">
@@ -22,13 +22,13 @@
       </div>
       <div class="frame" id="fig0"><table><tr><th scope="col">同心式霧化器</th><th scope="col">流量</th><th scope="col">流經位置</th></tr><tr><th scope="row">樣品溶液</th><td>0.5–1 mL/min</td><td>中央毛細管</td></tr><tr><th scope="row">霧化氬氣</th><td>約 1 L/min</td><td>毛細管外圍的環隙</td></tr><tr><th scope="row">低流量設計</th><td>低至 10 µL/min</td><td>高效率霧化器的樣品管</td></tr></table></div>
       <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="同心式的氣體與液體沿同一軸向前，交叉流式由側向吹過毛細管出口。" viewBox="0 0 640 244"><path class="axis" d="M320 10V228"/><path class="lead" d="M24 68H186L222 91V99M24 144H186L222 121V113M24 100H217M24 112H217M354 65H487V78H354M489 201V91M504 201V91"/><path class="ray" d="M34 106H237l-9-5m9 5-9 5M496 187V74l-5 9m5-9 5 9"/><path class="argon" d="M34 84H182L216 94M34 128H182L216 118M361 72H566"/><text x="159" y="28" class="">同心式</text><text x="475" y="28" class="">交叉流式</text><text x="150" y="214" class="eng">Concentric</text><text x="420" y="214" class="eng">Cross-flow</text><text x="67" y="182" class="blue">樣品</text><text x="398" y="57" class="argon-head">氬氣</text><path class="lead" d="M67 162V107M406 61V73"/><text x="559" y="190" class="blue">樣品</text><path class="lead" d="M536 183H497"/><text x="65" y="59" class="argon-head">氬氣</text><path class="lead" d="M65 63V83"/></svg></div>
-      <div class="frame" id="fig2" hidden><table><tr><th scope="col">待測離子</th><th scope="col">氣動式（ng/L）</th><th scope="col">超音波式（ng/L）</th></tr><tr><th scope="row">²⁷Al⁺</th><td>6</td><td>0.5</td></tr><tr><th scope="row">⁵²Cr⁺</th><td>3</td><td>0.2</td></tr><tr><th scope="row">¹¹¹Cd⁺</th><td>2</td><td>0.1</td></tr><tr><th scope="row">²⁰⁸Pb⁺</th><td>2</td><td>0.1</td></tr><tr><th scope="row">²⁰⁵Tl⁺</th><td>1</td><td>3</td></tr></table></div>
+      <div class="frame" id="fig2" hidden><table><caption>檢出極限（ng/L）</caption><tr><th scope="col">待測離子</th><th scope="col">玻璃同心式霧化器<br>搭配 Scott 霧化室</th><th scope="col">超音波霧化器<br>搭配去溶劑裝置</th></tr><tr><th scope="row">²⁷Al⁺</th><td>6</td><td>0.5</td></tr><tr><th scope="row">⁵²Cr⁺</th><td>3</td><td>0.2</td></tr><tr><th scope="row">¹¹¹Cd⁺</th><td>2</td><td>0.1</td></tr><tr><th scope="row">²⁰⁸Pb⁺</th><td>2</td><td>0.1</td></tr><tr><th scope="row">²⁰⁵Tl⁺</th><td>1</td><td>3</td></tr></table></div>
       <div class="frame" id="fig3" hidden><svg class="figure" role="img" aria-label="定量樣品注入載流液後，到達偵測器會產生短暫的訊號峰。" viewBox="0 0 640 244"><rect x="12" y="13" width="177" height="67" rx="13" class="pale"/><text x="100" y="53" class="">定量注入樣品</text><path class="jet" d="M190 47h28l-8-5m8 5-8 5"/><rect x="222" y="13" width="177" height="67" rx="13" class="pale"/><text x="310" y="53" class="">載流液輸送</text><path class="jet" d="M190 47h28l-8-5m8 5-8 5"/><rect x="432" y="13" width="177" height="67" rx="13" class="pale"/><text x="520" y="53" class="">霧化與偵測</text><path class="lead" d="M42 97V210H605"/><path class="jet" d="M43 207H100H114c18 0 20-91 40-91s23 91 78 91H260c18 0 20-91 40-91s23 91 78 91H406c18 0 20-91 40-91s23 91 78 91H605"/><text x="324" y="239" class="">時間</text><text x="85" y="115" class="">訊號</text></svg></div>
     </div>
     <div class="discussion" aria-live="polite">
       <div id="note0"><h2>氣體與液體的流量</h2><p>霧化氣體以公升計，樣品溶液以毫升或微升計。傳統同心式霧化器每分鐘可吸入約 0.5 至 1 毫升樣品。</p><p>iCAP RQ 標準同心式玻璃霧化器的標稱流量為 400 µL/min。毛細管若局部阻塞，霧化量與訊號可能下降。</p></div>
       <div id="note1" hidden><h2>交叉流式霧化器</h2><p>交叉流式霧化器（cross-flow nebulizer）的兩支毛細管互相垂直。氬氣橫向吹過液體出口，將液體分散成霧滴。</p><p>兩個管口的相對位置會影響霧化效率。同心式則將液體毛細管固定在氣體通道中央。</p></div>
-      <div id="note2" hidden><h2>超音波霧化與去溶劑</h2><p>超音波霧化器（ultrasonic nebulizer）以振動產生霧滴。霧化效率高，常搭配去溶劑裝置以減少進入電漿的溶劑。</p><p>表中比較玻璃同心式搭配 Scott 霧化室，以及超音波式搭配去溶劑裝置的實驗結果。鉈的檢出極限反而升高。</p></div>
+      <div id="note2" hidden><h2>為什麼要去除溶劑？</h2><p>超音波霧化器（ultrasonic nebulizer）利用壓電晶體的振動，將表面的液膜打散成細小霧滴。大量霧滴隨氬氣進入電漿時，過多的溶劑會使電漿降溫，降低原子化與游離的效率。</p><p>去溶劑裝置先加熱霧滴，使溶劑蒸發，再將蒸氣冷凝排出。</p></div>
       <div id="note3" hidden><h2>流動注射分析</h2><p>流動注射分析（flow injection analysis, FIA）將固定體積的樣品注入連續流動的載流液，送至霧化器。</p><p>每次注入樣品會形成一個短暫的訊號峰。樣品在管路中逐漸分散，輸送距離會影響峰形。</p></div>
     </div>
   </div>

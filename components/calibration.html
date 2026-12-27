@@ -11,21 +11,85 @@
 <body>
 <main class="lesson module detail" id="calibration">
   <header><a class="back return" href="detector.html">← 返回偵測器</a><a href="../index.html">首頁</a></header>
-  <div class="intro"><h1>從訊號到濃度</h1><p>量測一系列已知濃度的標準溶液，建立檢量線（calibration curve），再用相同條件量測未知樣品。</p></div>
+  <div class="intro"><h1>從訊號到濃度</h1><p>定量分析利用已知濃度或組成的標準品，從樣品的訊號、訊號比或同位素比值求出待測元素的濃度。</p></div>
   <div class="panel work">
     <div class="viewer">
       <div class="tabs" role="group" aria-label="從訊號到濃度">
-        <button aria-pressed="true" aria-controls="fig0 note0">檢量線</button>
-        <button aria-pressed="false" aria-controls="fig1 note1">內標準法</button>
+        <button aria-pressed="true" aria-controls="fig0 note0">外標法</button>
+        <button aria-pressed="false" aria-controls="internal note1">內標法</button>
+        <button aria-pressed="false" aria-controls="additions addition-note">標準添加法</button>
+        <button aria-pressed="false" aria-controls="copper isotope-note">同位素稀釋法</button>
+        <button aria-pressed="false" aria-controls="fig1 standards-note">內標元素</button>
         <button aria-pressed="false" aria-controls="fig2 note2">檢出極限</button>
       </div>
       <div class="frame" id="fig0"><svg class="figure" role="img" aria-label="依圖 7.2 示意，橫軸為標準溶液濃度，縱軸為每秒計數。" viewBox="0 0 640 244"><path class="lead" d="M63 27V188H613"/><text x="334" y="237" class="">濃度（µg/L）</text><text transform="translate(21 108) rotate(-90)" class="small">每秒計數</text><path class="jet" d="M64 185L602 31"/><text x="65" y="207" class="small">0</text><text x="44" y="192" class="small">0</text><text x="199" y="207" class="small">0.2</text><text x="44" y="153" class="small">200</text><text x="333" y="207" class="small">0.4</text><text x="44" y="114" class="small">400</text><text x="467" y="207" class="small">0.6</text><text x="44" y="75" class="small">600</text><text x="601" y="207" class="small">0.8</text><text x="44" y="36" class="small">800</text><circle cx="140" cy="168" r="5" class="blue"/><circle cx="220" cy="145" r="5" class="blue"/><circle cx="292" cy="128" r="5" class="blue"/><circle cx="393" cy="89" r="5" class="blue"/><circle cx="574" cy="39" r="5" class="blue"/></svg></div>
+      <div class="frame" id="internal" hidden>
+        <svg class="figure" viewBox="0 0 640 244" role="img" aria-label="火焰光譜法以鋰為內標準。鈉與鋰訊號比為 0.0463，對應鈉濃度 3.55 ppm。">
+          <path class="lead" d="M96 19V189H610"/>
+          <text transform="translate(29 104) rotate(-90)" class="small">鈉與鋰的訊號比</text>
+          <text x="331" y="238" class="small">鈉濃度（ppm）</text>
+          <text x="97" y="213" class="small">0</text><text x="347" y="213" class="small">5</text><text x="596" y="213" class="small">10</text>
+          <text x="65" y="194" class="small">0</text><text x="65" y="67" class="small">0.10</text>
+          <path class="jet" d="M96 188.6L596 23.9"/>
+          <circle class="blue" cx="101" cy="187.37558139534883" r="5"/>
+          <circle class="blue" cx="121" cy="180.745" r="5"/>
+          <circle class="blue" cx="146" cy="171.140625" r="5"/>
+          <circle class="blue" cx="346" cy="106.65934065934066" r="5"/>
+          <circle class="blue" cx="596" cy="23.72602739726028" r="5"/>
+          <path class="lost" d="M96 130H273V189"/><circle class="gold" cx="273" cy="130" r="6"/>
+          <text class="gold" x="158" y="117">0.0463</text><text class="gold" x="273" y="213">3.55</text>
+        </svg>
+      </div>
+      <div class="frame" id="additions" hidden>
+        <svg class="figure" viewBox="0 0 640 244" role="img" aria-label="鐵標準液添加體積為 0 至 20 毫升，吸光度檢量線向左外推，橫軸截距為負 6.314 毫升。">
+          <path class="lead" d="M48 187H611M235 16V188"/>
+          <text x="151" y="40">吸光度</text><text x="203" y="35" class="small">1.0</text>
+          <path class="jet" d="M235 148.41L589 26.17"/><path class="lost" d="M123.24 187L235 148.41"/>
+          <circle cx="235" cy="148.6" r="5" class="blue"/><text x="235" y="209" class="small">0</text>
+          <circle cx="323.5" cy="117.08" r="5" class="blue"/><text x="323.5" y="209" class="small">5</text>
+          <circle cx="412" cy="87.64" r="5" class="blue"/><text x="412" y="209" class="small">10</text>
+          <circle cx="500.5" cy="57.56" r="5" class="blue"/><text x="500.5" y="209" class="small">15</text>
+          <circle cx="589" cy="25.560000000000002" r="5" class="blue"/><text x="589" y="209" class="small">20</text>
+          <circle cx="123.24" cy="187" r="5" class="gold"/><text class="gold" x="123" y="211">−6.314</text>
+          <text x="341" y="238" class="small">添加標準液體積（mL）</text>
+          <text x="403" y="42" class="small">y = 0.0382x + 0.2412</text>
+        </svg>
+      </div>
+      <div class="frame" id="copper" hidden>
+        <svg class="figure" viewBox="0 0 640 244" role="img" aria-label="銅 65 與銅 63 的比值，天然銅為 0.45，標準品為 322，混合後為 1。">
+          <g transform="translate(0 0)">
+            <text x="109" y="29">天然銅</text><path class="lead" d="M23 61V178H196"/>
+            <path class="jet" d="M34 178C51 178 43 78 67 78S84 178 101 178" />
+            <path class="ray" d="M117 178C134 178 126 133 150 133S167 178 184 178"/>
+            <text x="67" y="204" class="teal">⁶³Cu</text><text x="150" y="204" class="blue">⁶⁵Cu</text>
+            <text x="109" y="61" class="teal">0.45</text>
+          </g>
+          <g transform="translate(212 0)">
+            <text x="109" y="29">富含 ⁶⁵Cu 的標準品</text><path class="lead" d="M23 61V178H196"/>
+            <path class="jet" d="M34 178C51 178 43 177.68944099378882 67 177.68944099378882S84 178 101 178" />
+            <path class="ray" d="M117 178C134 178 126 78 150 78S167 178 184 178"/>
+            <text x="67" y="204" class="teal">⁶³Cu</text><text x="150" y="204" class="blue">⁶⁵Cu</text>
+            <text x="109" y="61" class="teal">322</text>
+          </g>
+          <g transform="translate(424 0)">
+            <text x="109" y="29">混合後</text><path class="lead" d="M23 61V178H196"/>
+            <path class="jet" d="M34 178C51 178 43 78 67 78S84 178 101 178" />
+            <path class="ray" d="M117 178C134 178 126 78 150 78S167 178 184 178"/>
+            <text x="67" y="204" class="teal">⁶³Cu</text><text x="150" y="204" class="blue">⁶⁵Cu</text>
+            <text x="109" y="61" class="teal">1</text>
+          </g>
+          <text x="320" y="238" class="small">⁶⁵Cu／⁶³Cu　同位素比值</text>
+        </svg>
+      </div>
       <div class="frame" id="fig1" hidden><table><tr><th scope="col">內標準元素</th><th scope="col">可用同位素</th></tr><tr><th scope="row">鍺（Ge）</th><td>⁷²Ge、⁷⁴Ge</td></tr><tr><th scope="row">銦（In）</th><td>¹¹³In、¹¹⁵In</td></tr><tr><th scope="row">銠（Rh）</th><td>¹⁰³Rh</td></tr><tr><th scope="row">鈧（Sc）</th><td>⁴⁵Sc</td></tr><tr><th scope="row">釔（Y）</th><td>⁸⁹Y</td></tr></table></div>
       <div class="frame" id="fig2" hidden><table><tr><th scope="col">鎘的計算例</th><th scope="col">數值</th></tr><tr><th scope="row">背景重複量測次數</th><td>10</td></tr><tr><th scope="row">背景標準差 s</th><td>3 cps</td></tr><tr><th scope="row">檢量線斜率 m</th><td>1,400 cps／(µg/L)</td></tr><tr><th scope="row">t 值（雙尾 95%）</th><td>2.262</td></tr><tr><th scope="row">t × s / m</th><td>約 0.005 µg/L</td></tr></table></div>
     </div>
     <div class="discussion" aria-live="polite">
-      <div id="note0"><h2>如何由訊號求濃度？</h2><p>在直線範圍內，訊號 y 和濃度 x 的關係可寫為 y = mx + b。斜率 m 代表濃度每增加一個單位，訊號增加多少。b 是截距。</p><p>量到未知樣品的訊號後，可由 x = (y − b) / m 求得濃度。</p></div>
-      <div id="note1" hidden><h2>訊號漂移時怎麼處理？</h2><p>在標準溶液和樣品中加入相同濃度的內標準（internal standard）。以待測離子訊號除以內標準訊號，再對濃度建立檢量線。</p><p>若兩者受到相似程度的訊號漂移，取比值可減少影響。選用前須確認樣品本底和質譜干擾。</p></div>
+      <div id="note0"><h2>外標法 <span lang="en">External standard calibration</span></h2><p>將標準溶液與樣品分開配製。量測各標準溶液的訊號，以濃度 x 為橫軸、訊號 y 為縱軸，建立檢量線（calibration curve）。</p><p>若檢量線為 y = mx + b，從樣品訊號扣除截距 b，再除以斜率 m，即得濃度。圖中每秒約 400 次計數對應約 0.4 µg/L。</p></div>
+      <div id="note1" hidden><h2>內標法 <span lang="en">Internal standard method</span></h2><p>使空白、標準溶液和樣品中的內標準濃度相同。待測元素和內標準的訊號若按相同比例變化，比值就不變。</p><p>以火焰光譜法測鈉為例，鋰是內標準。鈉、鋰訊號比為 4.4 ÷ 95 ≈ 0.0463，對應的鈉濃度約為 3.55 ppm。</p></div>
+      <div id="addition-note" hidden><h2>標準添加法 <span lang="en">Standard additions</span></h2><p>以比色法測鐵為例，各取 10.00 mL 水樣，分別加入 0、5、10、15、20 mL 的 11.1 ppm 鐵標準液。顯色後定容至 50.00 mL，量測吸光度。</p><p>直線外推至吸光度為零，截距為 −6.314 mL。原水樣中鐵的濃度為 11.1 × 6.314 ÷ 10.00 ≈ 7.01 ppm。</p></div>
+      <div id="isotope-note" hidden><h2>同位素稀釋法 <span lang="en">Isotope dilution</span></h2><p>在樣品中加入已知量、富含 ⁶⁵Cu 的標準品。混合均勻後，⁶⁵Cu／⁶³Cu 由約 0.45 增至 1，兩種同位素的莫耳數相等。</p><p>由混合前後的同位素比值，可算出原樣中銅的莫耳數約為添加量的 2.62 倍。再除以取樣體積，即得原樣的莫耳濃度。</p></div>
+      <div id="standards-note" hidden><h2>如何選擇內標準？</h2><p>選用樣品中含量可忽略、沒有明顯質譜干擾，又能反映待測元素訊號變化的同位素。</p><p>在感應耦合電漿質譜法中，常依待測離子的質荷比範圍選用不同的內標準。</p></div>
       <div id="note2" hidden><h2>多小的訊號能與背景區分？</h2><p>每秒計數（counts per second, cps）的背景標準差愈小，或檢量線斜率愈大，計算出的檢出極限（detection limit）就愈低。</p><p>自由度為 9 時，2.262 × 3 ÷ 1,400 約為 0.00485 µg/L。不同檢測方法可能採用不同的計算規定。</p></div>
     </div>
   </div>

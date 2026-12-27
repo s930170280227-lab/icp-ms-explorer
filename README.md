@@ -10,7 +10,7 @@ ICP-MS Explorer 是輔仁大學微系統整合暨化學分析實驗室（MI&CAL�
 
 | 要修改的內容 | 對應位置 |
 | --- | --- |
-| 首頁的七個部件、三個工具入口 | `index.html` |
+| 首頁的七個部件、質荷比與三個工具入口 | `index.html` |
 | 全站共用參考資料與圖像出處 | `references.html` |
 | 霧化器剖面與噴嘴 | `components/nebulizer.html`、`css/nebulizer.css`、`js/nebulizer.js` |
 | 各部件、白努利定理、游離能與延伸入口 | `components/`、`css/lesson.css`、`js/lesson.js`、`js/bernoulli.js` |
@@ -27,7 +27,9 @@ ICP-MS Explorer 是輔仁大學微系統整合暨化學分析實驗室（MI&CAL�
 
 延伸單元包括樣品導入方式、霧化與傳送效率、電漿分區與操作條件、質量掃描與解析度、偵測模式與無感時間、微通道板偵測器、從訊號到濃度、同位素與天然豐度。各頁出處列於 `references.html`。
 
-四極柱的延伸單元另有 `components/cell.html`（反應／碰撞室）、`components/msms.html`（串聯質譜）與 `components/tof.html`（飛行時間式質量分析器）。
+四極柱的延伸單元另有 `components/cell.html`（反應／碰撞室）、`components/msms.html`（串聯質譜）、`components/tof.html`（飛行時間式質量分析器）及 `components/sector.html`（扇形磁場質量分析器）。
+
+`components/mz.html` 說明質荷比，從首頁、四極柱、游離能與扇形磁場頁進入。偵測器的量測設定見 `components/dwell.html`。`components/calibration.html` 包含外標法、內標法、標準添加法、同位素稀釋法、內標元素和檢出極限。
 
 ## 圖片出處
 
