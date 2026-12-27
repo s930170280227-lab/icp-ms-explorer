@@ -29,7 +29,7 @@ ICP-MS Explorer 是輔仁大學微系統整合暨化學分析實驗室（MI&CAL�
 
 四極柱的延伸單元另有 `components/cell.html`（反應／碰撞室）、`components/msms.html`（串聯質譜）、`components/tof.html`（飛行時間式質量分析器）及 `components/sector.html`（扇形磁場質量分析器）。
 
-`components/mz.html` 說明質荷比，從首頁、四極柱、游離能與扇形磁場頁進入。偵測器的量測設定見 `components/dwell.html`。`components/calibration.html` 包含外標法、內標法、標準添加法、同位素稀釋法、內標元素和檢出極限。
+`components/mz.html` 說明質荷比，從首頁、四極柱、游離能與扇形磁場頁進入。偵測器的量測設定見 `components/dwell.html`。`components/calibration.html` 包含外標法、內標法、內標元素、標準添加法、同位素稀釋法和檢出極限。
 
 ## 圖片出處
 

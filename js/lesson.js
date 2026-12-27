@@ -131,7 +131,9 @@ for(const group of document.querySelectorAll('.tabs,#ignition')){
     next.click();
   });
 }
-const requestedView = Number(search.get('view'));
+// Keep bookmarked view numbers stable when lesson tabs move.
+const savedView = options.findIndex(button => button.dataset.viewId === search.get('view'));
+const requestedView = savedView >= 0 ? savedView : Number(search.get('view'));
 // Preserve links to the two former lens views and the later diagrams.
 const viewIndex = document.getElementById('ion-lens') && requestedView>=2 ? requestedView-1 : requestedView;
 if (options.length) choose(options[viewIndex] ? viewIndex : 0);
