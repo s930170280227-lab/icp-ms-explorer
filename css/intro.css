@@ -1,13 +1,14 @@
 #overview .frame {max-width:100%}
 #overview .viewer {gap:8px}
 #overview .tabs button {padding-inline:clamp(14px,2vw,30px)}
-.sequence {display:flex;align-items:center;justify-content:space-between}
-.sequence {gap:clamp(4px,1vw,15px);margin:5px auto;max-width:520px}
+.sequence {
+  display:flex;align-items:center;gap:clamp(4px,1vw,15px);
+  margin:5px auto;max-width:520px
+}
 .sequence button {
-  padding:6px 4px;border:1px solid var(--edge);border-radius:10px;
+  flex:1;padding:6px 4px;border:1px solid var(--edge);border-radius:10px;
   font-size:clamp(14px,1.3vw,16px);line-height:1.45;color:var(--dark);background:white
 }
-.sequence button {flex:1}
 .sequence button:hover {background:var(--ice)}
 .sequence button[aria-pressed=true] {
   border-color:var(--teal);background:#d6f4ee;box-shadow:inset 0 0 0 1px var(--teal)
@@ -19,8 +20,27 @@
 .solution svg {width:26%;height:auto;max-width:152px}
 .solution strong {display:block;color:var(--dark);font-size:clamp(23px,2.55vw,32px);margin:4px 0}
 .solution p {font-size:clamp(14px,1.45vw,17px)}
-#sensitivity .concept {margin-top:16px;border:1px solid var(--edge);padding:8px 12px;background:white}
-#sensitivity .concept:hover {text-decoration:none;background:#e1f6f1}
+#overview .discussion .concept {
+  margin-top:12px;padding:6px 10px;color:#265574;border:1px solid #cfe1ee;
+  background:#f1f7fb;font-size:14px
+}
+#overview .discussion .concept:is(:hover,:focus-visible) {background:#deedf7;border-color:#8fb9d4;text-decoration:none}
+#spectrum [data-peak] {cursor:pointer;color:#2767ad;outline:none}
+#spectrum [data-peak] rect {fill:transparent}
+#spectrum [data-peak] path {stroke:currentColor;stroke-width:4}
+#spectrum [data-peak] text {fill:currentColor;font:600 24px "Segoe UI",sans-serif}
+#spectrum [data-peak] text:last-child {font-size:21px}
+#spectrum [aria-pressed=true] {color:var(--dark)}
+#spectrum [aria-pressed=true] path {stroke-width:6}
+#spectrum [aria-pressed=true] rect {fill:#0a9b8615}
+#spectrum [data-peak]:is(:hover,:focus-visible) rect {stroke:currentColor;stroke-dasharray:5 4}
+.peak-info {padding-left:12px;margin-top:12px;border-left:3px solid #59b5aa}
+#overview .peak-info p {margin-top:3px}
+#ion {font-size:18px}
+@media(max-width:540px){
+  #spectrum [data-peak] text {font-size:26px}
+  #spectrum [data-peak] text:last-child {font-size:24px}
+}
 @media(min-width:941px) and (max-width:1200px){
   #overview .discussion {padding:9px 14px}
   #overview .viewer {gap:4px}
@@ -33,4 +53,5 @@
 }
 @media(max-width:660px){
   #overview .tabs button {padding-inline:12px}
+  .sequence button {min-height:42px}
 }

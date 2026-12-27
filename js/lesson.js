@@ -26,7 +26,7 @@ if(document.getElementById('mz') && search.get('view')==='2'){
 const mzOrigin=document.querySelector('#mz-origin, #mass-scan .return');
 if(mzOrigin){
   const origin=search.get('origin');
-  const titles={plasma:'電漿',quadrupole:'四極柱',ionization:'游離能與二價離子',sector:'扇形磁場質量分析器',tof:'飛行時間式質量分析器'};
+  const titles={intro:'「ICP-MS 能做什麼？」',plasma:'電漿',quadrupole:'四極柱',ionization:'游離能與二價離子',sector:'扇形磁場質量分析器',tof:'飛行時間式質量分析器'};
   if(Object.hasOwn(titles,origin)){
     const params=new URLSearchParams(search);
     params.delete('origin');

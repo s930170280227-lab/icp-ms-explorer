@@ -6,9 +6,9 @@
   const illustration = document.querySelector('#journey svg');
   const descriptions = [
     illustration.getAttribute('aria-label'),
-    '霧滴進入氬電漿，產生一價鈰離子。',
+    '霧滴進入氬電漿，鈰 140 原子失去一個電子，形成一價正離子。',
     '介面錐、離子透鏡、四極柱與偵測器依序傳送、聚焦、篩選與偵測離子。',
-    '鈰溶液質譜選峰。m/z 16、40、80 和 140 分別為氧、氬、氬二聚體和鈰的一價正離子。'
+    '鈰溶液的質譜。選取質譜峰以查看離子組成。'
   ];
   steps.forEach((button, i) => {
     button.addEventListener('click', () => {
@@ -17,9 +17,42 @@
         drawings[n].toggleAttribute('hidden', n !== i);
         notes[n].hidden = n !== i;
       });
+      illustration.setAttribute('role', drawings[i].id === 'spectrum' ? 'group' : 'img');
       illustration.setAttribute('aria-label', descriptions[i]);
     });
   });
+
+  const details = {
+    16: '氧 16 原子失去一個電子，形成 ¹⁶O⁺。它的整數 m/z 為 16。',
+    40: '氬氣用來產生電漿。⁴⁰Ar 原子失去一個電子，就形成 ⁴⁰Ar⁺。',
+    80: '兩個 ⁴⁰Ar 原子組成的離子只帶一個正電荷，因此整數 m/z 為 40 + 40 = 80。',
+    140: '這是鈰的峰。要從訊號強度求出鈰濃度，還需要用標準溶液校正。'
+  };
+  const peaks = [...document.querySelectorAll('#spectrum [data-peak]')];
+  const link = document.getElementById('peak-link');
+  function selectPeak(peak) {
+    const mass = peak.dataset.peak;
+    for (const item of peaks) item.setAttribute('aria-pressed', item === peak);
+    document.getElementById('ion').textContent = 'm/z ' + mass + '　' + peak.querySelector('text').textContent;
+    document.getElementById('explanation').textContent = details[mass];
+    link.search = new URLSearchParams({origin:'intro', step:4, peak:mass, view:mass === '80' ? 1 : 0});
+  }
+  peaks.forEach((peak, index) => {
+    peak.addEventListener('click', () => selectPeak(peak));
+    peak.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const offset = {ArrowLeft:-1, ArrowRight:1, Enter:0, ' ':0}[event.key];
+      if (offset === undefined) return;
+      event.preventDefault();
+      const next = peaks[(index + offset + peaks.length) % peaks.length];
+      next.focus();
+      selectPeak(next);
+    });
+  });
+  const params = new URLSearchParams(location.search);
+  selectPeak(peaks.find(peak => peak.dataset.peak === params.get('peak')) || peaks.at(-1));
+  const step = Number(params.get('step'));
+  if (Number.isInteger(step) && step >= 1 && step <= steps.length) steps[step - 1].click();
 
   const units = document.querySelectorAll('#scale button');
   for (const button of units) {
