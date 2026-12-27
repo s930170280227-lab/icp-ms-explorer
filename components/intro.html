@@ -6,10 +6,9 @@
   <title>ICP-MS 能做什麼？ ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css">
   <link rel="stylesheet" href="../css/lesson.css?v=6876024">
-  <link rel="stylesheet" href="../css/range.css">
-  <link rel="stylesheet" href="../css/intro.css?v=lod2">
+  <link rel="stylesheet" href="../css/intro.css?v=units1">
   <script defer src="../js/lesson.js"></script>
-  <script defer src="../js/intro.js?v=lod2"></script>
+  <script defer src="../js/intro.js?v=units1"></script>
 </head>
 <body>
 <main class="lesson module" id="overview">
@@ -72,24 +71,31 @@
         </div>
       </div>
       <div id="scale" class="frame" hidden>
-        <svg class="figure" viewBox="0 0 560 168" role="img" id="response">
-          <text x="10" y="21">淨訊號（cps）</text>
-          <text x="416" y="21" class="scale-label">雙對數示意圖</text>
-          <path class="axis" d="M60 40H520M60 100H520M60 160H520"/>
-          <path class="lead" d="M60 30V160H520"/>
-          <text x="10" y="46">10⁶</text><text x="10" y="106">10³</text><text x="10" y="165">1</text>
-          <path class="ray" id="trend"/>
-          <path class="guide-line" id="projection"/>
-          <path class="lost" id="limit"/>
-          <text class="gold" x="330" y="132">門檻 9 cps</text>
-          <circle class="teal" id="point" r="7"/>
-        </svg>
-        <label class="sr" for="level">調整鎘濃度</label>
-        <input type="range" min="0" max="600" value="100" step="1" id="level">
-        <div class="presets" role="group" aria-label="選取鎘濃度">
-          <button value="0">1 ppt</button><button value="300">1 ppb</button><button value="600">1 ppm</button>
+        <div class="solution">
+          <svg viewBox="0 0 148 154" aria-hidden="true">
+            <defs>
+              <linearGradient id="water" x2="0" y2="1">
+                <stop stop-color="#d5f6f2"/><stop offset="1" stop-color="#8ad9d2"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="76" cy="142" rx="62" ry="6" fill="#e2f2f3" stroke="none"/>
+            <path d="M22 46Q47 40 76 46T130 46V130Q130 141 118 141H34Q22 141 22 130Z" stroke="none" fill="url(#water)"/>
+            <path d="M22 46Q47 40 76 46T130 46" stroke="#40b5ac"/>
+            <path d="M137 12H130V130Q130 141 118 141H34Q22 141 22 130V32L8 12H115" stroke="#44677e" stroke-width="3"/>
+            <path d="M22 46H42M22 64H33M22 82H42M22 100H33M22 118H42" stroke="#44677e"/>
+            <text x="81" y="97" fill="#10535c" stroke="none" text-anchor="middle" font-size="23" font-weight="700">1 L</text>
+          </svg>
+          <div aria-live="polite" aria-atomic="true">
+            <p>每公升稀水溶液約含</p>
+            <strong id="mass">1 奈克（ng）</strong>
+            <p id="comparison">濃度是 1 ppb 的千分之一</p>
+          </div>
         </div>
-        <p class="caption"><span>稀水溶液</span>　<span>1 ppt ≈ 1 ng/L</span>　<span>1 ppb ≈ 1 µg/L</span>　<span>1 ppm ≈ 1 mg/L</span></p>
+        <div class="sequence" role="group" aria-label="比較稀水溶液的濃度">
+          <button aria-pressed="false" data-mass="1 毫克（mg）" data-comparison="濃度是 1 ppb 的 1,000 倍">1 ppm</button>
+          <button aria-pressed="false" data-mass="1 微克（µg）" data-comparison="濃度是 1 ppm 的千分之一">1 ppb</button>
+          <button aria-pressed="true" data-mass="1 奈克（ng）" data-comparison="濃度是 1 ppb 的千分之一">1 ppt</button>
+        </div>
       </div>
     </div>
     <div class="discussion">
@@ -115,21 +121,14 @@
         </div>
       </div>
       <div id="sensitivity" hidden>
-        <h2>多低的濃度還能分辨？</h2>
-        <p>即使是空白溶液，訊號也會波動。能可靠地將待測物訊號與空白區分開來的最低濃度，稱為<b>偵測極限（LOD）</b>。</p>
-        <div id="result" role="status">
-          <div class="values">
-            <div>鎘濃度<output id="concentration" for="level"></output></div>
-            <div>推算淨訊號<output id="net" for="level"></output></div>
-          </div>
-          <div class="compare"><b id="relation"></b><button id="jump">移到門檻</button></div>
-        </div>
-        <p>在這個例子中，鎘的 LOD 約為 <b>6.4 ppt</b>。換了元素或量測條件，LOD 也可能改變。</p>
+        <h2>1 ppt 有多低？</h2>
+        <p>有些元素在一公升水中只有<b>幾奈克</b>，ICP-MS 仍能偵測得到。實際能測多低，取決於元素和分析條件。</p>
+        <p>濃度越低，訊號就越難與空白區分。能可靠區分兩者的最低濃度，稱為<b>偵測極限（LOD）</b>。</p>
+        <a class="concept" href="detection-limit.html?origin=intro">偵測極限怎麼算？ →</a>
       </div>
     </div>
   </div>
   <footer>
-    <a class="concept" href="detection-limit.html?origin=intro">認識偵測極限（LOD）</a>
     <a href="../references.html#intro">參考資料</a>
   </footer>
 </main>

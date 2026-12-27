@@ -1,7 +1,6 @@
 'use strict';
 (() => {
-  const byId = id => document.getElementById(id);
-  const steps = [...document.querySelectorAll('.sequence button')];
+  const steps = [...document.querySelectorAll('#journey .sequence button')];
   const drawings = document.querySelectorAll('#journey svg > g');
   const notes = document.querySelectorAll('#principle > div');
   const illustration = document.querySelector('#journey svg');
@@ -22,48 +21,12 @@
     });
   });
 
-  const slope = 1400;
-  const blankSD = 3;
-  const threshold = 3 * blankSD;
-  const level = byId('level');
-  const format = value => value.toLocaleString('en-US', {maximumSignificantDigits: 4});
-  const y = cps => 160 - 20 * Math.log10(cps);
-  const signalAt = ppt => slope * ppt / 1000;
-  byId('trend').setAttribute('d', 'M60 ' + y(signalAt(1)) + 'L520 ' + y(signalAt(1e6)));
-  byId('limit').setAttribute('d', 'M60 ' + y(threshold) + 'H520');
-  const shortcuts = document.querySelectorAll('.presets button');
-  // Use the closest slider tick for the exact threshold so it is keyboard accessible.
-  const limitPpt = 1000 * threshold / slope;
-  const limitTick = Math.round(100 * Math.log10(limitPpt));
-  function update() {
-    const tick = level.valueAsNumber;
-    const atLimit = tick === limitTick;
-    const ppt = atLimit ? limitPpt : 10 ** (tick / 100);
-    const cps = atLimit ? threshold : signalAt(ppt);
-    const x = 60 + 460 * Math.log10(ppt) / 6;
-    level.style.setProperty('--fill', tick / 6 + '%');
-    byId('projection').setAttribute('d', 'M60 ' + y(cps) + 'H' + x + 'V160');
-    byId('point').setAttribute('cx', x);
-    byId('point').setAttribute('cy', y(cps));
-    const label = ppt >= 1e6 ? '1 ppm' : ppt >= 1000 ? format(ppt / 1000) + ' ppb' : format(ppt) + ' ppt';
-    const relation = atLimit ? '剛好達到門檻' : cps < threshold ? '低於偵測門檻' : '高於偵測門檻';
-    level.setAttribute('aria-valuetext', label);
-    byId('concentration').textContent = label;
-    byId('net').textContent = format(cps) + ' cps';
-    byId('relation').textContent = relation;
-    byId('result').classList.toggle('below', cps < threshold);
-    byId('response').setAttribute('aria-label', '鎘濃度 ' + label + '，推算淨訊號 ' + format(cps) + ' cps，' + relation + '。');
-    shortcuts.forEach(b => b.setAttribute('aria-pressed', b.value === level.value));
+  const units = document.querySelectorAll('#scale button');
+  for (const button of units) {
+    button.addEventListener('click', () => {
+      for (const unit of units) unit.setAttribute('aria-pressed', unit === button);
+      document.getElementById('mass').textContent = button.dataset.mass;
+      document.getElementById('comparison').textContent = button.dataset.comparison;
+    });
   }
-  byId('jump').addEventListener('click', () => {
-    level.value = limitTick;
-    update();
-    level.focus({preventScroll:true});
-  });
-  level.addEventListener('input', update);
-  shortcuts.forEach(button => button.addEventListener('click', () => {
-    level.value = button.value;
-    update();
-  }));
-  update();
 })();
