@@ -26,7 +26,7 @@
     16: '氧 16 原子失去一個電子，形成 ¹⁶O⁺。它的整數 m/z 為 16。',
     40: '氬氣用來產生電漿。⁴⁰Ar 原子失去一個電子，就形成 ⁴⁰Ar⁺。',
     80: '兩個 ⁴⁰Ar 原子組成的離子只帶一個正電荷，因此整數 m/z 為 40 + 40 = 80。',
-    140: '這是鈰的峰。要從訊號強度求出鈰濃度，還需要用標準溶液校正。'
+    140: '¹⁴⁰Ce⁺ 的質量數為 140，帶一個正電荷，峰位在 m/z 140。'
   };
   const peaks = [...document.querySelectorAll('#spectrum [data-peak]')];
   const link = document.getElementById('peak-link');
