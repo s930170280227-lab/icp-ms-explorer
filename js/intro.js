@@ -54,12 +54,15 @@
   const step = Number(params.get('step'));
   if (Number.isInteger(step) && step >= 1 && step <= steps.length) steps[step - 1].click();
 
-  const units = document.querySelectorAll('#scale button');
+  const units = [...document.querySelectorAll('#scale button')];
+  const lod = document.querySelector('#sensitivity a');
   for (const button of units) {
     button.addEventListener('click', () => {
       for (const unit of units) unit.setAttribute('aria-pressed', unit === button);
+      lod.search = new URLSearchParams({origin:'intro', unit:button.dataset.unit});
       document.getElementById('mass').textContent = button.dataset.mass;
       document.getElementById('comparison').textContent = button.dataset.comparison;
     });
   }
+  units.find(button => button.dataset.unit === params.get('unit'))?.click();
 })();

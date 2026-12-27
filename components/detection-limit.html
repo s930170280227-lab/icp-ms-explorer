@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../css/range.css">
   <link rel="stylesheet" href="../css/detection-limit.css?v=lod4">
   <script defer src="../js/lesson.js"></script>
-  <script defer src="../js/detection-limit.js?v=lod6"></script>
+  <script defer src="../js/detection-limit.js?v=lod7"></script>
 </head>
 <body>
 <main class="lesson module" id="detection-limit">
@@ -54,7 +54,7 @@
           <text x="392.5" y="188">110</text><text x="505" y="188">120</text>
           <text x="280" y="216">訊號（cps）</text>
         </svg>
-        <div class="legend"><span class="threshold">訊號門檻</span><span class="sample">樣品訊號</span></div>
+        <div class="legend"><span class="threshold">訊號門檻</span><span class="sample">樣品訊號</span><small>峰高固定，僅比較分布寬度</small></div>
       </div>
       <div class="frame" id="line-plot" hidden>
         <svg class="figure" viewBox="0 0 560 239" role="img" id="calibration-line">
@@ -76,7 +76,7 @@
     <div class="discussion">
       <div id="blank-note">
         <h2>背景訊號會上下波動</h2>
-        <p>反覆量測不含待測物的空白溶液，每秒計數（cps）仍有高有低。<b>平均值</b>表示背景高低，<b>標準差 s</b> 表示波動大小。</p>
+        <p>量測不含待測物的空白溶液（blank），每秒計數仍會波動。<b>平均值</b>代表背景高低，<b>標準差</b>（standard deviation, s）代表波動大小。</p>
         <label for="noise">空白標準差 s <output id="noise-out" for="noise"></output></label>
         <input id="noise" type="range" min="1" max="6" step="0.5" value="3">
         <div class="ends"><span>1 cps</span><span>6 cps</span></div>

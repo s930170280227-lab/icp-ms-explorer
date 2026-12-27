@@ -99,7 +99,6 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 @media(max-width:940px){.lesson footer {flex-wrap:wrap}}
 
 #calibration .tabs button,#mass-scan .tabs button {padding-inline:clamp(6px,.72vw,11px);min-width:0}
-#calibration .discussion h2 span {display:block}
 #calibration .frame {max-width:100%;min-height:0}
 #calibration .figure text {font-size:19px}
 #calibration .figure text[text-anchor="end"] {text-anchor:end}
@@ -170,7 +169,7 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 #mz tbody :is(th,td) {font:600 clamp(17px,1.6vw,21px)/1.4 "Segoe UI",sans-serif}
 #mz tbody td:last-child {color:var(--dark)}
 
-.lesson .discussion h2 span[lang="en"] {display:inline-block;font:500 clamp(16px,1.35vw,18px)/1.35 "Segoe UI",sans-serif;color:var(--text)}
+.lesson .discussion h2 span[lang="en"] {display:block;font:500 clamp(16px,1.35vw,18px)/1.35 "Segoe UI",sans-serif;color:var(--text);text-wrap:balance}
 .lesson .discussion p {text-wrap:pretty}
 @media(min-width:941px) {
   :is(#detector,#interface,#ionization,#plasma,#quadrupole,#spray-chamber) .work {
@@ -218,6 +217,8 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 .rate-demo {margin:auto;width:90%;line-height:1.9;font-variant-numeric:tabular-nums}
 .rate-demo input {width:100%;display:block;margin:12px 0;accent-color:var(--teal)}
 .equation {margin-bottom:12px;background:#e2f6f2;text-align:center;color:var(--dark);font-size:20px;padding:6px;border-radius:10px}
+#overlap .viewer {justify-content:flex-start}
+#overlap .frame {margin-block:auto}
 .strength {display:flex;align-items:center;gap:10px;font-size:15px;color:#914610;font-weight:600}
 .strength span {color:var(--text);font-size:14px;font-weight:400}
 .strength input {width:clamp(170px,20vw,250px);margin:0;accent-color:#ae5716;cursor:pointer}

@@ -11,7 +11,7 @@
 <body>
 <main class="lesson module detail" id="calibration">
   <header><a class="back return" href="detector.html">← 返回偵測器</a><a href="../index.html">首頁</a></header>
-  <div class="intro"><h1>從訊號到濃度</h1><p>定量分析利用已知濃度或組成的標準品，從樣品的訊號、訊號比或同位素比值求出待測元素的濃度。</p></div>
+  <div class="intro"><h1>從訊號到濃度</h1><p>定量分析（quantitative analysis）利用已知濃度或組成的標準品，由樣品訊號、訊號比或同位素比值求出濃度。</p></div>
   <div class="panel work">
     <div class="viewer">
       <div class="tabs" role="group" aria-label="從訊號到濃度">
@@ -75,7 +75,7 @@
           <path class="lost" d="M162 186L258 144.5"/>
           <circle class="gold" cx="162" cy="186" r="6"/>
           <text x="162" y="97" class="gold">截距</text>
-          <path class="lost" d="M162 106V173"/>
+          <path class="lost" d="M162 106V166"/><path class="gold" d="M155 163H169L162 176Z"/>
           <circle class="blue" cx="258" cy="145" r="5"/><circle class="blue" cx="354" cy="103" r="5"/>
           <circle class="blue" cx="498" cy="40" r="5"/>
         </svg>
@@ -118,9 +118,9 @@
     <div class="discussion" aria-live="polite">
       <div id="note0">
         <h2>外標法 <span lang="en">External standard calibration</span></h2>
-        <p>先量測空白溶液，再量測濃度為 2、5 和 10&nbsp;ppb 的標準溶液。以濃度為橫軸、離子訊號為縱軸，建立檢量線。</p>
+        <p>先量測空白溶液，再量測濃度為 2、5 和 10&nbsp;ppb 的標準溶液。以濃度為橫軸、離子訊號為縱軸，建立檢量線（calibration curve）。</p>
         <p>量測樣品後，由訊號查出濃度。圖中約 <b>55,000&nbsp;cps</b> 對應 <b>5&nbsp;ppb</b>。</p>
-        <p>標準溶液與樣品的基質若差異太大，相同濃度可能產生不同的訊號。</p>
+        <p>標準溶液與樣品的基質（matrix）若差異太大，相同濃度可能產生不同的訊號。</p>
       </div>
       <div id="note1" hidden>
         <h2>內標法 <span lang="en">Internal standard method</span></h2>
@@ -130,15 +130,15 @@
       </div>
       <div id="addition-note" hidden>
         <h2>標準添加法 <span lang="en">Standard additions</span></h2>
-        <p>將樣品分成三等份。一份不加標準液，另兩份的添加濃度分別為 2 和 5&nbsp;ppb。扣除空白訊號後，以添加濃度為橫軸、淨訊號為縱軸作圖。</p>
-        <p>將直線向左延伸至淨訊號為零，橫軸截距約為 <b>−2&nbsp;ppb</b>，表示未添加時的濃度約為 <b>2&nbsp;ppb</b>。</p>
+        <p>取三份等量樣品，一份不加標準液，另兩份加標準液。定容至相同體積後，添加濃度為 0、2 和 5&nbsp;ppb。以添加濃度為橫軸、扣除空白後的淨訊號為縱軸作圖。</p>
+        <p>直線向左延伸，橫軸截距約為 <b>−2&nbsp;ppb</b>。定容後樣品的濃度約為 <b>2&nbsp;ppb</b>，乘以稀釋倍數即可求得原樣品濃度。</p>
         <p>在線性範圍內，這種方法能減少基質造成的偏差，但無法消除質譜峰重疊的干擾。</p>
       </div>
       <div id="isotope-note" hidden>
         <h2>同位素稀釋法 <span lang="en">Isotope dilution</span></h2>
         <p>在 250&nbsp;mg 的果樹葉樣品中加入 4&nbsp;µg 的純 ⁶⁵Cu。混合均勻並達到同位素平衡後，⁶⁵Cu 的占比由 <b>30.91%</b> 升至 <b>71.4%</b>。</p>
         <p>由混合後的 <span class="keep">⁶⁵Cu／⁶³Cu</span> 比值、添加量和同位素組成，估算出原樣品的銅含量約為 <b>11.3&nbsp;µg/g</b>。</p>
-        <p>量測時須排除質譜干擾，並校正質量歧視（mass bias）。</p>
+        <p>量測時須排除質譜干擾，並校正質量歧視（mass discrimination）。</p>
       </div>
     </div>
   </div>

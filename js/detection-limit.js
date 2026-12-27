@@ -18,7 +18,10 @@
   const detectorTab = Number.isInteger(from) && from >= 0 && from <= 3 ? from : 0;
   const parent = byId('to-parent');
   if (params.get('origin') === 'intro') {
-    parent.href = 'intro.html?view=1';
+    const target = new URLSearchParams({view:'1'});
+    const unit = params.get('unit');
+    if (['ppm', 'ppb', 'ppt'].includes(unit)) target.set('unit', unit);
+    parent.href = 'intro.html?' + target;
     parent.textContent = '← 返回「能測多低」';
   } else if (params.get('origin') === 'detector') {
     parent.href = 'detector.html?view=' + detectorTab;

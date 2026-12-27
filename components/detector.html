@@ -41,9 +41,9 @@
     <div class="discussion">
       <div aria-live="polite" aria-atomic="true">
         <div id="note4" hidden><h2>分立式電子倍增器</h2><p>iCAP RQ 使用分立式電子倍增器（discrete dynode electron multiplier）。每一級電極都有不同的電位，電子在電場中加速，撞擊下一級電極時釋放更多二次電子。</p><p>訊號較弱時逐一計數脈衝，訊號較強時可利用類比電流量測。</p></div>
-        <div id="note0"><h2>連續式電子倍增器</h2><p>入口施加負高壓，吸引正離子進入彎管。正離子撞擊內壁，釋出二次電子（secondary electrons）。</p><p>沿管壁往收集端，電位逐漸升高。電子在電場中加速，反覆撞擊內壁，產生更多電子，最後到達收集極。</p></div>
+        <div id="note0"><h2>連續式電子倍增器 <span lang="en">Continuous dynode electron multiplier</span></h2><p>入口施加負高壓，吸引正離子進入彎管。正離子撞擊內壁，釋出二次電子（secondary electrons）。</p><p>沿管壁往收集端，電位逐漸升高。電子在電場中加速，反覆撞擊內壁，產生更多電子，最後到達收集極。</p></div>
         <div id="note1" hidden><h2>二次電子的產生</h2><p>電子在電場中加速，撞擊另一側管壁，再釋出更多二次電子。經過多次撞擊，電子數目逐次增加，最後由收集極收集。</p></div>
-        <div id="note2" hidden><h2>每秒計數 <span lang="en">Counts per second, cps</span></h2><p>每秒計數等於脈衝數除以量測時間（秒）。此例假設每個脈衝都可分辨。<output id="rate" class="calc"></output></p></div>
+        <div id="note2" hidden><h2>每秒計數 <span lang="en">Counts per second, cps</span></h2><p>脈衝計數（pulse counting）時，將脈衝數除以秒數，即為每秒計數。此例假設每個脈衝都可分辨。<output id="rate" class="calc"></output></p></div>
       </div>
       <div id="count-control" hidden class="counter"><label for="events">脈衝數</label><input id="events" type="range" min="0" max="20" value="8"><output id="events-value" for="events"></output><label for="duration">時間</label><input id="duration" type="range" min="100" max="1000" step="100" value="200"><output id="time-value" for="duration"></output></div>
     </div>
