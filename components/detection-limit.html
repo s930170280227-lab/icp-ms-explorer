@@ -3,28 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>檢出極限 ｜ ICP-MS Explorer</title>
+  <title>偵測極限 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css">
   <link rel="stylesheet" href="../css/lesson.css?v=6876024">
-  <link rel="stylesheet" href="../css/detection-limit.css">
+  <link rel="stylesheet" href="../css/range.css">
+  <link rel="stylesheet" href="../css/detection-limit.css?v=lod2">
   <script defer src="../js/lesson.js"></script>
-  <script defer src="../js/detection-limit.js?v=intro"></script>
+  <script defer src="../js/detection-limit.js?v=lod2"></script>
 </head>
 <body>
 <main class="lesson module" id="detection-limit">
   <header><a class="back" id="to-parent" href="calibration.html?view=5">← 返回「從訊號到濃度」</a><a href="../index.html">首頁</a></header>
   <div class="intro">
-    <h1>檢出極限 <span lang="en">Detection limit, DL</span></h1>
-    <p>多低的濃度還能與空白區分？依 Skoog 例題估算 <b>DL = 3s / m</b>，s 為空白訊號標準差，m 為檢量線斜率。</p>
+    <h1>偵測極限 <span lang="en">Limit of detection, LOD</span></h1>
+    <p><b>偵測極限（LOD）</b>是指在指定的分析條件下，能可靠地將待測物訊號與空白區分開來的最低濃度。</p>
   </div>
   <div class="panel work">
     <div class="viewer">
-      <div class="tabs" role="group" aria-label="檢出極限教學">
+      <div class="tabs" role="group" aria-label="偵測極限教學">
         <button aria-pressed="true" aria-controls="blank-plot blank-note">背景訊號</button>
-        <button aria-pressed="false" aria-controls="curve-plot curve-note">檢出極限</button>
+        <button aria-pressed="false" aria-controls="curve-plot curve-note">偵測極限</button>
         <button aria-pressed="false" aria-controls="line-plot line-note">靈敏度</button>
-        <button aria-pressed="false" aria-controls="examples example-note">計算實例</button>
-        <button aria-pressed="false" aria-controls="lab lab-note">實驗室應用</button>
       </div>
       <div class="frame" id="blank-plot">
         <svg class="figure" viewBox="0 0 560 222" role="img" id="readings">
@@ -43,7 +42,7 @@
       </div>
       <div class="frame" id="curve-plot" hidden>
         <svg class="figure" viewBox="0 0 560 222" role="img" id="bell">
-          <text x="97" y="20" class="teal">空白訊號分布</text>
+          <text x="118" y="20" class="teal">空白訊號分布</text>
           <text x="448" y="20" class="gold" id="cut-label"></text>
           <path id="density" fill="#d6f2ed" stroke="#087d79" stroke-width="2.5"/>
           <path class="lead" d="M30 166H530"/>
@@ -55,7 +54,7 @@
           <text x="392.5" y="188">110</text><text x="505" y="188">120</text>
           <text x="280" y="216">訊號（cps）</text>
         </svg>
-        <div class="legend"><span class="threshold">檢出門檻</span><span class="sample">樣品訊號</span></div>
+        <div class="legend"><span class="threshold">偵測門檻</span><span class="sample">樣品訊號</span></div>
       </div>
       <div class="frame" id="line-plot" hidden>
         <svg class="figure" viewBox="0 0 560 239" role="img" id="calibration-line">
@@ -67,99 +66,39 @@
           <path id="fit" class="jet"/>
           <path id="projection" class="lost"/>
           <circle r="6" id="crossing" fill="#ae5716"/>
-          <text id="dl-label" class="gold">DL</text>
+          <text id="dl-label" class="gold">LOD</text>
           <text x="56" y="202">0</text><text x="215" y="202">0.01</text><text x="373" y="202">0.02</text><text x="532" y="202">0.03</text>
           <text x="294" y="232">濃度（µg/L）</text>
         </svg>
-        <p class="caption">虛線從 3s 對到檢量線，再往下讀出檢出極限。</p>
-      </div>
-      <div class="frame" id="examples" hidden>
-        <div class="choices" role="group" aria-label="選擇教材例題">
-          <button data-example="cd" aria-pressed="true">鎘｜兩種算法</button>
-          <button data-example="pb" aria-pressed="false">鉛｜Skoog 例 1-2</button>
-        </div>
-        <div id="cd">
-          <p class="caption">Taylor 鎘例題　s = 3 cps，m = 1,400 cps/(µg/L)</p>
-          <div class="comparison">
-            <div>Skoog　3 × 3 ÷ 1,400 <strong>0.00643 µg/L</strong></div>
-            <div class="bar"><span></span></div>
-            <div>Taylor　2.262 × 3 ÷ 1,400 <strong>0.00485 µg/L</strong></div>
-            <div class="bar t-value"><span></span></div>
-          </div>
-        </div>
-        <div id="pb" hidden>
-          <p class="caption">火焰放射光譜法測鉛　24 次空白量測</p>
-          <dl>
-            <div><dt>空白平均訊號</dt><dd>0.0296</dd></div>
-            <div><dt>空白標準差 s</dt><dd>0.0082</dd></div>
-            <div><dt>檢量線斜率 m</dt><dd>1.12 / ppm</dd></div>
-            <div><dt>檢出極限 DL</dt><dd>3 × 0.0082 ÷ 1.12 ≈ 0.022 ppm</dd></div>
-          </dl>
-        </div>
-      </div>
-      <div class="frame" id="lab" hidden>
-        <p class="caption">選擇你想回答的問題</p>
-        <div class="questions" role="group" aria-label="選擇實驗室情境">
-          <button data-limit="idl" aria-pressed="true"><b>IDL</b>儀器能辨認多弱的訊號？</button>
-          <button data-limit="mdl" aria-pressed="false"><b>MDL</b>經過前處理後，能檢出多少？</button>
-          <button data-limit="loq" aria-pressed="false"><b>LOQ</b>多低的濃度還能可靠定量？</button>
-        </div>
+        <p class="caption">空白波動相同時，檢量線越陡，偵測極限越低。</p>
       </div>
     </div>
     <div class="discussion">
       <div id="blank-note">
-        <h2>空白也有訊號嗎？</h2>
-        <p>不加入待測物，重複量測同一份空白溶液，每秒計數（cps）仍會波動。標準差 <b>s</b> 表示波動的大小。</p>
+        <h2>空白的訊號也會波動</h2>
+        <p>即使沒有加入待測物，反覆量測空白溶液，每秒計數（cps）仍有高有低。用標準差 <b>s</b> 描述這些讀值的分散程度。</p>
         <label for="noise">空白標準差 s <output id="noise-out" for="noise"></output></label>
         <input id="noise" type="range" min="1" max="6" step="0.5" value="3">
-        <p>拖動滑桿，觀察平均值不變時，量測點如何散開。下一頁沿用這個標準差。</p>
+        <div class="ends"><span>1 cps</span><span>6 cps</span></div>
+        <p>標準差越大，讀值越分散，微弱的樣品訊號就越難與空白區分。</p>
       </div>
       <div id="curve-note" hidden>
         <h2>樣品訊號達到門檻了嗎？</h2>
-        <p>空白訊號的常態曲線固定峰高，方便比較寬度。空白平均值加 3s 即為此例的訊號門檻。</p>
+        <p>這裡用空白平均值加上 3 倍標準差（3s）估算偵測門檻。空白波動越大，門檻就越高。</p>
         <div class="result" id="cut-formula"></div>
         <label for="signal">樣品訊號 <output id="signal-out" for="signal"></output></label>
         <input id="signal" type="range" min="95" max="120" step="0.5" value="105">
+        <div class="ends"><span>95 cps</span><span>120 cps</span></div>
         <p id="verdict" role="status"></p>
       </div>
       <div id="line-note" hidden>
-        <h2>從訊號換算成濃度</h2>
-        <p>扣除空白後，在線性範圍內，檢量線斜率 m 愈大，相同的淨訊號就對應愈低的濃度。</p>
+        <h2>從訊號門檻換算成濃度</h2>
+        <p>扣除空白後，將所需的淨訊號 3s 除以檢量線斜率 m，就能估算 <b class="formula">LOD ≈ 3s / m</b>。</p>
         <label for="sigma">空白標準差 s <output id="sigma-out" for="sigma"></output></label>
         <input id="sigma" type="range" min="1" max="6" step="0.5" value="3">
-        <label for="slope">斜率 m <output id="slope-out" for="slope"></output></label>
+        <label for="slope">檢量線斜率 m <output id="slope-out" for="slope"></output></label>
         <input id="slope" type="range" min="700" max="2800" step="100" value="1400">
         <div class="result" role="status" id="dl-result"></div>
-      </div>
-      <div id="example-note" hidden aria-live="polite">
-        <div id="cd-note">
-          <h2>同一組數據，為何不同？</h2>
-          <p>Skoog 例題取係數 3。這裡把同一算法套用到 Taylor 的鎘數據，方便比較。</p>
-          <p>Taylor 重複量測背景 10 次，自由度為 9，採雙尾 95% 的 <b>t = 2.262</b>，以 t × s / m 計算。原書取一位有效數字，報為 <b>0.005 µg/L</b>。</p>
-        </div>
-        <div id="pb-note" hidden>
-          <h2>先找門檻，再扣除空白</h2>
-          <p>Skoog 用相對放射強度表示訊號。空白平均值加上 3s，得到 0.0296 + 3 × 0.0082 = 0.0542。</p>
-          <p>扣掉空白平均值，淨訊號為 0.0246。再除以斜率，得到鉛的檢出極限 <b>0.022 ppm</b>。</p>
-        </div>
-      </div>
-      <div id="lab-note" hidden aria-live="polite">
-        <div id="idl">
-          <h2>儀器偵測極限 <span lang="en">IDL</span></h2>
-          <p>在指定的儀器條件下，反覆量測空白或低濃度標準液，評估儀器能辨認的最低濃度。</p>
-          <p>例如直接將試劑水送入 ICP-MS，測得的波動尚未涵蓋土壤消化、轉移及定容的影響。</p>
-        </div>
-        <div id="mdl" hidden>
-          <h2>方法偵測極限 <span lang="en">MDL</span></h2>
-          <p>將樣品前處理到量測的完整流程納入評估。臺灣 NIEA-PA107 的 7 次測定例採單尾 99% 的 t 值（約 3.143），乘以測定結果的濃度標準差。</p>
-          <p>美國 EPA 修訂版 2 還須評估方法空白。兩種估計值都可得時，初始 MDL 取較大者。</p>
-        </div>
-        <div id="loq" hidden>
-          <h2>定量極限 <span lang="en">LOQ</span></h2>
-          <p>訊號達到檢出門檻，濃度仍可能難以準確量出。定量時，精密度和準確度都要符合方法要求。</p>
-          <p>沿用靈敏度分頁的設定，依 Skoog 的 10s 慣例估算，實際定量能力仍須驗證。</p>
-          <div class="result" id="loq-result"></div>
-        </div>
       </div>
     </div>
   </div>

@@ -1,11 +1,6 @@
 #overview .frame {max-width:100%}
 #overview .viewer {gap:8px}
 #overview .tabs button {padding-inline:clamp(14px,2vw,30px)}
-#overview .discussion .source {
-  display:block;margin-top:12px;padding-top:8px;font-size:14px;line-height:1.5;
-  color:#34657b;text-decoration:underline;text-decoration-color:#a4c8d3;text-underline-offset:3px
-}
-#overview .source:hover {color:var(--teal)}
 .sequence,.presets {display:flex;align-items:center;justify-content:space-between}
 .sequence {gap:clamp(4px,1vw,15px);margin:5px auto;max-width:520px}
 .sequence button,.presets button {
@@ -20,18 +15,29 @@
 #response text {font-size:18px;text-anchor:start}
 #response .guide-line {stroke:#188680;stroke-width:1.5;stroke-dasharray:3 4}
 #point {stroke:white;stroke-width:2}
-#level {display:block;width:calc(78.93% + 16px);margin:0 0 0 calc(16.07% - 8px);height:26px;accent-color:var(--teal);cursor:pointer}
-.presets {width:min(calc(78.93% + 64px),calc(83.93% + 32px));margin:0 0 6px calc(16.07% - 32px)}
+#response .scale-label {fill:var(--text);font-size:16px}
+#overview #level {width:calc(82.14% + 22px);margin-left:calc(10.71% - 11px)}
+.presets {margin:0 max(0px,7.14% - 32px) 6px max(0px,10.71% - 32px)}
 .presets button {width:64px;padding:3px 0;font-size:14px}
+#overview #scale {max-width:560px}
 #scale .caption span {white-space:nowrap}
-#result {
-  display:block;white-space:pre-line;font-weight:650;line-height:1.55;
-  margin-top:10px;padding:7px 12px;color:var(--dark);background:white;
-  border:1px solid var(--edge);border-radius:10px;font-variant-numeric:tabular-nums
+@media(max-width:445px){
+  #scale .caption span:first-child {display:block}
 }
+#result {
+  margin-top:12px;padding:10px 14px;color:var(--text);background:white;
+  border:1px solid var(--edge);border-radius:12px;font-variant-numeric:tabular-nums
+}
+.values {display:grid;grid-template-columns:45% 55%;font-size:14px;text-align:center}
+.values div+div {border-left:1px solid var(--edge)}
+.values output {display:block;font-size:clamp(17px,1.7vw,21px);font-weight:700;color:var(--ink);line-height:1.45}
+.compare {display:flex;justify-content:space-between;align-items:center;gap:5px;border-top:1px solid #dcece9;margin-top:7px;padding-top:7px}
+.compare b::before {content:"";display:inline-block;width:9px;height:9px;margin-right:7px;background:currentColor;border-radius:50%}
+#result.below b {color:#965511}
+#jump {background:var(--ice);border:1px solid var(--edge);padding:4px 11px;border-radius:8px;color:var(--dark);font-size:14px}
+#jump:hover {background:#d5efeb}
 @media(min-width:941px) and (max-width:1200px){
   #overview .discussion {padding:9px 14px}
-  #overview .discussion .source {margin-top:7px;padding-top:5px}
   #overview .viewer {gap:4px}
   #result {padding:5px 9px}
   #overview .discussion p {line-height:1.55}
@@ -44,7 +50,7 @@
 @media(max-width:660px){
   #scale {padding-inline:4px}
   #response text {font-size:21px}
-  .presets {width:auto;margin-inline:calc(16.07% - 26px) 1px}
+  .presets {margin-inline:max(0px,10.71% - 26px) max(0px,7.14% - 26px)}
   .presets button {width:52px;font-size:13px}
   #scale .caption {font-size:13px;padding:0}
   #overview .tabs button {padding-inline:12px}

@@ -6,9 +6,10 @@
   <title>ICP-MS 能做什麼？ ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css">
   <link rel="stylesheet" href="../css/lesson.css?v=6876024">
-  <link rel="stylesheet" href="../css/intro.css">
+  <link rel="stylesheet" href="../css/range.css">
+  <link rel="stylesheet" href="../css/intro.css?v=lod2">
   <script defer src="../js/lesson.js"></script>
-  <script defer src="../js/intro.js"></script>
+  <script defer src="../js/intro.js?v=lod2"></script>
 </head>
 <body>
 <main class="lesson module" id="overview">
@@ -71,23 +72,24 @@
         </div>
       </div>
       <div id="scale" class="frame" hidden>
-        <svg class="figure" viewBox="0 0 560 140" role="img" id="response">
-          <text x="14" y="19">鎘的推算淨訊號（每秒計數，cps）</text>
-          <path class="axis" d="M90 43H532M90 88H532M90 133H532"/>
-          <path class="lead" d="M90 29V133H532"/>
-          <text x="5" y="49">10⁶</text><text x="5" y="94">10³</text><text x="5" y="139">1</text>
+        <svg class="figure" viewBox="0 0 560 168" role="img" id="response">
+          <text x="10" y="21">淨訊號（cps）</text>
+          <text x="416" y="21" class="scale-label">雙對數示意圖</text>
+          <path class="axis" d="M60 40H520M60 100H520M60 160H520"/>
+          <path class="lead" d="M60 30V160H520"/>
+          <text x="10" y="46">10⁶</text><text x="10" y="106">10³</text><text x="10" y="165">1</text>
           <path class="ray" id="trend"/>
-          <path class="lost" id="limit"/>
-          <text class="gold" x="322" y="112">淨訊號門檻 9 cps</text>
           <path class="guide-line" id="projection"/>
+          <path class="lost" id="limit"/>
+          <text class="gold" x="330" y="132">門檻 9 cps</text>
           <circle class="teal" id="point" r="7"/>
         </svg>
-        <label class="sr" for="level">調整鎘濃度，兩軸皆為對數刻度</label>
+        <label class="sr" for="level">調整鎘濃度</label>
         <input type="range" min="0" max="600" value="100" step="1" id="level">
-        <div class="presets" role="group" aria-label="跳到指定濃度">
+        <div class="presets" role="group" aria-label="選取鎘濃度">
           <button value="0">1 ppt</button><button value="300">1 ppb</button><button value="600">1 ppm</button>
         </div>
-        <p class="caption">兩軸均為對數刻度。稀水溶液中，以下各級相差 1,000 倍。<br><span>1 ppt ≈ 1 ng/L</span>　<span>1 ppb ≈ 1 µg/L</span>　<span>1 ppm ≈ 1 mg/L</span></p>
+        <p class="caption"><span>稀水溶液</span>　<span>1 ppt ≈ 1 ng/L</span>　<span>1 ppb ≈ 1 µg/L</span>　<span>1 ppm ≈ 1 mg/L</span></p>
       </div>
     </div>
     <div class="discussion">
@@ -109,22 +111,25 @@
         </div>
         <div hidden>
           <h2>哪一個峰來自鈰？</h2>
-          <p>在 Skoog 的 10 ppm 鈰溶液質譜中，<b>m/z 140</b> 的峰來自 ¹⁴⁰Ce⁺。氧和氬也會產生訊號。要算出鈰的濃度，還需要用標準溶液校正。</p>
-          <p>依圖 11-15b 選繪四個峰，峰高僅示意相對大小。</p>
+          <p>在這份 10 ppm 鈰溶液質譜中，<b>m/z 140</b> 的峰來自 ¹⁴⁰Ce⁺。氧和氬也會產生訊號。要算出鈰的濃度，還需要用標準溶液校正。</p>
         </div>
-        <a class="source" href="../references.html#intro">Taylor 頁 1 · Thomas 頁 1–2，圖 1.2</a>
       </div>
       <div id="sensitivity" hidden>
-        <h2>鎘例的檢出極限約為 6.4 ppt</h2>
-        <p>依 Skoog 的 3s 算法，將 Taylor 鎘例的空白標準差 3 cps 乘以 3，得到淨訊號門檻 <b>9&nbsp;cps</b>。再除以斜率 1,400 cps/(µg/L)，約為 0.0064 µg/L。</p>
-        <output for="level" id="result" aria-live="polite"></output>
-        <p>拖動滑桿看推算值。圖中假設斜率固定，實際線性範圍與檢出極限須另行驗證。</p>
-        <a class="source" href="../references.html#intro">Taylor 頁 152 · Skoog 頁 18–19 · 美國環保署</a>
+        <h2>多低的濃度還能分辨？</h2>
+        <p>即使是空白溶液，訊號也會波動。能可靠地將待測物訊號與空白區分開來的最低濃度，稱為<b>偵測極限（LOD）</b>。</p>
+        <div id="result" role="status">
+          <div class="values">
+            <div>鎘濃度<output id="concentration" for="level"></output></div>
+            <div>推算淨訊號<output id="net" for="level"></output></div>
+          </div>
+          <div class="compare"><b id="relation"></b><button id="jump">移到門檻</button></div>
+        </div>
+        <p>在這個例子中，鎘的 LOD 約為 <b>6.4 ppt</b>。換了元素或量測條件，LOD 也可能改變。</p>
       </div>
     </div>
   </div>
   <footer>
-    <a class="concept" href="detection-limit.html?view=3&amp;origin=intro">比較兩種檢出極限算法</a>
+    <a class="concept" href="detection-limit.html?origin=intro">認識偵測極限（LOD）</a>
     <a href="../references.html#intro">參考資料</a>
   </footer>
 </main>

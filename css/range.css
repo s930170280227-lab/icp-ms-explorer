@@ -1,0 +1,24 @@
+/* Keep a large pointer target even where the visible track is thin. */
+.lesson input[type=range] {
+  --slider:var(--teal);
+  --track:linear-gradient(to right,var(--slider) var(--fill),#d5e5ea var(--fill));
+  appearance:none;display:block;cursor:pointer;margin:0;width:100%;height:36px;
+  background:transparent;accent-color:var(--slider);touch-action:pan-y
+}
+.lesson input[type=range]::-webkit-slider-runnable-track {
+  height:7px;border-radius:7px;background:var(--track)
+}
+.lesson input[type=range]::-moz-range-track {
+  height:7px;border-radius:7px;background:var(--track)
+}
+.lesson input[type=range]::-webkit-slider-thumb {
+  appearance:none;width:22px;height:22px;margin-top:-7.5px;border-radius:50%;
+  border:3px solid white;background:var(--slider);box-shadow:0 0 0 1px var(--slider),0 2px 5px #10394744
+}
+.lesson input[type=range]::-moz-range-thumb {
+  box-sizing:border-box;width:22px;height:22px;border-radius:50%;
+  border:3px solid white;background:var(--slider);box-shadow:0 0 0 1px var(--slider),0 2px 5px #10394744
+}
+.lesson input[type=range]:active {cursor:grabbing}
+.lesson input[type=range]:focus-visible {outline:2px solid var(--slider);outline-offset:2px}
+@media(pointer:coarse){.lesson input[type=range] {height:44px}}

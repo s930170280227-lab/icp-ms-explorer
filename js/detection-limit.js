@@ -40,9 +40,16 @@
     return {x, z: (v - avg) / sd, dot};
   });
 
+  function readout(input, label) {
+    set(input.id + '-out', label);
+    input.setAttribute('aria-valuetext', label);
+    const portion = (input.value - input.min) / (input.max - input.min);
+    input.style.setProperty('--fill', portion * 100 + '%');
+  }
+
   function updateBlank(s) {
-    set('noise-out', s + ' cps');
-    set('sigma-out', s + ' cps');
+    readout(noise, s + ' cps');
+    readout(sigma, s + ' cps');
     attr('spread', 'y', 106 - 6.5 * s);
     attr('spread', 'height', 13 * s);
     const coords = points.map(({x, z, dot}) => {
@@ -72,9 +79,10 @@
     const x = 280 + 11.25 * (measured - mean);
     path('probe', 'M' + x + ' 76V166');
     attr('probe-dot', 'cx', x);
-    set('signal-out', measured + ' cps');
+    readout(signal, measured + ' cps');
     const status = measured < threshold ? '尚未達到' : measured === threshold ? '剛好達到' : '高於';
-    set('verdict', '樣品訊號' + status + '本例的檢出門檻。');
+    const note = measured < threshold ? '仍可能含有少量待測物。' : '能檢出，未必能準確定量。';
+    set('verdict', status + '門檻。' + note);
     describe('bell', '空白訊號分布示意。樣品訊號 ' + measured + ' cps，' + status + '門檻 ' + threshold + ' cps。');
   }
 
@@ -85,17 +93,16 @@
     const x = c => 56 + 476 * c / 0.03;
     const y = net => 180 - 7 * net;
     const label = dl.toFixed(5) + ' µg/L';
-    set('slope-out', number(m) + ' cps/(µg/L)');
+    readout(slope, number(m) + ' cps/(µg/L)');
     set('slope-label', '斜率 m = ' + number(m));
     path('fit', 'M56 180L' + x(20 / m) + ' 40');
     path('projection', 'M56 ' + y(3 * s) + 'H' + x(dl) + 'V180');
     attr('crossing', 'cx', x(dl));
     attr('crossing', 'cy', y(3 * s));
-    attr('dl-label', 'x', x(dl) + 27);
-    attr('dl-label', 'y', y(3 * s) + 5);
-    set('dl-result', 'DL = ' + (3 * s) + ' ÷ ' + number(m) + ' ≈ ' + label);
-    set('loq-result', 'LOQ ≈ 10s / m ≈ ' + (10 * s / m).toFixed(5) + ' µg/L');
-    describe('calibration-line', '淨訊號 ' + 3 * s + ' cps 除以斜率 ' + number(m) + '，檢出極限約為 ' + label + '。');
+    attr('dl-label', 'x', x(dl) + 36);
+    attr('dl-label', 'y', y(3 * s) + 15);
+    set('dl-result', 'LOD ≈ ' + (3 * s) + ' ÷ ' + number(m) + ' ≈ ' + label);
+    describe('calibration-line', '淨訊號 ' + 3 * s + ' cps 除以斜率 ' + number(m) + '，偵測極限約為 ' + label + '。');
   }
 
   function updateSpread(value) {
@@ -108,20 +115,6 @@
   signal.addEventListener('input', updateSignal);
   slope.addEventListener('input', updateSlope);
 
-  function select(group, value) {
-    for (const button of document.querySelectorAll('[data-' + group + ']')) {
-      const id = button.dataset[group];
-      const active = id === value;
-      button.setAttribute('aria-pressed', String(active));
-      byId(id).hidden = !active;
-      if (group === 'example') byId(id + '-note').hidden = !active;
-    }
-  }
-  for (const group of ['example', 'limit']) {
-    for (const button of document.querySelectorAll('[data-' + group + ']')) {
-      button.addEventListener('click', () => select(group, button.dataset[group]));
-    }
-  }
   function reset() {
     slope.value = slope.defaultValue;
     signal.value = signal.defaultValue;

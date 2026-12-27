@@ -20,9 +20,9 @@
         <button aria-pressed="false" aria-controls="fig1 standards-note" data-view-id="4">內標元素</button>
         <button aria-pressed="false" aria-controls="additions addition-note" data-view-id="2">標準添加法</button>
         <button aria-pressed="false" aria-controls="copper isotope-note" data-view-id="3">同位素稀釋法</button>
-        <button aria-pressed="false" aria-controls="fig2 note2">檢出極限</button>
+        <button aria-pressed="false" aria-controls="fig2 note2">偵測極限</button>
       </div>
-      <div class="frame" id="fig0"><svg class="figure" role="img" aria-label="依圖 7.2 示意，橫軸為標準溶液濃度，縱軸為每秒計數。" viewBox="0 0 640 244"><path class="lead" d="M63 27V188H613"/><text x="334" y="237" class="">濃度（µg/L）</text><text transform="translate(21 108) rotate(-90)" class="small">每秒計數</text><path class="jet" d="M64 185L602 31"/><text x="65" y="207" class="small">0</text><text x="44" y="192" class="small">0</text><text x="199" y="207" class="small">0.2</text><text x="44" y="153" class="small">200</text><text x="333" y="207" class="small">0.4</text><text x="44" y="114" class="small">400</text><text x="467" y="207" class="small">0.6</text><text x="44" y="75" class="small">600</text><text x="601" y="207" class="small">0.8</text><text x="44" y="36" class="small">800</text><circle cx="140" cy="168" r="5" class="blue"/><circle cx="220" cy="145" r="5" class="blue"/><circle cx="292" cy="128" r="5" class="blue"/><circle cx="393" cy="89" r="5" class="blue"/><circle cx="574" cy="39" r="5" class="blue"/></svg></div>
+      <div class="frame" id="fig0"><svg class="figure" role="img" aria-label="橫軸為標準溶液濃度，縱軸為每秒計數。" viewBox="0 0 640 244"><path class="lead" d="M63 27V188H613"/><text x="334" y="237" class="">濃度（µg/L）</text><text transform="translate(21 108) rotate(-90)" class="small">每秒計數</text><path class="jet" d="M64 185L602 31"/><text x="65" y="207" class="small">0</text><text x="44" y="192" class="small">0</text><text x="199" y="207" class="small">0.2</text><text x="44" y="153" class="small">200</text><text x="333" y="207" class="small">0.4</text><text x="44" y="114" class="small">400</text><text x="467" y="207" class="small">0.6</text><text x="44" y="75" class="small">600</text><text x="601" y="207" class="small">0.8</text><text x="44" y="36" class="small">800</text><circle cx="140" cy="168" r="5" class="blue"/><circle cx="220" cy="145" r="5" class="blue"/><circle cx="292" cy="128" r="5" class="blue"/><circle cx="393" cy="89" r="5" class="blue"/><circle cx="574" cy="39" r="5" class="blue"/></svg></div>
       <div class="frame" id="internal" hidden>
         <svg class="figure" viewBox="0 0 640 244" role="img" aria-label="火焰光譜法以鋰為內標準。鈉與鋰訊號比為 0.0463，對應鈉濃度 3.55 ppm。">
           <path class="lead" d="M96 19V189H610"/>
@@ -84,11 +84,11 @@
       <div class="frame" id="fig1" hidden><table><tr><th scope="col">內標準元素</th><th scope="col">可用同位素</th></tr><tr><th scope="row">鍺（Ge）</th><td>⁷²Ge、⁷⁴Ge</td></tr><tr><th scope="row">銦（In）</th><td>¹¹³In、¹¹⁵In</td></tr><tr><th scope="row">銠（Rh）</th><td>¹⁰³Rh</td></tr><tr><th scope="row">鈧（Sc）</th><td>⁴⁵Sc</td></tr><tr><th scope="row">釔（Y）</th><td>⁸⁹Y</td></tr></table></div>
       <div class="frame" id="fig2" hidden>
         <table>
-          <tr><th scope="col">由空白換算檢出極限</th><th scope="col">計算示例</th></tr>
+          <tr><th scope="col">由空白換算偵測極限</th><th scope="col">計算示例</th></tr>
           <tr><th scope="row">空白標準差 s</th><td>3 cps</td></tr>
           <tr><th scope="row">檢量線斜率 m</th><td>1,400 cps/(µg/L)</td></tr>
           <tr><th scope="row">所需淨訊號 3s</th><td>9 cps</td></tr>
-          <tr><th scope="row">檢出極限 DL = 3s / m</th><td>約 0.00643 µg/L</td></tr>
+          <tr><th scope="row">偵測極限 LOD ≈ 3s / m</th><td>約 0.00643 µg/L</td></tr>
         </table>
       </div>
     </div>
@@ -100,13 +100,13 @@
       <div id="standards-note" hidden><h2>如何選擇內標準？</h2><p>選用樣品中含量可忽略、沒有明顯質譜干擾，又能反映待測元素訊號變化的同位素。</p><p>在感應耦合電漿質譜法中，常依待測離子的質荷比範圍選用不同的內標準。</p></div>
       <div id="note2" hidden>
         <h2>多低的濃度能與空白區分？</h2>
-        <p>依 Skoog 的例題，將空白訊號標準差的 3 倍除以檢量線斜率，估算檢出極限（detection limit, DL）。</p>
-        <p>表中採用 Taylor 的鎘數據。原書以 t = 2.262 取代係數 3，算得約 0.005 µg/L。</p>
-        <p><a class="dl-demo" href="detection-limit.html?view=3">比較 Skoog 與 Taylor 的算法 →</a></p>
+        <p>空白訊號會波動。這裡取空白標準差的 3 倍作為淨訊號門檻，再除以檢量線斜率，估算偵測極限（LOD）。</p>
+        <p>空白波動越小，或相同濃度產生的訊號越強，就越容易辨認低濃度的待測物。</p>
+        <p><a class="dl-demo" href="detection-limit.html?view=2">調整空白波動與檢量線斜率 →</a></p>
       </div>
     </div>
   </div>
-  <footer><a class="concept dl-demo" href="detection-limit.html">檢出極限互動教學</a><a href="../references.html#calibration">參考資料</a></footer>
+  <footer><a class="concept dl-demo" href="detection-limit.html">偵測極限互動教學</a><a href="../references.html#calibration">參考資料</a></footer>
 </main>
 </body>
 </html>

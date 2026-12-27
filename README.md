@@ -30,7 +30,7 @@ ICP-MS Explorer 是輔仁大學微系統整合暨化學分析實驗室（MI&CAL�
 
 四極柱的延伸單元另有 `components/cell.html`（反應／碰撞室）、`components/msms.html`（串聯質譜）、`components/tof.html`（飛行時間式質量分析器）及 `components/sector.html`（扇形磁場質量分析器）。
 
-`components/mz.html` 說明質荷比，依 Taylor 第 2.3 節比較鐵的兩次游離及含氬的多原子離子，可從首頁、電漿、游離能、四極柱、飛行時間式及扇形磁場頁進入。偵測器的量測設定見 `components/dwell.html`。`components/calibration.html` 包含外標法、內標法、內標元素、標準添加法、同位素稀釋法和檢出極限。從偵測器或定量分析頁可進入[檢出極限互動教學](components/detection-limit.html)，依 Skoog 的 3s/m 估算濃度，並與 Taylor 的鎘例題比較。相關檔案為 `js/detection-limit.js` 和 `css/detection-limit.css`。
+`components/mz.html` 說明質荷比，依 Taylor 第 2.3 節比較鐵的兩次游離及含氬的多原子離子，可從首頁、電漿、游離能、四極柱、飛行時間式及扇形磁場頁進入。偵測器的量測設定見 `components/dwell.html`。`components/calibration.html` 包含外標法、內標法、內標元素、標準添加法、同位素稀釋法和偵測極限。從偵測器或定量分析頁可進入[偵測極限互動教學](components/detection-limit.html)，從空白訊號、偵測極限到靈敏度，說明空白波動與檢量線斜率如何影響 LOD。相關檔案為 `js/detection-limit.js` 和 `css/detection-limit.css`。
 
 ## 圖片出處
 
