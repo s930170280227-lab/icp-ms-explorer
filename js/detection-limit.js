@@ -117,25 +117,5 @@
   signal.addEventListener('input', updateSignal);
   slope.addEventListener('input', updateSlope);
 
-  function reset() {
-    slope.value = slope.defaultValue;
-    signal.value = signal.defaultValue;
-    updateSpread(noise.defaultValue);
-  }
-  const tabs = [...document.querySelectorAll('.tabs button')];
-  const advance = byId('advance');
-  function updateNext() {
-    const index = tabs.findIndex(tab => tab.getAttribute('aria-pressed') === 'true');
-    advance.textContent = ['算訊號門檻 →', '換算成濃度 →', '回到背景波動'][index];
-    advance.onclick = () => {
-      const next = tabs[(index + 1) % tabs.length];
-      next.click();
-      next.focus({preventScroll:true});
-      next.scrollIntoView({block:'nearest'});
-    };
-  }
-  for (const tab of tabs) tab.addEventListener('click', updateNext);
-  updateNext();
-  byId('reset').addEventListener('click', reset);
-  reset();
+  updateSpread(noise.value);
 })();
