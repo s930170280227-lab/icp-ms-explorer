@@ -72,3 +72,8 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 #plasma .tabs button,#detector .tabs button {padding-inline:10px;min-width:56px}
 @media(max-width:1000px){#plasma .tabs button,#detector .tabs button {padding-inline:6px}}
 @media(max-width:580px){.module .tabs {flex-wrap:wrap;justify-content:center}}
+.figure .stop {stroke:#a64e13;stroke-width:4}
+.extensions {display:flex;gap:16px;justify-content:space-between;border-top:1px solid var(--edge)}
+.discussion .extensions a {border:0;white-space:nowrap}
+#tandem .discussion h2 {font-size:18px}
+#cell .figure .chem,#tandem .figure .chem {font-size:24px}

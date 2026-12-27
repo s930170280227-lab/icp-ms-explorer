@@ -11,6 +11,7 @@
 | 霧化器剖面與噴嘴 | `components/nebulizer.html`、`css/nebulizer.css`、`js/nebulizer.js` |
 | 各部件、白努利定理、游離能與延伸入口 | `components/`、`css/lesson.css`、`js/lesson.js`、`js/bernoulli.js` |
 | 元素週期表與天然豐度、質譜干擾查詢與判讀 | `tools/`、`css/tools.css`、`js/tools.js` |
+| 游離能表 | `tools/ionization-energy.html`、`data/energies.js`、`js/energy.js` |
 | 部件圖片 | `assets/`，檔名對應部件頁 |
 | 配色、版面、滑鼠與鍵盤回饋 | `css/site.css` |
 | 同位素與多原子離子資料 | `data/isotopes.js`、`data/polyatomic.js`、`data/interference.csv` |
@@ -19,7 +20,7 @@
 
 以桌機為主。每頁與所有切換狀態不可高於同寬首頁，較長的內容另設可返回的子頁。更新前先檢查操作與尺寸，再將網站檔案提交到 main。GitHub Pages 從根目錄發布。請只在這個儲存庫維護網站，不要上傳外層書籍、草稿或實驗室資料。
 
-碰撞／反應池與 ICP-MS/MS 先保留 `components/msms.html` 作為後續單元的固定網址。
+四極柱的兩個延伸單元為 `components/cell.html`（反應／碰撞室）與 `components/msms.html`（串聯質譜）。
 
 ## 圖片出處
 

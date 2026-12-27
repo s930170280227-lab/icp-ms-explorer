@@ -2,6 +2,7 @@
 
 - `isotopes.js` 依原子序排列 118 個元素。每個 a 物件以質量數對應百分比，空物件表示來源未列天然豐度。摘錄 [NIST 同位素組成表](https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ascii=ascii&ele=&isotype=some) 的中央值，不含不確定度。天然樣品可能有差異。
 - 同重素由不同元素中具相同質量數的同位素配對。Taylor（2001）附錄 2 用來核對同位素清單，鎢的質量數採 NIST 的 180。週期表顯示各同位素占該元素的百分比，未依最大峰重新縮放。
-- `polyatomic.js` 以一價正離子的整數質荷比（mass-to-charge ratio, m/z）列出多原子離子。每個原子的質量數寫在元素符號前。Taylor 附錄 3 的組合經質量數加總、核對同位素及去重後，共 272 組直接採用，11 組改列至加總所得的質量數（校）。另有 [Agilent 表 1](https://www.agilent.com/cs/library/applications/5991-5865EN.pdf#page=2) 的 9 組（補）與 8 組同位素替換推算（推）。標記由 `candidateTags` 提供。
-- `interference.csv` 為 UTF-8 含 BOM 的下載表，每列為待測離子及一個候選。85 對同重素雙向列出共 170 列。300 種多原子離子對應 380 列，另有 77 列未列候選。同一式出現在多個待測離子下屬正常現象。查表無法確認特定樣品是否受干擾。
+- `polyatomic.js` 以一價正離子的整數質荷比（mass-to-charge ratio, m/z）列出多原子離子。每個原子的質量數寫在元素符號前。Taylor 附錄 3 的組合經質量數加總、核對同位素及去重後，共 272 組直接採用。依 [May 與 Wiedmeyer（1998）](https://www.at-spectrosc.com/uploadfile/cover/as/1998_5_contents.pdf#page=11) 核實 10 組錯列及 9 組鉻的干擾，另有 6 組經文獻查核。不同待測離子的相同整數質荷比共用候選組成，並非每對離子都經實驗驗證。
+- `interference.csv` 為 UTF-8 含 BOM 的下載表，每列為待測離子及一個候選。85 對同重素雙向列出共 170 列。297 種多原子離子對應 373 列，另有 77 列未列候選。同一式出現在多個待測離子下屬正常現象。查表無法確認特定樣品是否受干擾。
 - 修改時請同步更新下載表、筆數與 `references.html`，並檢查元素符號、豐度總和、離子組成和質量數。
+- `energies.js` 取自 [NIST Atomic Spectra Database](https://physics.nist.gov/cgi-bin/ASD/ie.pl?spectra=H-Og&units=1&format=2&order=0&at_num_out=on&sp_name_out=on&ion_charge_out=on&e_out=0&unc_out=on)，依原子序收錄 H 到 Hs。第一游離能 108 筆、第二游離能 107 筆。氫原子只有一個電子。原值保留方括號（半經驗）和圓括號（理論），畫面最多顯示兩位小數。

@@ -6,7 +6,7 @@ const theory = document.querySelector('.theory');
 const params = new URLSearchParams(location.search);
 const captions = {
   cut: byId('caption').textContent,
-  photo: '點選圖中圈起來的噴嘴，可查看噴嘴的剖面與正面。',
+  photo: '水樣由左側毛細管進入，氬氣由下方接頭進入。',
   tip: '中央為樣品毛細管，氬氣流經毛細管外圍的環形間隙。'
 };
 function remember() {

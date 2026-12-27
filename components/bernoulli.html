@@ -40,12 +40,12 @@
           <path class="jet" id="speed-arrow" d="M192 72H288"/>
           <g font-size="19" text-anchor="middle" fill="#39576a"><text x="50" y="21">入口</text><text x="240" y="21">中央</text><text x="430" y="21">出口</text></g>
         </svg>
-        <div class="metrics"><div>中央流速<b id="speed">入口的 2 倍</b></div><div>中央靜壓力<b id="pressure">比入口低 3 Pa</b></div></div>
+        <div class="metrics"><div>中央流速<b id="speed">入口的 2 倍</b></div><div>中央靜壓力<b id="pressure">比入口低 3 q₁</b></div></div>
       <label for="area">中央截面積占入口的比例 <output id="percent" for="area">50%</output></label>
       <input id="area" type="range" min="25" max="100" value="50" step="5">
     </div>
   </div>
-  <p class="assumption">理想流道假設等高、穩定、密度不變且忽略摩擦，入口動壓力為 1 Pa。實際自吸流量也受液面高度、黏度、管徑及管長影響。</p>
+  <p class="assumption">假設等高、穩流、定密度且忽略摩擦。入口動壓力 q₁ = ½ρv₁²。自吸流量也受液面高度、黏度與管路影響。</p>
   <footer><a class="next" href="../index.html">返回首頁</a><a href="../references.html">參考資料</a></footer>
 </main>
 </body>

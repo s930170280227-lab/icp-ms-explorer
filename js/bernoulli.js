@@ -24,9 +24,9 @@ function updateTube() {
   byId('centre').setAttribute('stop-color', 'hsl(170 56% '+(94-(100-area)*.42)+'%)');
   byId('percent').textContent = area + '%';
   const speed = area === 100 ? '與入口相同' : '入口的 ' + Number(ratio.toFixed(2)) + ' 倍';
-  // For a fixed inlet dynamic pressure of 1 Pa, P1 - P2 = (v2/v1)^2 - 1 Pa.
-  const dropPa = Number((ratio ** 2 - 1).toFixed(2));
-  const pressure = area === 100 ? '與入口相同' : '比入口低 ' + dropPa + ' Pa';
+  // Static pressure drop divided by inlet dynamic pressure.
+  const dropRatio = Number((ratio ** 2 - 1).toFixed(2));
+  const pressure = area === 100 ? '與入口相同' : '比入口低 ' + dropRatio + ' q₁';
   byId('speed').textContent = speed;
   byId('pressure').textContent = pressure;
   byId('area').setAttribute('aria-valuetext', area+'%，流速'+speed+'，靜壓力'+pressure);

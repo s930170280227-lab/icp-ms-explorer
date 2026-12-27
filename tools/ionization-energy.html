@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>游離能表 ｜ ICP-MS Explorer</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/tools.css">
+  <script defer src="../data/energies.js"></script>
+  <script defer src="../js/energy.js"></script>
+</head>
+<body>
+<main class="tool" id="energy">
+  <header>
+    <a class="back" id="origin" href="../components/ionization.html">← 返回游離能</a>
+    <nav><a href="periodic-table.html" id="periodic-link">元素週期表</a><a href="../index.html">返回首頁</a></nav>
+  </header>
+  <div class="head">
+    <h1>游離能表 <span lang="en">Ionization energies</span></h1>
+    <form role="search">
+      <input id="find" type="search" list="options" autocomplete="off" aria-label="元素符號或原子序" placeholder="元素符號或原子序">
+      <datalist id="options"></datalist>
+      <button type="submit">查詢</button>
+    </form>
+  </div>
+  <p class="tip">第一游離能　M → M⁺ + e⁻　　第二游離能　M⁺ → M²⁺ + e⁻　　單位為電子伏特（electronvolt, eV）</p>
+  <p id="error" role="alert" hidden>查無游離能資料</p>
+  <div class="results panel">
+    <div id="energy-results"></div>
+    <div class="pages"><button id="prior">上一頁</button><select id="position" aria-label="原子序範圍"></select><button id="more">下一頁</button></div>
+  </div>
+  <footer><span>[ ] 半經驗值　( ) 理論值　— 不適用</span><a href="../references.html">參考資料</a></footer>
+</main>
+</body>
+</html>

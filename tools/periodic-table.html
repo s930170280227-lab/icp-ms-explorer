@@ -13,10 +13,10 @@
 <main class="tool" id="periodic-table">
   <header>
     <a class="back" href="../index.html">← 返回首頁</a>
-    <nav aria-label="學習工具"><a href="periodic-table.html" aria-current="page">元素週期表</a><a href="interference.html">質譜干擾查詢</a></nav>
+    <nav aria-label="學習工具"><a href="periodic-table.html" aria-current="page">元素週期表</a><a href="interference.html">質譜干擾查詢</a><a id="see-energy" href="ionization-energy.html">游離能表</a></nav>
   </header>
   <div class="head">
-    <h1>元素週期表 <span lang="en">Periodic table of elements</span></h1>
+    <h1>元素週期表 <span lang="en">Periodic table</span></h1>
     <form role="search">
       <input id="find" type="search" autocomplete="off" list="options" aria-label="元素符號或原子序" placeholder="元素符號或原子序">
       <datalist id="options"></datalist>
@@ -27,16 +27,15 @@
   <div class="table-layout panel">
       <div>
         <div id="periodic" aria-label="依原子序排列的元素"></div>
-        <p class="key">選取元素後，點右側同位素即可查干擾。灰底表示未列天然豐度。</p>
       </div>
       <aside>
         <div class="element"><b id="symbol"></b><span id="name"></span></div>
         <p id="selected" role="status"></p>
         <div id="isotopes" class="ratios" aria-label="同位素"></div>
-        <a id="to-query" href="interference.html">查詢此元素的所有同位素 →</a>
+        <a id="to-query" href="interference.html">查詢干擾 →</a>
       </aside>
     </div>
-  <footer><span>天然豐度（natural abundance）是某一同位素在該元素天然原子總數中所占的比例。</span><a href="../references.html">參考資料</a></footer>
+  <footer><span>天然豐度（natural abundance）是某同位素在該元素所有天然同位素中所占的原子數比例。</span><a href="../references.html">參考資料</a></footer>
 </main>
 </body>
 </html>

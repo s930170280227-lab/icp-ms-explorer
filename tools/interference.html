@@ -19,21 +19,20 @@
   <div class="head">
     <h1>質譜干擾查詢 <span lang="en">Mass spectral interferences</span></h1>
     <form role="search">
-      <input id="find" type="search" autocomplete="off" list="options" aria-label="元素符號、質量數或同位素" placeholder="Fe、56、56Fe 或 As">
+      <input id="find" type="search" autocomplete="off" list="options" aria-label="元素符號、質荷比或同位素" placeholder="Fe、56 或 56Fe">
       <datalist id="options"></datalist>
       <button type="submit">查詢</button>
     </form>
   </div>
   <p id="error" role="alert" hidden></p>
-  <div class="tip"><span>輸入元素符號、質荷比（mass-to-charge ratio, m/z）或同位素。<a id="guide" href="overlap.html">如何判讀干擾？ →</a></span>
+  <div class="tip"><span><a id="guide" href="overlap.html">如何判讀干擾？ →</a></span>
     <div><button type="button" id="all">瀏覽全部</button><a href="../data/interference.csv" download="ICP-MS-interference.csv">下載完整表格 ↓</a></div>
   </div>
   <div class="results panel">
       <div id="result-table"></div>
       <div class="pages"><button id="prior">上一頁</button><select id="position" aria-label="選擇頁次"></select><button id="more">下一頁</button></div>
     </div>
-    <p id="info" class="key" role="status"></p>
-  <footer><span>以一價離子的整數質荷比比對。候選組合須以實際量測確認，未列出不代表無干擾。</span><a href="../references.html">參考資料</a></footer>
+  <footer><p id="info" role="status"></p><a href="../references.html">參考資料</a></footer>
 </main>
 </body>
 </html>

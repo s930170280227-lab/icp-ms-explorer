@@ -3,20 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>延伸閱讀 ｜ ICP-MS Explorer</title>
+  <title>串聯質譜 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css">
-  <script src="../js/lesson.js" defer></script>
+  <link rel="stylesheet" href="../css/lesson.css">
+  <script defer src="../js/lesson.js"></script>
 </head>
 <body>
-<main class="sub">
-  <header><a class="back return" href="quadrupole.html">← 返回四極柱</a><a class="back" href="../index.html">返回首頁</a></header>
-  <article class="placeholder">
-    <span class="kicker">延伸閱讀　／　規劃中</span>
-    <h1>碰撞／反應池與串聯質譜</h1>
-    <p>本單元預計介紹配備碰撞／反應池的單四極柱感應耦合電漿質譜儀（inductively coupled plasma mass spectrometer, ICP-MS），以及串聯式感應耦合電漿質譜法（inductively coupled plasma tandem mass spectrometry, ICP-MS/MS）。</p>
-    <a class="back" href="../tools/interference.html">先查詢質譜干擾 →</a>
-  </article>
-  <footer><a href="../references.html">參考資料</a></footer>
+<main class="lesson module" id="tandem">
+  <header><a class="back return" href="quadrupole.html">← 返回四極柱</a><span>感應耦合電漿串聯質譜法（inductively coupled plasma tandem mass spectrometry, ICP-MS/MS）</span></header>
+  <div class="intro">
+    <h1>串聯質譜 <span lang="en">Tandem mass spectrometry</span></h1>
+    <p>第一支四極柱（first quadrupole, Q1）選出進入反應室的離子，第二支四極柱（second quadrupole, Q2）選出送往偵測器的離子。兩者可設定相同或不同的質荷比（mass-to-charge ratio, m/z）。</p>
+  </div>
+  <div class="panel work">
+    <div class="viewer">
+      <div class="tabs" role="group" aria-label="量測模式"><button aria-pressed="true" aria-controls="fig0 note0 cap0">相同質荷比</button><button aria-pressed="false" aria-controls="fig1 note1 cap1">質量轉移</button></div>
+      <div class="frame" id="fig0"><svg class="figure" viewBox="0 0 640 238" role="img" aria-label="氨使³⁵Cl¹⁶O⁺轉為中性，釩離子在質荷比 51 通過。"><text x="67" y="28" class="">入射離子</text><text x="162" y="28" class="">Q1</text><text x="310" y="28" class="">反應室　NH₃</text><text x="473" y="28" class="">Q2</text><text x="587" y="28" class="">偵測器</text><rect x="122" y="46" width="80" height="163" rx="12" fill="#e5f4f1" stroke="#8fc7bf"/><rect x="219" y="46" width="190" height="163" rx="12" fill="#eff7fb" stroke="#b4cfdc"/><rect x="434" y="46" width="80" height="163" rx="12" fill="#e5f4f1" stroke="#8fc7bf"/><text x="162" y="118" class="">m/z</text><text x="162" y="151" class="chem">51</text><text x="474" y="118" class="">m/z</text><text x="474" y="151" class="chem">51</text><text x="54" y="95" class="chem teal">⁵¹V⁺</text><text x="54" y="174" class="chem gold">³⁵Cl¹⁶O⁺</text><path class="jet" d="M92 87H119l-9 -5m9 5-9 5"/><path class="lost" d="M102 166H119l-9 -5m9 5-9 5"/><text x="312" y="94" class="chem teal">V⁺</text><text x="312" y="174" class="chem gold">ClO⁺ → ClO</text><path class="jet" d="M371 86H429l-9 -5m9 5-9 5"/><text x="577" y="94" class="chem teal">⁵¹V⁺</text><path class="jet" d="M519 86H534l-9 -5m9 5-9 5"/><text x="311" y="198" class="small">電荷轉移</text></svg></div>
+      <p class="caption" id="cap0">氨氣使干擾離子失去電荷。前後兩支四極柱都選 51。</p>
+      <div class="frame" id="fig1" hidden><svg class="figure" viewBox="0 0 640 238" role="img" aria-label="釩離子與氧氣反應後，在質荷比 67 量測氧化釩離子。"><text x="67" y="28" class="">入射離子</text><text x="162" y="28" class="">Q1</text><text x="310" y="28" class="">反應室　O₂</text><text x="473" y="28" class="">Q2</text><text x="587" y="28" class="">偵測器</text><rect x="122" y="46" width="80" height="163" rx="12" fill="#e5f4f1" stroke="#8fc7bf"/><rect x="219" y="46" width="190" height="163" rx="12" fill="#eff7fb" stroke="#b4cfdc"/><rect x="434" y="46" width="80" height="163" rx="12" fill="#e5f4f1" stroke="#8fc7bf"/><text x="162" y="118" class="">m/z</text><text x="162" y="151" class="chem">51</text><text x="474" y="118" class="">m/z</text><text x="474" y="151" class="chem">67</text><text x="54" y="95" class="chem teal">⁵¹V⁺</text><text x="54" y="174" class="chem gold">³⁵Cl¹⁶O⁺</text><path class="jet" d="M92 87H119l-9 -5m9 5-9 5"/><path class="lost" d="M102 166H119l-9 -5m9 5-9 5"/><text x="312" y="94" class="chem teal">V⁺ → VO⁺</text><text x="312" y="174" class="chem gold">ClO⁺</text><path class="jet" d="M371 86H429l-9 -5m9 5-9 5"/><text x="577" y="94" class="chem teal">⁵¹V¹⁶O⁺</text><path class="jet" d="M519 86H534l-9 -5m9 5-9 5"/><path class="lost" d="M348 166H411l-9 -5m9 5-9 5"/><path class="stop" d="M415 159l14 14m0-14-14 14"/><text x="313" y="198" class="small">m/z 51</text></svg></div>
+      <p class="caption" id="cap1" hidden>第一支四極柱先排除原有的 ⁶⁷Zn⁺，避免它與新生成的 ⁵¹V¹⁶O⁺ 重疊。</p>
+    </div>
+    <div class="discussion">
+      <div aria-live="polite">
+        <div id="note0"><h2>相同質荷比（On-mass）</h2><p>⁵¹V⁺ 和 ³⁵Cl¹⁶O⁺ 同時通過第一支四極柱。³⁵Cl¹⁶O⁺ 和氨氣發生電荷轉移，形成中性的 ClO。釩離子保留原本的質荷比，在 m/z 51 量測。</p></div>
+        <div id="note1" hidden><h2>質量轉移（Mass-shift）</h2><p>⁵¹V⁺ 與氧氣反應形成 ⁵¹V¹⁶O⁺，質荷比為 51 + 16 = 67。³⁵Cl¹⁶O⁺ 仍在 m/z 51，無法通過第二支四極柱。</p></div>
+      </div>
+      <a class="related" href="cell.html">反應／碰撞室 →</a>
+    </div>
+  </div>
+  <footer><a rel="next" href="../index.html">返回首頁</a><a href="../references.html">參考資料</a></footer>
 </main>
 </body>
 </html>

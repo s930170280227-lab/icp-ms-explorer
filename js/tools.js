@@ -51,6 +51,7 @@ function select(e,m=most(e)) {
   $('error').hidden=true;
   $('find').value=e.s;
   $('symbol').textContent=e.s;
+  $('see-energy').search=e.z<=108?'?src=periodic&q='+e.s:'?src=periodic&origin='+e.s;
   $('name').textContent=named(e);
   const old=$('periodic').querySelector('[aria-pressed=true]');
   if(old)old.setAttribute('aria-pressed','false');
@@ -65,8 +66,9 @@ function select(e,m=most(e)) {
       '<span>'+e.a[a]+'%</span><span aria-hidden="true">›</span>';
     $('isotopes').append(row);
   }
-  $('selected').textContent=m?'同位素與天然豐度':'未列出天然豐度，無法估算比例。';
+  $('selected').textContent=m?'同位素與天然豐度':'天然豐度　—';
   $('to-query').hidden=!m;
+  $('to-query').textContent='查詢 '+e.s+' 的干擾 →';
   $('to-query').search='?q='+e.s;
   document.querySelector('nav a:not([aria-current])').search='?q='+e.s;
 }
@@ -82,14 +84,13 @@ function ion(formula){
   }
   return result+'⁺';
 }
-const annotation = {inferred:'同位素組合推算，須另行確認', mapped:'原列質量數不符，依加總值重列',extra:'由其他文獻補充'};
+const evidence = {mapped:'文獻收錄',supported:'文獻收錄',extra:'文獻收錄'};
 function chargeGroup(f) {
   const parts=f.match(/\d+/g).map(Number);
   const tag=candidateTags[f];
-  const title=parts.join(' + ')+' = '+parts.reduce((a,b)=>a+b,0)+(tag?'　'+annotation[tag]:'');
-  const mark={inferred:'推',mapped:'校',extra:'補'}[tag];
-  return '<button type="button" class="formula" title="'+title+'" data-info="'+title+'">'+ion(f)+
-    (mark?'<small>'+mark+'</small>':'')+'</button>';
+  const sum=parts.join(' + ')+' = '+parts.reduce((a,b)=>a+b,0);
+  const title=sum+'　'+(evidence[tag]||'附錄收錄此組成');
+  return '<button type="button" class="formula" data-formula="'+f+'" aria-pressed="false" title="'+title+'" data-info="'+title+'">'+ion(f)+'</button>';
 }
 function results(e,m,initialPage=0) {
   const rows=[];
@@ -99,9 +100,12 @@ function results(e,m,initialPage=0) {
     const targets=e?[e]:atoms.length?atoms:[null];
     const poly=(polyatomic[a]||'').split(' ').filter(Boolean);
     for(const el of targets){
-      const same=atoms.filter(other=>other!==el).map(other=>'<span>'+iso(other.s,a)+'⁺</span>');
-      const label=el?'<a href="periodic-table.html?q='+a+el.s+'">'+iso(el.s,a)+'⁺ <small>'+el.a[a]+'%</small></a>':'未收錄';
-      rows.push({mass:a,weight:poly.length>7?2:1,html:'<tr><td>'+a+'</td><td>'+label+'</td><td>'+(same.join('、')||'—')+'</td><td>'+ (poly.map(chargeGroup).join(' ')||'—')+'</td></tr>'});
+      const same=atoms.filter(other=>other!==el).map(other=>'<span class="isobar">'+iso(other.s,a)+'⁺</span>');
+      const label=el?'<a href="periodic-table.html?q='+a+el.s+'">'+iso(el.s,a)+'⁺</a>':'—';
+      const percent=el?el.a[a]+'%':'—';
+      rows.push({mass:a,weight:poly.length>7?2:1,html:
+        '<tr><td>'+a+'</td><td>'+label+'</td><td>'+percent+'</td><td>'+(same.join(' ')||'—')+
+        '</td><td><div class="ions">'+(poly.map(chargeGroup).join('')||'—')+'</div></td></tr>'});
     }
   }
   const activeKey=(m||'')+(e?.s||'')||'all';
@@ -113,11 +117,11 @@ function results(e,m,initialPage=0) {
   const total=sheets.length;
   let page=Number.isInteger(initialPage)?Math.min(total-1, Math.max(0,initialPage)):0;
   $('position').replaceChildren(...sheets.map((sheet,i)=>new Option(
-    (i+1)+' / '+total+(total>5?'　m/z '+sheet[0].mass+'–'+sheet.at(-1).mass:''),i)));
+    (i+1)+' / '+total+(total>5?'　質荷比 '+sheet[0].mass+'–'+sheet.at(-1).mass:''),i)));
   function paint(){
     $('guide').search = new URLSearchParams({q:activeKey,page});
-    $('result-table').innerHTML='<table><thead><tr><th>m/z</th><th>待測離子與豐度</th><th>同重素干擾</th><th>多原子離子干擾（複合離子）</th></tr></thead><tbody>'+
-      (rows.length?sheets[page].map(r=>r.html).join(''):'<tr><td colspan="4">未收錄此元素的天然同位素資料。</td></tr>')+'</tbody></table>';
+    $('result-table').innerHTML='<table><thead><tr><th scope="col">質荷比</th><th scope="col">待測離子</th><th scope="col">天然豐度</th><th scope="col">同重素干擾</th><th scope="col">多原子離子干擾</th></tr></thead><tbody>'+
+      (rows.length?sheets[page].map(r=>r.html).join(''):'<tr><td>—</td><td>'+e.s+'</td><td>—</td><td>—</td><td>—</td></tr>')+'</tbody></table>';
     $('position').parentElement.hidden=total===1;
     $('position').value=page;
     $('prior').disabled=page===0;
@@ -125,7 +129,7 @@ function results(e,m,initialPage=0) {
     $('prior').onclick=()=>{if(page>0){page--;paint()}};
     $('more').onclick=()=>{if(page<total-1){page++;paint()}};
     $('position').onchange=()=>{page=Number($('position').value);paint()};
-    $('info').textContent='點選離子式查看質量加總。校＝依加總重列　補＝文獻補充　推＝組成推算';
+    $('info').replaceChildren();
   }
   paint();
 }
@@ -134,9 +138,9 @@ if(lookup) {
   $('result-table').onclick=event=>{
     const item=event.target.closest('.formula');
     if(!item)return;
-    for(const old of document.querySelectorAll('.formula.active'))old.classList.remove('active');
-    item.classList.add('active');
-    $('info').textContent=item.dataset.info+'　（假設電荷數為 1）';
+    for(const old of document.querySelectorAll('.formula[aria-pressed=true]'))old.setAttribute('aria-pressed','false');
+    item.setAttribute('aria-pressed','true');
+    $('info').innerHTML=ion(item.dataset.formula)+'　'+item.dataset.info;
   };
 }
 function searchElements(value,start=0) {
@@ -156,8 +160,9 @@ function searchElements(value,start=0) {
   let el=name?byName(name):null, m=num?String(+num):null;
   if(!name&&!lookup&&m){el=elements[+m-1];m=null}
   if(!parts || (name&&!el) || (!el&&(!lookup||!m||+m<1||+m>294)) || (el&&m&&!el.a[m])){
+    if(lookup)$('info').replaceChildren();
     $('error').hidden=false;
-    $('error').textContent=lookup?'查無資料。請輸入元素符號、質量數或同位素，例如 As、75 或 75As。':'請輸入有效的元素符號或原子序（1–118）。';
+    $('error').textContent=lookup?'查無相符的離子':'查無相符的元素';
     document.querySelector('.tool .panel').hidden=true;
     return;
   }

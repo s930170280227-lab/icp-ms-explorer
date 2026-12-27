@@ -16,7 +16,7 @@
   </header>
   <div class="intro">
     <h1>四極柱質量分析器 <span lang="en">Quadrupole mass analyzer</span></h1>
-    <p>四根平行的圓柱形電極對稱排列。離子沿著四極柱的中心軸前進，只有特定質荷比（mass-to-charge ratio, m/z）範圍內的離子能維持穩定的運動軌跡，通過四極柱。</p>
+    <p>質荷比（mass-to-charge ratio, m/z）是質量數除以電荷數。四極柱由四根平行電極組成，只有特定質荷比範圍內的離子能沿穩定的軌跡通過。</p>
   </div>
   <div class="panel work">
     <div class="viewer">
@@ -25,16 +25,16 @@
       <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="選擇 m/z 24" viewBox="0 0 640 238"><rect x="115" y="48" width="410" height="32" rx="16" class="metal"/><rect x="115" y="166" width="410" height="32" rx="16" class="metal"/><text x="320" y="33" >四極柱側視圖（僅畫出一對電極）</text><text x="322" y="224" class="teal">設定 m/z = 24</text><text x="46" y="99" class="teal">²⁴Mg⁺</text><path d="M90 93Q103 93 120 123q24 -42 48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0H616l-10-7m10 7-10 7" class="jet"/><text x="46" y="130" class="gold">²⁵Mg⁺</text><path d="M90 124Q119 124 143 122T310 80" class="lost"/><text x="46" y="161" class="gold">²⁶Mg⁺</text><path d="M90 155Q119 155 143 140T310 80" class="lost"/><text x="580" y="95" class="teal">通過</text></svg></div>
       <div class="frame" id="fig2" hidden><svg class="figure" role="img" aria-label="選擇 m/z 25" viewBox="0 0 640 238"><rect x="115" y="48" width="410" height="32" rx="16" class="metal"/><rect x="115" y="166" width="410" height="32" rx="16" class="metal"/><text x="320" y="33" >四極柱側視圖（僅畫出一對電極）</text><text x="322" y="224" class="teal">設定 m/z = 25</text><text x="46" y="99" class="gold">²⁴Mg⁺</text><path d="M90 93Q119 93 143 104T227 166" class="lost"/><text x="46" y="130" class="teal">²⁵Mg⁺</text><path d="M90 124Q103 124 120 123q24 -42 48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0H616l-10-7m10 7-10 7" class="jet"/><text x="46" y="161" class="gold">²⁶Mg⁺</text><path d="M90 155Q119 155 143 140T310 80" class="lost"/><text x="580" y="95" class="teal">通過</text></svg></div>
       <div class="frame" id="fig3" hidden><svg class="figure" role="img" aria-label="選擇 m/z 26" viewBox="0 0 640 238"><rect x="115" y="48" width="410" height="32" rx="16" class="metal"/><rect x="115" y="166" width="410" height="32" rx="16" class="metal"/><text x="320" y="33" >四極柱側視圖（僅畫出一對電極）</text><text x="322" y="224" class="teal">設定 m/z = 26</text><text x="46" y="99" class="gold">²⁴Mg⁺</text><path d="M90 93Q119 93 143 104T227 166" class="lost"/><text x="46" y="130" class="gold">²⁵Mg⁺</text><path d="M90 124Q119 124 143 122T227 166" class="lost"/><text x="46" y="161" class="teal">²⁶Mg⁺</text><path d="M90 155Q103 155 120 123q24 -42 48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0H616l-10-7m10 7-10 7" class="jet"/><text x="580" y="95" class="teal">通過</text></svg></div>
-      <p class="caption">實線表示通過，虛線表示未通過。圖中離子軌跡為示意。</p>
+      <p class="caption">四根電極平行排列，相對的兩根為一對。</p>
     </div>
     <div class="discussion">
       <div aria-live="polite" aria-atomic="true">
-        <div id="note0"><h2>兩對電極</h2><p>相對的兩根電極接在一起，同時施加直流（direct current, DC）與射頻（radio frequency, RF）電壓。兩對電極的電壓大小相同、極性相反，形成隨時間變化的電場。</p></div>
+        <div id="note0"><h2>兩對電極</h2><p>相對的兩根電極接在一起。每對電極同時施加直流（direct current, DC）電壓與射頻（radio frequency, RF）交流電壓。兩對電極的電壓大小相同、極性相反，形成隨時間變化的電場。</p></div>
         <div id="note1" hidden><h2>選擇 m/z 24</h2><p>改變直流與射頻電壓，讓²⁴Mg⁺的軌跡保持穩定。其餘兩種鎂離子的軌跡不穩定，無法通過。若其他離子的質荷比也落在通過範圍內，仍可能造成干擾。</p></div>
         <div id="note2" hidden><h2>選擇 m/z 25</h2><p>改變直流與射頻電壓，讓²⁵Mg⁺的軌跡保持穩定。其餘兩種鎂離子的軌跡不穩定，無法通過。若其他離子的質荷比也落在通過範圍內，仍可能造成干擾。</p></div>
         <div id="note3" hidden><h2>選擇 m/z 26</h2><p>改變直流與射頻電壓，讓²⁶Mg⁺的軌跡保持穩定。其餘兩種鎂離子的軌跡不穩定，無法通過。若其他離子的質荷比也落在通過範圍內，仍可能造成干擾。</p></div>
       </div>
-      <a class="extend" href="msms.html">碰撞／反應池與串聯質譜　<span>規劃中 →</span></a>
+      <div class="extensions"><a class="extend" href="cell.html">反應／碰撞室 →</a><a class="extend" href="msms.html">串聯質譜 →</a></div>
     </div>
   </div>
   <footer>

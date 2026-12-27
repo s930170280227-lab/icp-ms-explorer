@@ -19,11 +19,11 @@ const polyatomic = {
   43: '27Al16O',
   44: '12C16O16O 14N14N16O 28Si16O',
   45: '28Si16O1H 29Si16O 13C16O16O',
-  46: '14N16O16O 32S14N 14N14N18O',
+  46: '14N16O16O 32S14N',
   47: '32S14N1H 30Si16O1H 32S15N 33S14N 15N16O16O 12C35Cl 31P16O',
   48: '33S15N 34S14N 32S16O 14N16O18O 36Ar12C',
   49: '32S17O 32S16O1H 35Cl14N 34S15N 33S16O 36Ar12C1H 12C37Cl 31P18O',
-  50: '34S16O 36Ar14N 35Cl15N 32S18O 33S17O 32S17O1H 36S14N 14N35Cl1H 36Ar13C1H',
+  50: '34S16O 36Ar14N 35Cl15N 32S18O 33S17O 32S17O1H 36S14N 14N35Cl1H',
   51: '36Ar14N1H 34S16O1H 35Cl16O 38Ar13C 36Ar15N 37Cl14N 36S15N 33S18O 34S17O',
   52: '35Cl16O1H 40Ar12C 36Ar16O 37Cl15N 34S18O 36S16O 38Ar14N 36Ar15N1H 35Cl17O',
   53: '40Ar13C 37Cl16O 38Ar15N 38Ar14N1H 36Ar17O 36Ar16O1H 35Cl17O1H 35Cl18O 36S17O',
@@ -71,7 +71,6 @@ const polyatomic = {
   113: '96Zr16O1H',
   114: '98Mo16O',
   123: '91Zr16O16O',
-  126: '94Zr16O16O',
   151: '135Ba16O',
   153: '137Ba16O',
   155: '139La16O',
@@ -90,10 +89,8 @@ const polyatomic = {
   182: '166Er16O',
 };
 
-// mapped: reassigned by mass sum; extra: Agilent; inferred: isotope substitution.
+// mapped: reassigned by mass sum; extra and supported: independently sourced.
 const candidateTags = {
-  "14N14N18O": "inferred",
-  "36Ar13C1H": "inferred",
   "35Cl16O1H": "mapped",
   "40Ar12C": "mapped",
   "36Ar16O": "mapped",
@@ -112,12 +109,11 @@ const candidateTags = {
   "35Cl17O1H": "extra",
   "35Cl18O": "extra",
   "36S17O": "extra",
-  "48Ca16O1H": "inferred",
-  "36Ar37Cl": "inferred",
-  "38Ar35Cl": "inferred",
-  "36Ar40Ar": "inferred",
+  "48Ca16O1H": "supported",
+  "36Ar37Cl": "supported",
+  "38Ar35Cl": "supported",
+  "36Ar40Ar": "supported",
   "40Ar65Cu": "mapped",
-  "91Zr16O16O": "inferred",
-  "94Zr16O16O": "mapped",
-  "150Nd16O": "inferred"
+  "91Zr16O16O": "supported",
+  "150Nd16O": "supported"
 };
