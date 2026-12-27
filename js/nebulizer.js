@@ -25,7 +25,7 @@ function update() {
   const state = gas.checked ? (water.checked ? 'mist' : 'air') : (water.checked ? 'drip' : 'off');
   byId('instrument').dataset.state = state;
   const result = {
-    mist: ['形成氣溶膠', '細小的霧滴隨氬氣進入霧化室。'],
+    mist: ['形成氣溶膠', '霧滴仍是液體，隨氬氣進入霧化室。'],
     air: ['只有氬氣通過', '停止供應水樣後，待毛細管內的水樣用盡，便不再產生霧滴。'],
     drip: ['水樣滴落', '若持續供應水樣而未通入氬氣，水樣會在管口聚成液滴。'],
     off: ['停止霧化', '水樣與氬氣均已停止供應。']

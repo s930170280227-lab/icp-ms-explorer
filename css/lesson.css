@@ -4,7 +4,7 @@
 .lesson .back {margin-left:-12px;padding:7px 12px}
 .intro {margin:2px 0 12px}
 .lesson h1 {line-height:1.35;font-size:clamp(24px,2.55vw,32px);margin:0 0 4px}
-.lesson h1 span {display:inline-block;font:500 16px/1.4 "Segoe UI",sans-serif;color:var(--text);padding-left:6px}
+.lesson h1 span {display:inline-block;font:500 clamp(19px,1.8vw,23px)/1.32 "Segoe UI",sans-serif;color:var(--text);padding-left:6px}
 .lesson p {color:var(--text)}
 .lesson b {color:var(--dark)}
 .lesson h2 {display:block;margin:0;font-size:20px;color:var(--dark);line-height:1.4}
@@ -68,3 +68,7 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
  .lesson h1 span {display:block;padding:2px 0}
  .caption {padding:0 8px}
 }
+.figure .eng {font:500 17px "Segoe UI",sans-serif;fill:var(--text)}
+#plasma .tabs button,#detector .tabs button {padding-inline:10px;min-width:56px}
+@media(max-width:1000px){#plasma .tabs button,#detector .tabs button {padding-inline:6px}}
+@media(max-width:580px){.module .tabs {flex-wrap:wrap;justify-content:center}}

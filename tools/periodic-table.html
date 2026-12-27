@@ -13,7 +13,7 @@
 <main class="tool" id="periodic-table">
   <header>
     <a class="back" href="../index.html">← 返回首頁</a>
-    <nav aria-label="學習工具"><a href="periodic-table.html" aria-current="page">元素週期表</a><a href="spectrum.html">質譜圖模擬</a><a href="interference.html">質譜干擾查詢</a></nav>
+    <nav aria-label="學習工具"><a href="periodic-table.html" aria-current="page">元素週期表</a><a href="interference.html">質譜干擾查詢</a></nav>
   </header>
   <div class="head">
     <h1>元素週期表 <span lang="en">Periodic table of elements</span></h1>
@@ -27,17 +27,16 @@
   <div class="table-layout panel">
       <div>
         <div id="periodic" aria-label="依原子序排列的元素"></div>
-        <p class="key">左上角為原子序。灰底表示資料來源未列出天然豐度。</p>
+        <p class="key">選取元素後，點右側同位素即可查干擾。灰底表示未列天然豐度。</p>
       </div>
       <aside>
         <div class="element"><b id="symbol"></b><span id="name"></span></div>
         <p id="selected" role="status"></p>
-        <div id="isotopes" class="chips" aria-label="同位素"></div>
-        <a id="to-spectrum" href="spectrum.html">查看質譜圖 →</a>
-        <a id="to-query" href="interference.html">查詢質譜干擾 →</a>
+        <div id="isotopes" class="ratios" aria-label="同位素"></div>
+        <a id="to-query" href="interference.html">查詢此元素的所有同位素 →</a>
       </aside>
     </div>
-  <footer><span>同位素（isotope）與天然豐度（natural abundance）</span><a href="../references.html">參考資料</a></footer>
+  <footer><span>天然豐度（natural abundance）是某一同位素在該元素天然原子總數中所占的比例。</span><a href="../references.html">參考資料</a></footer>
 </main>
 </body>
 </html>

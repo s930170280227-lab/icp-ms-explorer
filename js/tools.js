@@ -47,67 +47,28 @@ function grid() {
     $('periodic').append(note);
   }
 }
-function draw(e,m) {
-  const masses=abundance(e).map(Number);
-  if(!masses.length) {
-    $('chart').textContent='此元素沒有可用的天然豐度資料，無法繪製模擬質譜圖。';
-    return;
-  }
-  const start=masses[0]-1, end=masses.at(-1)+1;
-  const scale=n=>68+620*(n-start)/(end-start);
-  const max=e.a[most(e)];
-  let svg='<svg viewBox="0 0 710 272" role="group" aria-label="模擬質譜圖"><text x="10" y="20">相對強度（%）</text>';
-  for(const n of [0,25,50,75,100]){
-    const y=212-n*1.68;
-    svg+='<path d="M60 '+y+'H693" stroke="#cbdfdf"/><text text-anchor="end" x="53" y="'+(y+6)+'">'+n+'</text>';
-  }
-  const step=Math.min(42,600/(end-start));
-  for(let i=start+1;i<end;i++){
-    const x=scale(i),intensity=(e.a[i]||0)*100/max;
-    svg+='<text x="'+x+'" y="236" text-anchor="middle">'+i+'</text>';
-    if(!intensity)continue;
-    const y=212-intensity*1.68;
-    svg+='<g data-mass="'+i+'" tabindex="0" role="button" aria-pressed="'+(+m===i)+'" aria-label="'+i+e.s+'"><rect x="'+(x-step/2)+'" y="30" height="210" width="'+step+'" fill="transparent"/><path d="M'+x+' 212V'+y+'" stroke-width="5"/><circle cx="'+x+'" cy="'+y+'" r="4"/></g>';
-  }
-  $('chart').innerHTML=svg+'<text x="374" y="264" text-anchor="middle">質荷比（m/z）</text></svg>';
-  for (const g of $('chart').querySelectorAll('g')) {
-    const choose=()=>select(e,g.dataset.mass);
-    g.onclick=choose;
-    g.onkeydown=event=>{
-      if(['Enter',' '].includes(event.key)){
-        event.preventDefault();
-        choose();
-        $('chart').querySelector('[data-mass="'+g.dataset.mass+'"]').focus();
-      }
-    };
-  }
-}
 function select(e,m=most(e)) {
   $('error').hidden=true;
   $('find').value=e.s;
   $('symbol').textContent=e.s;
   $('name').textContent=named(e);
+  const old=$('periodic').querySelector('[aria-pressed=true]');
+  if(old)old.setAttribute('aria-pressed','false');
+  $('el-'+e.s).setAttribute('aria-pressed','true');
   $('isotopes').replaceChildren();
-  for(const a of abundance(e)) {
-    const b=button(iso(e.s,a),()=>{select(e,a);$('isotopes').querySelector('[aria-pressed=true]').focus({preventScroll:true})});
-    b.setAttribute('aria-pressed',String(a===m));
-    $('isotopes').append(b);
+  for(const a of abundance(e)){
+    const row=document.createElement('a');
+    row.href='interference.html?q='+a+e.s;
+    row.setAttribute('aria-label',a+e.s+'，天然豐度 '+e.a[a]+'%，查詢干擾');
+    if(m===a)row.className='highlight';
+    row.innerHTML='<span>'+iso(e.s,a)+'</span><span class="bar"><i style="width:'+e.a[a]+'%"></i></span>'+
+      '<span>'+e.a[a]+'%</span><span aria-hidden="true">›</span>';
+    $('isotopes').append(row);
   }
-  if(periodic){
-    const old=$('periodic').querySelector('[aria-pressed=true]');
-    if(old)old.setAttribute('aria-pressed','false');
-    $('el-'+e.s).setAttribute('aria-pressed','true');
-  } else draw(e,m);
-  $('selected').innerHTML=m?iso(e.s,m)+'　天然豐度 '+e.a[m]+'%'+(periodic?'':'<br>相對強度 '+Number((e.a[m]*100/e.a[most(e)]).toPrecision(4))+'%'):'NIST 未列出天然豐度。';
-  if(periodic){
-    $('to-spectrum').hidden=!m;
-    $('to-spectrum').search='?q='+(m||'')+e.s;
-  }
+  $('selected').textContent=m?'同位素與天然豐度':'未列出天然豐度，無法估算比例。';
   $('to-query').hidden=!m;
-  $('to-query').search='?q='+(m||'')+e.s;
-  for(const a of document.querySelectorAll('nav a:not([aria-current])')){
-    a.search='?q='+(m||'')+e.s;
-  }
+  $('to-query').search='?q='+e.s;
+  document.querySelector('nav a:not([aria-current])').search='?q='+e.s;
 }
 function ion(formula){
   const atoms=formula.match(/\d+[A-Z][a-z]?/g);
@@ -121,38 +82,72 @@ function ion(formula){
   }
   return result+'⁺';
 }
-function results(e,m) {
+const annotation = {inferred:'同位素組合推算，須另行確認', mapped:'原列質量數不符，依加總值重列',extra:'由其他文獻補充'};
+function chargeGroup(f) {
+  const parts=f.match(/\d+/g).map(Number);
+  const tag=candidateTags[f];
+  const title=parts.join(' + ')+' = '+parts.reduce((a,b)=>a+b,0)+(tag?'　'+annotation[tag]:'');
+  const mark={inferred:'推',mapped:'校',extra:'補'}[tag];
+  return '<button type="button" class="formula" title="'+title+'" data-info="'+title+'">'+ion(f)+
+    (mark?'<small>'+mark+'</small>':'')+'</button>';
+}
+function results(e,m,initialPage=0) {
   const rows=[];
-  const masses=m?[m]:abundance(e);
+  const masses=m?[m]:e?abundance(e):[...new Set(elements.flatMap(abundance))].sort((a,b)=>+a-+b);
   for (const a of masses) {
     const atoms=elements.filter(el=>el.a[a]);
     const targets=e?[e]:atoms.length?atoms:[null];
     const poly=(polyatomic[a]||'').split(' ').filter(Boolean);
     for(const el of targets){
-      const same=atoms.filter(other=>other!==el).map(other=>iso(other.s,a)+'⁺');
-      const label=el?'<a href="spectrum.html?q='+a+el.s+'">'+iso(el.s,a)+'⁺</a>':'未收錄';
-      const ions=poly.map(f=>'<span>'+ion(f)+'</span>').join(' ');
-      rows.push('<tr><td>'+a+'</td><td>'+label+'</td><td>'+(same.join('、')||'—')+'</td><td>'+ (ions||'—')+'</td></tr>');
+      const same=atoms.filter(other=>other!==el).map(other=>'<span>'+iso(other.s,a)+'⁺</span>');
+      const label=el?'<a href="periodic-table.html?q='+a+el.s+'">'+iso(el.s,a)+'⁺ <small>'+el.a[a]+'%</small></a>':'未收錄';
+      rows.push({mass:a,weight:poly.length>7?2:1,html:'<tr><td>'+a+'</td><td>'+label+'</td><td>'+(same.join('、')||'—')+'</td><td>'+ (poly.map(chargeGroup).join(' ')||'—')+'</td></tr>'});
     }
   }
-  const activeKey=(m||'')+(e?.s||'');
-  const size=3;
-  let page=0;
+  const activeKey=(m||'')+(e?.s||'')||'all';
+  const sheets=[[]];
+  for (const row of rows){
+    if(sheets.at(-1).length===3 || sheets.at(-1).reduce((sum,r)=>sum+r.weight,0)+row.weight>4) sheets.push([]);
+    sheets.at(-1).push(row);
+  }
+  const total=sheets.length;
+  let page=Number.isInteger(initialPage)?Math.min(total-1, Math.max(0,initialPage)):0;
+  $('position').replaceChildren(...sheets.map((sheet,i)=>new Option(
+    (i+1)+' / '+total+(total>5?'　m/z '+sheet[0].mass+'–'+sheet.at(-1).mass:''),i)));
   function paint(){
     $('guide').search = new URLSearchParams({q:activeKey,page});
-    const total=Math.max(1,Math.ceil(rows.length/size));
-    $('result-table').innerHTML='<table><thead><tr><th>m/z</th><th>待測離子</th><th>同重素干擾</th><th>多原子離子干擾</th></tr></thead><tbody>'+
-      (rows.length?rows.slice(page*size,(page+1)*size).join(''):'<tr><td colspan="4">未收錄此元素的天然同位素資料。</td></tr>')+'</tbody></table>';
+    $('result-table').innerHTML='<table><thead><tr><th>m/z</th><th>待測離子與豐度</th><th>同重素干擾</th><th>多原子離子干擾（複合離子）</th></tr></thead><tbody>'+
+      (rows.length?sheets[page].map(r=>r.html).join(''):'<tr><td colspan="4">未收錄此元素的天然同位素資料。</td></tr>')+'</tbody></table>';
     $('position').parentElement.hidden=total===1;
-    $('position').textContent='第 '+(page+1)+' / '+total+' 頁';
+    $('position').value=page;
     $('prior').disabled=page===0;
     $('more').disabled=page+1===total;
-    $('prior').onclick=()=>{page--;paint()};
-    $('more').onclick=()=>{page++;paint()};
+    $('prior').onclick=()=>{if(page>0){page--;paint()}};
+    $('more').onclick=()=>{if(page<total-1){page++;paint()}};
+    $('position').onchange=()=>{page=Number($('position').value);paint()};
+    $('info').textContent='點選離子式查看質量加總。校＝依加總重列　補＝文獻補充　推＝組成推算';
   }
   paint();
 }
-function searchElements(value) {
+if(lookup) {
+  $('all').onclick=()=>searchElements('all');
+  $('result-table').onclick=event=>{
+    const item=event.target.closest('.formula');
+    if(!item)return;
+    for(const old of document.querySelectorAll('.formula.active'))old.classList.remove('active');
+    item.classList.add('active');
+    $('info').textContent=item.dataset.info+'　（假設電荷數為 1）';
+  };
+}
+function searchElements(value,start=0) {
+  if(lookup && value.trim().toLowerCase()==='all'){
+    $('find').value='';
+    $('error').hidden=true;
+    document.querySelector('.tool .panel').hidden=false;
+    results(null,null,start);
+    document.querySelector('nav a:not([aria-current])').search='';
+    return;
+  }
   const key=value.normalize('NFKC').trim().replace(/\s/g,'').replace(/\+$/,'')
     .replace(/^([A-Za-z]{1,2})-(\d{1,3})$/,'$1$2');
   const parts=key.match(/^(?:(\d{1,3})([A-Za-z\u4e00-\u9fff]{0,2})|([A-Za-z\u4e00-\u9fff]{1,2})(\d{0,3}))$/);
@@ -170,7 +165,7 @@ function searchElements(value) {
   $('error').hidden=true;
   $('find').value=(m||'')+(el?.s||'');
   if(lookup) {
-    results(el,m);
+    results(el,m,start);
     for (const link of document.querySelectorAll('nav a:not([aria-current])')) link.search=el?'?q='+(m||'')+el.s:'';
   }
   else select(el,m||most(el));
@@ -178,8 +173,4 @@ function searchElements(value) {
 if(periodic)grid();
 document.querySelector('form').onsubmit=event=>{event.preventDefault();searchElements($('find').value)};
 $('find').oninput=()=>{if(!$('find').value){$('error').hidden=true;document.querySelector('.tool .panel').hidden=false}else if(elements.some(e=>e.s===$('find').value))searchElements($('find').value)};
-searchElements(params.get('q')||(lookup?'As':'Fe'));
-if(lookup && $('error').hidden) {
-  const page=Number(params.get('page'));
-  for(let i=0; i<page && !$('more').disabled; i++) $('more').click();
-}
+searchElements(params.get('q')||(lookup?'As':'Fe'),Number(params.get('page')));

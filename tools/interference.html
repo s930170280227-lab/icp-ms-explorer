@@ -14,7 +14,7 @@
 <main class="tool" id="interference">
   <header>
     <a class="back" href="../index.html">← 返回首頁</a>
-    <nav aria-label="學習工具"><a href="periodic-table.html">元素週期表</a><a href="spectrum.html">質譜圖模擬</a><a href="interference.html" aria-current="page">質譜干擾查詢</a></nav>
+    <nav aria-label="學習工具"><a href="periodic-table.html">元素週期表</a><a href="interference.html" aria-current="page">質譜干擾查詢</a></nav>
   </header>
   <div class="head">
     <h1>質譜干擾查詢 <span lang="en">Mass spectral interferences</span></h1>
@@ -25,13 +25,15 @@
     </form>
   </div>
   <p id="error" role="alert" hidden></p>
-  <p class="tip">可輸入元素符號、質量數或同位素，例如 Fe、56 或 56Fe。<a id="guide" href="overlap.html">如何判讀干擾？ →</a></p>
+  <div class="tip"><span>輸入元素符號、質荷比（mass-to-charge ratio, m/z）或同位素。<a id="guide" href="overlap.html">如何判讀干擾？ →</a></span>
+    <div><button type="button" id="all">瀏覽全部</button><a href="../data/interference.csv" download="ICP-MS-interference.csv">下載完整表格 ↓</a></div>
+  </div>
   <div class="results panel">
       <div id="result-table"></div>
-      <div class="pages"><button id="prior">上一頁</button><span id="position" role="status"></span><button id="more">下一頁</button></div>
+      <div class="pages"><button id="prior">上一頁</button><select id="position" aria-label="選擇頁次"></select><button id="more">下一頁</button></div>
     </div>
-    <p class="key">假設離子均帶一個正電荷。同重素依天然同位素資料比對，多原子離子選自 Taylor 附錄 3。未列出不代表沒有干擾。</p>
-  <footer><span>同重素（isobar）與多原子離子（polyatomic ion）</span><a href="../references.html">參考資料</a></footer>
+    <p id="info" class="key" role="status"></p>
+  <footer><span>以一價離子的整數質荷比比對。候選組合須以實際量測確認，未列出不代表無干擾。</span><a href="../references.html">參考資料</a></footer>
 </main>
 </body>
 </html>

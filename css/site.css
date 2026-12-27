@@ -46,12 +46,12 @@ footer a:hover,.bibliography a:hover {color:var(--dark);text-decoration:underlin
 .bibliography h1 {margin:0 0 8px;font-size:26px}
 .bibliography header,.bibliography .back {padding-left:0}
 .bibliography ul {margin:0;padding:0;list-style:none}
-.bibliography li {font-size:15px;line-height:1.45;padding:4px 0;break-inside:avoid;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
+.bibliography li {font-size:15px;line-height:1.4;padding:3px 0;break-inside:avoid;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
 .bibliography li a {color:var(--teal);font-weight:600;text-wrap:pretty}
 .bibliography li span {font-size:14px;color:var(--text)}
 @media(min-width:820px) {
   .bibliography ul {columns:2;column-gap:4%}
-  .bibliography li:nth-child(6) {break-before:column}
+  .bibliography li:nth-child(7) {break-before:column}
 }
 summary {cursor:pointer;width:fit-content;margin:auto;padding:.4em .9em}
 .sub {max-width:1060px;padding:clamp(10px,3vw,42px) 0}
