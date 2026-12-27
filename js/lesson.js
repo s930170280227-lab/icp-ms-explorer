@@ -120,7 +120,7 @@ for(const group of document.querySelectorAll('.tabs,#ignition')){
 const requestedView = Number(search.get('view'));
 // Preserve links to the two former lens views and the later diagrams.
 const viewIndex = document.getElementById('ion-lens') && requestedView>=2 ? requestedView-1 : requestedView;
-choose(options[viewIndex] ? viewIndex : 0);
+if (options.length) choose(options[viewIndex] ? viewIndex : 0);
 
 const ignitionSteps = document.querySelectorAll('#ignition button');
 for (const step of ignitionSteps) {
@@ -162,7 +162,7 @@ if (dwell) {
     document.getElementById('windows').innerHTML = ['A','B','C'].map((m,i)=>{
       const x = left + i*(width+18);
       return '<rect x="'+x+'" y="69" rx="5" width="'+width+'" height="70" fill="'+(i===0?'#087d79':'#9edbd2')+'"/>' +
-        (width >= 74 ? '<text x="'+(x+width/2)+'" y="111" class="'+(i===0?'white':'')+'">質量 '+m+'</text>' : '<text x="'+(x+width/2)+'" y="56">'+m+'</text>');
+        '<text x="'+(x+width/2)+'" y="'+(width<32?57:111)+'" class="'+(width>=32 && i===0?'white':'')+'">'+(width >= 80 ? '質量 ' : '')+m+'</text>';
     }).join('');
     document.getElementById('dwell-total').textContent = '每個 m/z 的總積分時間　'+ms+' ms × '+n+' = '+ms*n/1000+' s';
   }

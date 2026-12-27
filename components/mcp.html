@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>微通道板偵測器 ｜ ICP-MS Explorer</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/lesson.css">
+  <script defer src="../js/lesson.js"></script>
+</head>
+<body>
+<main class="lesson module detail" id="mcp">
+  <header><a class="back return" href="detector.html">← 返回偵測器</a><a href="../index.html">首頁</a></header>
+  <div class="intro">
+    <h1>微通道板偵測器 <span lang="en">Microchannel plate detector</span></h1>
+    <p>微通道板（microchannel plate, MCP）由許多細小的通道組成。每個通道都是一個連續式電子倍增器，能將入射離子轉換成可量測的電子脈衝。</p>
+  </div>
+  <div class="panel work">
+    <div class="viewer">
+      <div class="frame" id="plate">
+        <svg class="figure" role="img" aria-label="微通道板正面排列許多小孔。右側單一通道的剖面中，離子撞擊通道壁產生二次電子，電子反覆撞擊管壁而倍增，最後由陽極收集。" viewBox="0 0 640 264">
+          <defs>
+            <pattern id="pores" width="30" height="26" patternUnits="userSpaceOnUse" x="3" y="3">
+              <g fill="#395872"><circle cx="7" cy="7" r="6"/><circle cx="22" cy="20" r="6"/></g>
+            </pattern>
+          </defs>
+          <text x="96" y="29">微通道板</text>
+          <circle cx="96" cy="132" r="77" class="metal"/>
+          <circle cx="96" cy="132" r="70" fill="url(#pores)"/>
+          <circle cx="130" cy="140" r="10" stroke="#ba620b" stroke-width="3" fill="#ffd88d"/>
+          <path class="axis" d="M137 132L247 70M138 147L247 195"/>
+          <text x="410" y="29">單一通道剖面</text>
+          <path stroke="#7893a3" stroke-width="9" d="M247 70H549M247 195H549"/>
+          <text x="221" y="151" class="teal">正離子</text>
+          <circle cx="224" cy="118" r="11" class="teal"/><path d="M218 118H230M224 112V124" stroke="white"/>
+          <path d="M236 114L299 75l-12 1m12-1-5 11" class="jet"/>
+          <g stroke="#2864ac" stroke-width="2.3">
+            <path d="M299 75Q318 165 365 190M299 75Q333 152 377 190"/>
+            <path d="M365 190Q382 107 435 75M365 190Q394 116 448 75M377 190Q413 108 461 75"/>
+            <path d="M435 75Q469 160 519 190M435 75Q484 142 581 158M448 75Q477 118 581 133M448 75Q495 109 581 112M461 75Q514 96 581 92M519 190L581 173M519 190L581 144"/>
+          </g>
+          <g class="blue"><circle cx="299" cy="75" r="5"/><circle cx="365" cy="190" r="5"/><circle cx="377" cy="190" r="5"/><circle cx="435" cy="75" r="5"/><circle cx="448" cy="75" r="5"/><circle cx="461" cy="75" r="5"/><circle cx="519" cy="190" r="5"/></g>
+          <rect class="metal" x="581" y="64" width="14" height="137" rx="3"/>
+          <text x="588" y="235">陽極</text>
+          <text x="391" y="235" class="blue">二次電子倍增</text>
+        </svg>
+      </div>
+    </div>
+    <div class="discussion">
+      <div>
+        <h2>通道內的電子如何倍增？</h2>
+        <p>離子撞擊通道內壁，釋出二次電子。電子在電場中加速，撞擊另一側的內壁，再釋出更多電子。</p>
+        <p>電子經多次倍增後，由陽極收集，形成短脈衝。微通道板反應快，適合在飛行時間質譜儀中分辨先後抵達的離子訊號。</p>
+      </div>
+    </div>
+  </div>
+  <footer><a href="../references.html#mcp">參考資料</a></footer>
+</main>
+</body>
+</html>

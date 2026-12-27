@@ -24,8 +24,8 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 .frame {width:100%;max-width:clamp(490px,46vw,618px)}
 .figure {width:100%;height:auto;display:block;stroke:none;fill:none;stroke-width:2}
 .figure image {mix-blend-mode:multiply}
-.figure text {font:bold 19px "Microsoft JhengHei",sans-serif;text-anchor:middle;fill:var(--ink)}
-.figure .small {font-size:16px;font-weight:500}
+.figure text {font:bold 21px "Microsoft JhengHei",sans-serif;text-anchor:middle;fill:var(--ink)}
+.figure .small {font-size:18px;font-weight:500}
 .figure .chem {font:600 27px "Segoe UI",sans-serif}
 .figure .lead {stroke:#617b8b;stroke-width:1.6}
 .figure .ring {stroke:#bb7617;stroke-width:3;fill:#fbc45a18}
@@ -64,15 +64,15 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
  .discussion p {line-height:1.65}
  .frame {max-width:46vw}
 }
-#tof .frame {max-width:100%;min-height:0}
-#tof .viewer {justify-content:flex-start}
+:is(#tof,#mcp) .frame {max-width:100%;min-height:0}
+:is(#tof,#mcp) .viewer {justify-content:center;padding-block:16px}
 #tof .counter {margin-top:14px;gap:12px}
 #tof .counter input {cursor:pointer}
 #tof .counter output {min-width:5em;text-align:right}
 #tof .track {stroke:currentColor;stroke-width:4;stroke-linecap:round}
 #tof .packet {fill:currentColor}
 #tof .trace {stroke:currentColor;stroke-width:3.5}
-#tof .arrival {fill:currentColor;font-size:17px}
+#tof .arrival {fill:currentColor}
 @media(max-width:820px){
  .module .work {grid-template-columns:100%}
  .module .viewer {padding:9px 4px}
@@ -82,12 +82,14 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
  .lesson h1 span {display:block;padding:2px 0}
  .caption {padding:0 8px}
 }
-.figure .eng {font:500 17px "Segoe UI",sans-serif;fill:var(--text)}
+.figure .eng {font:500 18px "Segoe UI",sans-serif;fill:var(--text)}
 #plasma .tabs button,#detector .tabs button {padding-inline:10px;min-width:56px}
 @media(max-width:1000px){#plasma .tabs button,#detector .tabs button {padding-inline:6px}}
 @media(max-width:580px){.module .tabs {flex-wrap:wrap;justify-content:center}}
 .figure .stop {stroke:#a64e13;stroke-width:4}
-#cell .figure .chem,#tandem .figure .chem {font-size:24px}
+:is(#cell,#tandem,#tof,#mcp) .figure text {font-size:19px}
+#cell .figure .chem,#tandem .figure .chem {font-size:23px}
+#tof .figure .arrival {font-size:18px}
 .lesson .intro p,.lesson .caption,.feedback p {text-wrap:balance}
 .lesson .discussion h2 span[lang="en"] {display:inline-block;font:500 clamp(16px,1.35vw,18px)/1.35 "Segoe UI",sans-serif;color:var(--text)}
 .lesson .discussion p {text-wrap:pretty}
@@ -145,7 +147,9 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 :is(#cell,#tandem) .discussion p {line-height:1.55}
 :is(#cell,#tandem) .figure .tip-gold {stroke:#ba6716;stroke-width:3}
 :is(#cell,#tandem) .figure .gas {fill:#28638b;font-size:21px}
-:is(#cell,#tandem) .figure .muted {fill:var(--text);font-weight:500}
+:is(#cell,#tandem) .figure .chamber {fill:#f4f9fc;stroke:#9ec2d7}
+:is(#cell,#tandem) .figure .gas-band {fill:#daedf9}
+#cell .figure .bias {fill:#654594;font-size:18px}
 :is(#cell,#tandem) .tabs button {padding-inline:clamp(8px,1vw,14px)}
 :is(#cell,#tandem) .caption {min-height:1.4em}
 @media(min-width:941px) and (max-width:1150px){

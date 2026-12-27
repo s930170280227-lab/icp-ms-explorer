@@ -25,68 +25,77 @@
       </div>
       <div class="frame">
         <svg class="figure" viewBox="0 0 660 246" role="group" aria-label="單四極柱儀器的離子路徑">
-          <text x="59" y="29">入射離子</text>
-          <text x="249" y="29">反應／碰撞室</text>
-          <text x="459" y="29">四極柱質量分析器</text>
-          <text x="607" y="29">偵測器</text>
-          <rect x="126" y="53" width="246" height="151" rx="17" fill="#f1f7fb" stroke="#a0c4d8"/>
-          <rect x="406" y="53" width="106" height="151" rx="12" fill="#ebf8f5" stroke="#87c6bd"/>
-          <rect x="406" y="53" width="106" height="17" rx="7" class="pale"/>
-          <rect x="406" y="187" width="106" height="17" rx="7" class="pale"/>
-          <rect x="566" y="82" width="82" height="93" rx="14" fill="#f4f7fa" stroke="#9bafbe"/>
-          <path class="ray" d="M577 149H586Q591 149 595 126T605 103Q611 103 615 126T625 149H637"/>
+          <defs>
+            <linearGradient id="exit-field">
+              <stop stop-color="#cab8ed" stop-opacity="0"/>
+              <stop offset="1" stop-color="#a58bd8" stop-opacity=".46"/>
+            </linearGradient>
+          </defs>
+          <text x="56" y="27">入射離子</text>
+          <text x="241" y="27">反應／碰撞室</text>
+          <text x="457" y="27">四極柱</text>
+          <text x="605" y="27">偵測器</text>
+          <rect x="120" y="44" width="242" height="171" rx="14" class="chamber"/>
+          <rect x="404" y="44" width="106" height="171" rx="12" class="pale"/>
+          <rect x="563" y="108" width="84" height="92" rx="14" fill="#f4f7fa" stroke="#9bafbe"/>
+          <path class="ray" d="M573 175H583C600 175 593 130 605 130S610 175 627 175H637"/>
           <g id="fig0" role="img" aria-label="入射離子由室內的離子導引器傳送至四極柱質量分析器，通過的離子到達偵測器。">
-            <path class="metal" d="M236 42H262V77H236Z"/>
-            <rect class="metal" x="145" y="88" width="208" height="16" rx="6"/>
-            <rect class="metal" x="145" y="153" width="208" height="16" rx="6"/>
-            <text x="54" y="115" class="teal">正離子</text>
-            <path class="jet" d="M17 129H560l-11-6m11 6-11 6"/>
-            <g fill="#087d79"><circle cx="66" cy="129" r="5"/><circle cx="167" cy="129" r="5"/><circle cx="247" cy="129" r="5"/><circle cx="333" cy="129" r="5"/><circle cx="467" cy="129" r="5"/></g>
-            <text x="181" y="74">氣體入口</text><path class="lead" d="M225 67H236"/>
-            <text x="249" y="235">離子導引器</text><path class="lead" d="M249 214V169"/>
+            <text x="241" y="78">離子導引器</text>
+            <path class="lead" d="M241 86V104"/>
+            <rect class="metal" x="140" y="104" width="202" height="14" rx="5"/>
+            <rect class="metal" x="140" y="189" width="202" height="14" rx="5"/>
+            <rect x="414" y="104" width="86" height="14" rx="5" fill="#9ed9cf" stroke="#64b9ae"/>
+            <rect x="414" y="189" width="86" height="14" rx="5" fill="#9ed9cf" stroke="#64b9ae"/>
+            <text x="56" y="161" class="teal">正離子</text>
+            <path class="jet" d="M98 154H556l-11-6m11 6-11 6"/>
+            <g class="teal"><circle cx="154" cy="154" r="5"/><circle cx="241" cy="154" r="5"/><circle cx="328" cy="154" r="5"/><circle cx="457" cy="154" r="5"/></g>
           </g>
           <g id="fig1" hidden role="img" aria-label="未通入氣體時，砷離子及氬氯離子均可通過設定在質荷比 75 的四極柱。">
-            <text class="chem teal" x="59" y="100">⁷⁵As⁺</text>
-            <text class="chem gold" x="59" y="172">⁴⁰Ar³⁵Cl⁺</text>
-            <text class="chem" x="459" y="137">m/z 75</text>
-            <path class="jet" d="M112 92H514Q532 92 558 121l-12-3m12 3-2-12"/>
-            <path class="lost" d="M112 164H514Q532 164 558 135"/>
-            <path class="tip-gold" d="M546 138L558 135L556 147"/>
-            <text x="248" y="136" class="muted">未通入氣體</text>
+            <path class="gas-band" d="M121 85V58Q121 45 134 45H348Q361 45 361 58V85Z"/>
+            <text x="241" y="72" class="gas">未通入氣體</text>
+            <text class="chem teal" x="56" y="127">⁷⁵As⁺</text>
+            <text class="chem gold" x="56" y="196">⁴⁰Ar³⁵Cl⁺</text>
+            <text class="chem" x="457" y="162">m/z 75</text>
+            <path class="jet" d="M110 119H510Q530 119 555 147l-12-3m12 3-2-12"/>
+            <path class="lost" d="M110 188H510Q530 188 555 161"/>
+            <path class="tip-gold" d="M543 164L555 161L553 173"/>
           </g>
-          <g id="fig2" hidden role="img" aria-label="氬氯離子較常與氦原子碰撞，損失較多動能。部分氬氯離子無法越過出口能障。">
-            <text class="chem teal" x="59" y="100">⁷⁵As⁺</text>
-            <text class="chem gold" x="59" y="172">⁴⁰Ar³⁵Cl⁺</text>
-            <text class="chem" x="459" y="137">m/z 75</text>
-            <rect x="354" y="61" width="10" height="135" rx="5" fill="#f9d9a4" stroke="#cc8431"/>
-            <path class="jet" d="M112 92H176L235 85L294 92H514Q532 92 558 125l-12-4m12 4-2-12"/>
-            <path class="lost" d="M112 164H155L188 153L222 167L254 151L284 167L317 164"/>
-            <path class="stop" d="M325 156L341 172M341 156L325 172"/>
-            <g fill="#609ec5">
-              <circle cx="176" cy="98" r="5"/><circle cx="235" cy="79" r="5"/><circle cx="294" cy="98" r="5"/>
-              <circle cx="155" cy="170" r="5"/><circle cx="188" cy="147" r="5"/><circle cx="222" cy="173" r="5"/>
-              <circle cx="254" cy="145" r="5"/><circle cx="284" cy="173" r="5"/><circle cx="162" cy="73" r="5"/>
-              <circle cx="310" cy="137" r="5"/><circle cx="193" cy="188" r="5"/><circle cx="319" cy="72" r="5"/>
+          <g id="fig2" hidden role="img" aria-label="氬氯離子與氦原子碰撞後平均損失較多動能，較難通過電位較高的出口。">
+            <path class="gas-band" d="M121 85V58Q121 45 134 45H348Q361 45 361 58V85Z"/>
+            <text x="241" y="72" class="gas">氦氣　He</text>
+            <text class="chem teal" x="56" y="127">⁷⁵As⁺</text>
+            <text class="chem gold" x="56" y="196">⁴⁰Ar³⁵Cl⁺</text>
+            <text class="chem" x="457" y="162">m/z 75</text>
+            <rect x="344" y="90" width="58" height="121" fill="url(#exit-field)"/>
+            <path class="jet" d="M110 119H167L231 112L292 119H510Q530 119 555 151l-12-4m12 4-2-12"/>
+            <path class="lost" d="M110 188H147L184 176L222 193L261 176L301 191L332 186H350Q380 186 369 166L363 157"/>
+            <path class="tip-gold" d="M362 170L363 157L375 162"/>
+            <g fill="#619ac3">
+              <circle cx="167" cy="125" r="5"/><circle cx="231" cy="106" r="5"/><circle cx="292" cy="125" r="5"/>
+              <circle cx="147" cy="194" r="5"/><circle cx="184" cy="170" r="5"/><circle cx="222" cy="199" r="5"/>
+              <circle cx="261" cy="170" r="5"/><circle cx="301" cy="197" r="5"/><circle cx="332" cy="180" r="5"/>
+              <circle cx="136" cy="148" r="5"/><circle cx="221" cy="142" r="5"/><circle cx="325" cy="101" r="5"/>
             </g>
-            <text x="229" y="131" class="gas">He</text>
-            <text x="359" y="235">能障</text><path class="lead" d="M359 213V196"/>
+            <path d="M381 193V217" stroke="#796499"/>
+            <text x="381" y="238" class="bias">電位升高</text>
           </g>
           <g id="fig3" hidden role="img" aria-label="砷離子與氧氣反應生成氧化砷離子，在質荷比 91 量測。質荷比 75 的離子不通過四極柱。">
-            <text class="chem teal" x="59" y="100">⁷⁵As⁺</text>
-            <text class="chem gold" x="59" y="172">⁴⁰Ar³⁵Cl⁺</text>
-            <text class="chem" x="459" y="137">m/z 91</text>
-            <path class="jet" d="M112 92H224l-10-6m10 6-10 6M342 92H514Q532 92 558 125l-12-4m12 4-2-12"/>
-            <text class="gas" x="184" y="83">O₂</text>
-            <text x="283" y="100" class="chem teal">⁷⁵As¹⁶O⁺</text>
-            <path class="lost" d="M112 164H374"/>
-            <path class="stop" d="M381 156L397 172M397 156L381 172"/>
-            <text x="247" y="192" class="gold">m/z 75</text>
+            <path class="gas-band" d="M121 85V58Q121 45 134 45H348Q361 45 361 58V85Z"/>
+            <text x="241" y="72" class="gas">氧氣　O₂</text>
+            <text class="chem teal" x="56" y="127">⁷⁵As⁺</text>
+            <text class="chem gold" x="56" y="196">⁴⁰Ar³⁵Cl⁺</text>
+            <text class="chem" x="457" y="162">m/z 91</text>
+            <path class="jet" d="M110 119H172l-10-6m10 6-10 6M310 119H510Q530 119 555 151l-12-4m12 4-2-12"/>
+            <text x="241" y="127" class="chem teal">⁷⁵As¹⁶O⁺</text>
+            <path class="lost" d="M110 188H190M292 188H367"/>
+            <text x="241" y="195" class="gold">m/z 75</text>
+            <path class="stop" d="M376 181L390 195M390 181L376 195"/>
           </g>
         </svg>
       </div>
       <p class="caption" id="cap0">離子透鏡將正離子引入反應／碰撞室。</p>
       <p class="caption" id="cap1" hidden>兩種離子在 m/z 75 形成一個重疊的峰。</p>
-      <p class="caption" id="cap2" hidden>氦氣碰撞可降低多原子離子干擾，難以分離同重素或二價離子。</p>
+      <p class="caption" id="cap2" hidden>動能歧視（kinetic energy discrimination, KED）</p>
       <p class="caption" id="cap3" hidden>As⁺ + O₂ → AsO⁺ + O</p>
     </div>
     <div class="discussion">
@@ -94,7 +103,7 @@
         <div id="note0">
           <h2>離子如何通過反應／碰撞室？</h2>
           <p>室內的離子導引器（ion guide）將離子束導向四極柱。通入不同氣體，可使離子發生碰撞或化學反應。</p>
-          <p>有些設計還會排除質荷比較低的前驅離子，減少室內新形成的多原子離子。</p>
+          <p>以砷為例，可用氦氣碰撞減少氬氯離子的干擾，也可讓砷離子與氧氣反應，改測氧化砷離子。</p>
         </div>
         <div id="note1" hidden>
           <h2>為什麼砷的測值會偏高？</h2>
@@ -102,9 +111,9 @@
           <p>若將偵測器量到的總訊號全部歸給砷，就會高估砷的含量。</p>
         </div>
         <div id="note2" hidden>
-          <h2>動能歧視</h2>
+          <h2>哪些離子能通過出口？</h2>
           <p>⁴⁰Ar³⁵Cl⁺ 的碰撞截面比 ⁷⁵As⁺ 大，與氦（helium, He）原子碰撞較頻繁，平均損失較多動能。</p>
-          <p>出口能障可阻擋動能較低的氬氯離子，降低 m/z 75 的干擾。這稱為動能歧視（kinetic energy discrimination, KED）。</p>
+          <p>四極柱的電位比碰撞室高，正離子要有足夠的動能才能進入四極柱。因此，較少氬氯離子能通過，m/z 75 的干擾也隨之降低。</p>
         </div>
         <div id="note3" hidden>
           <h2>改測氧化砷離子</h2>
