@@ -34,7 +34,7 @@ a {color:inherit; text-decoration:none}
 :focus-visible {outline:3px solid var(--teal);outline-offset:3px;border-radius:10px}
 .sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 main {margin:auto;width:96%;max-width:1540px}
-.home {padding:clamp(12px,2.4vw,36px) 0 16px;text-align:center}
+.home {padding:8px 0 16px;text-align:center}
 .flow {display:grid;grid-template-columns:2fr 3fr 2fr}
 section {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(8px,1.35vw,23px)}
 section:nth-child(2) {grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -51,7 +51,14 @@ section:not(:last-child) .num:after,section:last-child .part:not(:last-child) .n
 }
 strong {font-size:clamp(19px,1.85vw,29px)}
 .hint {font-size:clamp(14px,1.29vw,20px);color:var(--text);margin-top:.4em}
-.guide .concept {margin:-6px 0 -6px 1em;vertical-align:middle;font-size:1em}
+.start {display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:clamp(8px,1vw,16px)}
+.start .concept {font-size:clamp(15px,1.28vw,19px);padding:6px 14px}
+.start a:first-child {background:var(--teal);border-color:var(--teal);color:white}
+.start a:first-child:is(:hover,:focus-visible) {background:var(--dark)}
+@media(min-width:941px) {
+  .home .guide {margin-block:clamp(6px,2.8vw - 21px,24px)}
+  .home footer {margin-top:clamp(12px,1vw,14px)}
+}
 .guide {font-size:clamp(15px,1.38vw,20px);color:var(--text);margin:clamp(12px,2.1vw,35px) 0}
 .tools {display:flex;align-items:center;background:linear-gradient(175deg,#f8fefd,#edf9f7);border:1px solid #abdfda;border-radius:48px;margin:0 8px;box-shadow:var(--shadow);padding:5px}
 svg {width:1.58em;height:1.58em;stroke:var(--teal);stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;fill:none}
@@ -68,6 +75,10 @@ footer a:hover,.bibliography a:hover {color:var(--dark);text-decoration:underlin
 .sources {display:grid;grid-template-columns:36% 1fr;border:1px solid var(--edge);border-radius:20px;box-shadow:var(--shadow)}
 .sources nav {display:grid;grid-template-columns:1fr 1fr;background:#f1faf9;padding:6px;gap:1px;border-radius:20px 0 0 20px;align-content:start}
 .sources nav a {font-size:clamp(14px,1.28vw,16px);font-weight:600;padding:1px 2px;text-align:center;line-height:1.5;border-radius:10px}
+@media(min-width:941px) and (max-width:1100px){
+  .sources nav {row-gap:0}
+  .sources nav a {line-height:1.45}
+}
 .sources nav a:hover {background:white;text-decoration:none}
 .sources [aria-current=page],.sources [aria-current=page]:hover {background:var(--teal);color:white}
 .source-detail {padding:12px 20px}
@@ -123,7 +134,11 @@ small {display:inline-block;background:var(--ice);color:var(--dark);padding:.3em
   section .part:last-child .num:after {display:none}
 }
 @media(max-width:620px) {
-  .home {max-width:470px;padding-top:16px}
+  .home {max-width:470px;padding-top:12px}
+  .start {column-gap:5px}
+  .start .concept {font-size:14px;gap:4px;padding:6px 8px}
+  .start .concept::before {width:14px}
+  @media(max-width:370px){.start .concept::before {display:none}}
   section,section:nth-child(2) {grid-template-columns:1fr;row-gap:3px}
   h2 {margin:4px 6px 9px;font-size:17px}
   .part {display:grid;grid-template-columns:34px 29% 1fr 16px;gap:0 9px;text-align:left;padding:10px 8px}

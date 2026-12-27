@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../css/lesson.css?v=6876024">
   <link rel="stylesheet" href="../css/detection-limit.css">
   <script defer src="../js/lesson.js"></script>
-  <script defer src="../js/detection-limit.js"></script>
+  <script defer src="../js/detection-limit.js?v=intro"></script>
 </head>
 <body>
 <main class="lesson module" id="detection-limit">
@@ -116,7 +116,7 @@
       </div>
       <div id="curve-note" hidden>
         <h2>樣品訊號達到門檻了嗎？</h2>
-        <p>曲線表示空白訊號的常態分布。將空白平均值加上 3s，得到訊號門檻。</p>
+        <p>空白訊號的常態曲線固定峰高，方便比較寬度。空白平均值加 3s 即為此例的訊號門檻。</p>
         <div class="result" id="cut-formula"></div>
         <label for="signal">樣品訊號 <output id="signal-out" for="signal"></output></label>
         <input id="signal" type="range" min="95" max="120" step="0.5" value="105">

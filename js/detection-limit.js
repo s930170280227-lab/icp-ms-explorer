@@ -17,7 +17,10 @@
   const from = Number(params.get('from'));
   const detectorTab = Number.isInteger(from) && from >= 0 && from <= 3 ? from : 0;
   const parent = byId('to-parent');
-  if (params.get('origin') === 'detector') {
+  if (params.get('origin') === 'intro') {
+    parent.href = 'intro.html?view=1';
+    parent.textContent = '← 返回「能測多低」';
+  } else if (params.get('origin') === 'detector') {
     parent.href = 'detector.html?view=' + detectorTab;
     parent.textContent = '← 返回偵測器';
   } else if (detectorTab) {

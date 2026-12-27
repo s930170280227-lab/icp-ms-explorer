@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>參考資料 ｜ ICP-MS Explorer</title>
-  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/site.css?v=intro">
   <script defer src="js/references.js"></script>
 </head>
 <body>
@@ -14,6 +14,7 @@
   <div class="sources">
     <nav aria-label="依頁面查閱">
       <a href="#index">首頁</a>
+      <a href="#intro">ICP-MS 能做什麼？</a>
       <a href="#mz">質荷比</a>
       <a href="#nebulizer">同心式霧化器</a>
       <a href="#bernoulli">白努利定理</a>
@@ -54,6 +55,15 @@
           <li>中興大學，<a href="https://research.nchu.edu.tw/upfile/editor/files/B-07%281%29.pdf#page=2" target="_blank" rel="noopener">感應耦合電漿質譜儀使用管理辦法 ↗</a>。</li>
         </ul>
       </div>
+      <div data-page="intro" hidden>
+        <h2><a href="components/intro.html">ICP-MS 能做什麼？ →</a></h2>
+        <ul>
+          <li><b>分析原理</b>　Taylor（2001），頁 1。Thomas（2013），<cite>Practical Guide to ICP-MS</cite>，頁 1–4，圖 1.2。Taylor（2001），頁 63–64，圖 5.7。多元素與同位素分析、樣品導入、離子生成、質量篩選、偵測與校正。部件圖見<a href="#index">首頁出處</a>。</li>
+          <li><b>鈰的質譜</b>　Skoog、Holler 與 Crouch，<cite>Principles of Instrumental Analysis</cite> 第 7 版，頁 265–266，圖 11-15b。選取 m/z 16、40、80、140 四個峰示意，省略其他峰。</li>
+          <li><b>水溶液單位</b>　美國環保署，<a target="_blank" rel="noopener" href="https://www.epa.gov/system/files/documents/2025-03/ccr-presentation_updated-march-2025.pdf#page=9">Consumer Confidence Report Rule（2025），投影片 9 ↗</a>。稀水溶液以密度約 1 kg/L 換算。</li>
+          <li><b>鎘的訊號</b>　Taylor（2001），頁 152，鎘例的斜率與空白標準差。依 Skoog 第 7 版頁 18–19 式 1-12、1-13，取 k = 3。滑桿用淨訊號 = 斜率 × 濃度推算。線性範圍見 Skoog 圖 1-13。兩種算法見<a href="components/detection-limit.html?view=3">檢出極限例題</a>。</li>
+        </ul>
+      </div>
       <div data-page="mz" hidden>
         <h2><a href="components/mz.html">質荷比 →</a></h2>
         <ul>
@@ -69,7 +79,7 @@
           <li>Taylor（2001），圖 5.13。Thomas（2013），頁 13–16。</li>
           <li>《ICP-MS 讀書會 Ch5,6》第 9–10 張。噴嘴、氣流與水樣。</li>
           <li>Glass Expansion，<a href="https://www.geicp.com/docs/nebulizer-resource-guide/Nebulizer_Resource_Guide#page=4" target="_blank" rel="noopener">Nebulizer Resource Guide ↗</a>。<a href="https://ctrmost-cfc.ncku.edu.tw/var/file/210/1210/img/541/819120938.pdf#page=31" target="_blank" rel="noopener">成大，霧化器與霧化室 ↗</a>。</li>
-          <li>國際純化學暨應用化學聯合會，<a href="https://www.old.goldbook.iupac.org/html/A/A00176.html" target="_blank" rel="noopener">Aerosol ↗</a>。</li>
+          <li>國際純化學暨應用化學聯合會，<a href="https://goldbook.iupac.org/terms/view/A00176" target="_blank" rel="noopener">Aerosol ↗</a>。</li>
           <li><a href="https://documents.thermofisher.com/TFS-Assets/CMD/Specification-Sheets/PS-43318-ICP-MS-iCAP-RQ-PS43318-EN.pdf#page=5" target="_blank" rel="noopener">Thermo Scientific，iCAP RQ 規格書，頁 5 ↗</a>。</li>
         </ul>
       </div>
@@ -159,7 +169,7 @@
         <ul>
           <li>Taylor（2001），頁 32–34，圖 4.3。圓筒形電極與遮光片。離子束聚焦及光子路徑為示意。</li>
           <li><a href="https://www.agilent.com/cs/library/primers/public/primer-atomic-spectroscopy-selection-5994-4048en-agilent.pdf#page=6" target="_blank" rel="noopener">Agilent，儀器構造 ↗</a></li>
-          <li>Taylor（2001），頁 32–33，空間電荷效應。Thomas（2013），頁 41–45，圖 6.2–6.5。離軸式與直角偏轉僅示意離子光學原理，省略其他模組。</li>
+          <li>Taylor（2001），頁 32–33，空間電荷效應。Thomas（2013），頁 41–45，圖 6.2–6.5。偏轉圖只示意原理。電位高低依<a href="https://courses.physics.illinois.edu/phys102/fa2013/handouts/handout4.pdf#page=5" target="_blank" rel="noopener">伊利諾大學電位講義 ↗</a>標示相對方向。</li>
           <li><a href="https://documents.thermofisher.com/TFS-Assets/CMD/Specification-Sheets/PS-43318-ICP-MS-iCAP-RQ-PS43318-EN.pdf#page=5" target="_blank" rel="noopener">Thermo Scientific，iCAP RQ 規格書，頁 5 ↗</a>。<a href="https://documents.thermofisher.com/TFS-Assets/CMD/brochures/sn-44415-icp-ms-single-quadrupole-sn44415-en.pdf#page=3" target="_blank" rel="noopener">iCAP RQ SmartNotes，頁 3–4 ↗</a>，引出透鏡與 90° 偏轉原理。</li>
         </ul>
       </div>
@@ -167,7 +177,7 @@
         <h2><a href="components/quadrupole.html">四極柱質量分析器 →</a></h2>
         <ul>
           <li>Taylor（2001），頁 35–36，圖 4.4、4.5。四極柱結構、電極配對與射頻電壓。</li>
-          <li><a href="https://www.agilent.com/cs/library/primers/public/primer-icp-mq-icp-qqq-5994-4830en-agilent.pdf#page=13" target="_blank" rel="noopener">Agilent，四極柱質量篩選，頁 13 ↗</a>。依質量篩選原理重繪，軌跡為示意。<a href="https://www.ssi.shimadzu.com/service-support/technical-support/analysis-basics/gcms/fundamentals/analyzer/stability_scan_line.html" target="_blank" rel="noopener">島津，穩定區與掃描線 ↗</a>，固定 U/V 的掃描方式。</li>
+          <li><a href="https://www.agilent.com/cs/library/primers/public/primer-icp-mq-icp-qqq-5994-4830en-agilent.pdf#page=13" target="_blank" rel="noopener">Agilent，四極柱質量篩選，頁 13 ↗</a>。依質量篩選原理重繪，軌跡為示意。<a href="https://www.ssi.shimadzu.com/service-support/technical-support/analysis-basics/gcms/fundamentals/analyzer/stability_scan_line.html" target="_blank" rel="noopener">島津，Stability Region and Scan Line ↗</a>，固定 U/V 的掃描方式。另見<a href="https://www.shimadzu.com/an/sites/shimadzu.com.an/files/pim/pim_document_file/technical/primers/11555/c10g-e080.pdf#page=54" target="_blank" rel="noopener">島津 GCMS 教材，圖 24 ↗</a>。</li>
           <li><a href="https://documents.thermofisher.com/TFS-Assets/CMD/brochures/sn-44415-icp-ms-single-quadrupole-sn44415-en.pdf#page=3" target="_blank" rel="noopener">iCAP RQ SmartNotes，頁 3–4 ↗</a>，圖 1，⁷⁵As⁺ 與 ⁴⁰Ar³⁵Cl⁺。<a href="https://documents.thermofisher.com/TFS-Assets/CMD/Specification-Sheets/PS-43318-ICP-MS-iCAP-RQ-PS43318-EN.pdf#page=5" target="_blank" rel="noopener">Thermo Scientific，iCAP RQ 規格書，頁 5 ↗</a>，質量範圍與射頻。</li>
           <li>環境部，<a href="https://topic.moenv.gov.tw/dl-617-28c8e1d1da2e47d28f0f3dbd565a4ce3.html#page=10" target="_blank" rel="noopener">四極柱式 ICP-MS 構造圖 ↗</a>。</li>
         </ul>
@@ -259,7 +269,7 @@
       <div data-page="detection-limit" hidden>
         <h2><a href="components/detection-limit.html">檢出極限 →</a></h2>
         <ul>
-          <li>Skoog、Holler 與 Crouch，《Principles of Instrumental Analysis》第 7 版，頁 18–19，式 1-12、1-13、例 1-2 與圖 1-13。訊號門檻為空白平均值加 k 倍標準差，鉛例取 k = 3。頁 267–268 圖 11-17 比較不同儀器的檢出極限。</li>
+          <li>Skoog、Holler 與 Crouch，《Principles of Instrumental Analysis》第 7 版，頁 18–19，式 1-12、1-13、例 1-2 與圖 1-13。訊號門檻為空白平均值加 k 倍標準差，鉛例取 k = 3。常態曲線以相同峰高呈現，便於比較寬度。頁 267–268 圖 11-17 比較不同儀器的檢出極限。</li>
           <li>前 3 個分頁採 24 次模擬空白量測與常態分布示意，固定平均值為 100 cps。檢量線假設截距等於空白平均值，扣除空白後通過原點。</li>
           <li>Taylor（2001），頁 151–152 式 10.2 及附錄 4。鎘例原採雙尾 95% 的 t 值。兩種算法以相同的標準差與斜率比較。</li>
           <li>國家環境研究院，<a href="https://www.nera.gov.tw/upload/cmNormalFile/2025-12-11/0f0a5f04-7c76-4734-8b1d-2450c5c77657/M10302C.pdf" target="_blank" rel="noopener">重金屬檢測方法總則 ↗</a>、<a href="https://www.nera.gov.tw/zh-tw/Guidelines.html" target="_blank" rel="noopener">環境檢驗方法偵測極限測定指引 NIEA-PA107 ↗</a>。美國 EPA，<a href="https://www.epa.gov/sites/default/files/2016-12/documents/mdl-procedure_rev2_12-13-2016.pdf" target="_blank" rel="noopener">MDL 修訂版 2，步驟 2 與表 1 ↗</a>。</li>
@@ -292,8 +302,8 @@
         <ul>
           <li>Taylor（2001），附錄 2、3。表內僅列一價候選，來源標記不代表干擾強度。二價離子見<a href="tools/overlap.html?view=3">干擾判讀</a>。<a href="https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ascii=ascii&amp;ele=&amp;isotype=some" target="_blank" rel="noopener">NIST，同位素組成 ↗</a>。</li>
           <li>Agilent，<a href="https://www.agilent.com/cs/library/applications/5991-5865EN.pdf#page=2" target="_blank" rel="noopener">5991-5865EN 表 1 ↗</a>。May 與 Wiedmeyer（1998），<a href="https://www.at-spectrosc.com/uploadfile/cover/as/1998_5_contents.pdf#page=10" target="_blank" rel="noopener">多原子離子干擾表 ↗</a>。</li>
-          <li><a href="https://pureadmin.unileoben.ac.at/WS/portalfiles/portal/1835688/AC13362451n01vt.pdf#page=137" target="_blank" rel="noopener">鉺，表 7.13 ↗</a>、<a href="https://citeseerx.ist.psu.edu/document?doi=bb395f7ae10f0329be0952a43ab6ab8276120af1&amp;repid=rep1&amp;type=pdf#page=3" target="_blank" rel="noopener">銻，頁 480 ↗</a>、<a href="https://ctrmost-cfc.ncku.edu.tw/var/file/210/1210/img/541/819120938.pdf#page=64" target="_blank" rel="noopener">銅的干擾 ↗</a>。 經濟部標準檢驗局，<a href="https://kaohsiung.bsmi.gov.tw/wSite/public/Attachment/f1662618223817.pdf#page=12" target="_blank" rel="noopener">水中金屬及微量元素檢測方法，附錄 B ↗</a>。</li>
-          <li>Thermo Scientific，<a href="https://algol.fis.uc.pt/forum/qtegra.pdf" target="_blank" rel="noopener">iCAP Q 軟體手冊 ↗</a>，圖 6-18。⁶⁰Ni 的軟體候選，手冊由科英布拉大學網站收錄。</li>
+          <li><a href="https://pure.unileoben.ac.at/en/publications/development-of-measurement-procedures-for-rapid-analysis-of-major/" target="_blank" rel="noopener">Bokhari（2016），鉺，頁 110 表 7.13 ↗</a>、<a href="https://www.scientific.net/AMR.706-708.478" target="_blank" rel="noopener">Chen 等（2013），銻，頁 480 ↗</a>、<a href="https://ctrmost-cfc.ncku.edu.tw/var/file/210/1210/img/541/819120938.pdf#page=64" target="_blank" rel="noopener">銅的干擾 ↗</a>。 經濟部標準檢驗局，<a href="https://kaohsiung.bsmi.gov.tw/wSite/public/Attachment/f1662618223817.pdf#page=12" target="_blank" rel="noopener">水中金屬及微量元素檢測方法，附錄 B ↗</a>。</li>
+          <li>Thermo Scientific，<cite>iCAP Q Software Manual</cite>（P/N 1288010，Rev. B），頁 6-22，圖 6-18。⁶⁰Ni 的軟體候選。</li>
           <li>Thermo Fisher，<a href="https://documents.thermofisher.com/TFS-Assets/CMD/Application-Notes/ai-65165-icap-tq-applications-compendium-ai65165-en.pdf#page=76" target="_blank" rel="noopener">硒，表 1 ↗</a>、<a href="https://documents.thermofisher.com/TFS-Assets/CMD/Reference-Materials/pp-90458-tea-icp-ms-workflow-pittcon2019-pp90458-en.pdf#page=27" target="_blank" rel="noopener">常見干擾，頁 27 ↗</a>、<a href="https://documents.thermofisher.com/TFS-Assets/CMD/Flyers/fl-98754-best-practices-environmental-analysis-ICP-MS-fl98754-en.pdf#page=35" target="_blank" rel="noopener">環境分析，頁 35 ↗</a>。</li>
         </ul>
       </div>
@@ -301,7 +311,7 @@
         <h2><a href="tools/overlap.html">質譜干擾判讀 →</a></h2>
         <ul>
           <li>Taylor（2001），附錄 3 頁 175–176。砷與氬氯離子、鐵與氬氧離子。各峰的相對高度僅用於說明訊號相加。</li>
-          <li>Agilent，<a href="https://www.agilent.com/library/technicaloverviews/public/technicaloverview-REE-icp-ms-5994-4071en-agilent.pdf#page=2" target="_blank" rel="noopener">稀土二價離子與砷、硒的重疊 ↗</a>，¹⁵⁰Nd²⁺、¹⁵⁰Sm²⁺ 與氦氣碰撞模式的限制。</li>
+          <li>Agilent，<a href="https://www.agilent.com/cs/library/technicaloverviews/public/technicaloverview-REE-icp-ms-5994-4071en-agilent.pdf#page=2" target="_blank" rel="noopener">稀土二價離子與砷、硒的重疊 ↗</a>，¹⁵⁰Nd²⁺、¹⁵⁰Sm²⁺ 與氦氣碰撞模式的限制。</li>
           <li><a href="https://www.osti.gov/servlets/purl/2217527#page=2" target="_blank" rel="noopener">鐵與鎳 ↗</a>。質量數 58 的同重素干擾。</li>
           <li>美國國家標準暨技術研究院（NIST），<a href="https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ascii=ascii&amp;ele=&amp;isotype=some" target="_blank" rel="noopener">同位素組成與天然豐度 ↗</a>。</li>
         </ul>
