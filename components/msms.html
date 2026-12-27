@@ -10,26 +10,98 @@
 </head>
 <body>
 <main class="lesson module" id="tandem">
-  <header><a class="back return" href="quadrupole.html">← 返回四極柱</a><span>感應耦合電漿串聯質譜法（inductively coupled plasma tandem mass spectrometry, ICP-MS/MS）</span></header>
+  <header><a class="back return" href="quadrupole.html">← 返回四極柱</a><span>四極柱　／　延伸閱讀</span></header>
   <div class="intro">
     <h1>串聯質譜 <span lang="en">Tandem mass spectrometry</span></h1>
-    <p>第一支四極柱（first quadrupole, Q1）選出進入反應室的離子，第二支四極柱（second quadrupole, Q2）選出送往偵測器的離子。兩者可設定相同或不同的質荷比（mass-to-charge ratio, m/z）。</p>
+    <p>感應耦合電漿串聯質譜法（inductively coupled plasma tandem mass spectrometry, ICP-MS/MS）可在反應／碰撞室前後各配置一支四極柱，依質荷比（mass-to-charge ratio, m/z）篩選離子。</p>
   </div>
   <div class="panel work">
     <div class="viewer">
-      <div class="tabs" role="group" aria-label="量測模式"><button aria-pressed="true" aria-controls="fig0 note0 cap0">相同質荷比</button><button aria-pressed="false" aria-controls="fig1 note1 cap1">質量轉移</button><button aria-pressed="false" aria-controls="fig2 note2 cap2">儀器配置</button></div>
-      <div class="frame" id="fig2" hidden><svg class="figure" role="img" aria-label="比較單四極柱 iCAP RQ 和串聯式 iCAP TQ 的配置。" viewBox="0 0 640 244"><text x="105" y="28" class="">iCAP RQ</text><text x="105" y="152" class="">iCAP TQ</text><g transform="translate(0 0)"><path class="jet" d="M32 74H211l-9-6m9 6-9 6M369 74H407l-9-6m9 6-9 6"/><rect class="metal" x="216" y="42" width="153" height="63" rx="9"/><text x="292" y="81" class="">反應／碰撞室</text><rect class="pale" x="415" y="42" width="204" height="63" rx="9"/><text x="517" y="81" class="">質量篩選</text></g><g transform="translate(0 124)"><rect class="pale" x="18" y="42" width="154" height="63" rx="9"/><text x="95" y="81" class="">第一級質量篩選</text><path class="jet" d="M172 74H211l-9-6m9 6-9 6M369 74H407l-9-6m9 6-9 6"/><rect class="metal" x="216" y="42" width="153" height="63" rx="9"/><text x="292" y="81" class="">反應／碰撞室</text><rect class="pale" x="415" y="42" width="204" height="63" rx="9"/><text x="517" y="81" class="">第二級質量篩選</text></g></svg></div>
-      <p class="caption" id="cap2" hidden>串聯式儀器可在反應前後分別篩選質荷比。</p>
-      <div class="frame" id="fig0"><svg class="figure" viewBox="0 0 640 238" role="img" aria-label="氨使³⁵Cl¹⁶O⁺轉為中性，釩離子在質荷比 51 通過。"><text x="67" y="28" class="">入射離子</text><text x="162" y="28" class="">Q1</text><text x="310" y="28" class="">反應室　NH₃</text><text x="473" y="28" class="">Q2</text><text x="587" y="28" class="">偵測器</text><rect x="122" y="46" width="80" height="163" rx="12" fill="#e5f4f1" stroke="#8fc7bf"/><rect x="219" y="46" width="190" height="163" rx="12" fill="#eff7fb" stroke="#b4cfdc"/><rect x="434" y="46" width="80" height="163" rx="12" fill="#e5f4f1" stroke="#8fc7bf"/><text x="162" y="118" class="">m/z</text><text x="162" y="151" class="chem">51</text><text x="474" y="118" class="">m/z</text><text x="474" y="151" class="chem">51</text><text x="54" y="95" class="chem teal">⁵¹V⁺</text><text x="54" y="174" class="chem gold">³⁵Cl¹⁶O⁺</text><path class="jet" d="M92 87H119l-9 -5m9 5-9 5"/><path class="lost" d="M102 166H119l-9 -5m9 5-9 5"/><text x="312" y="94" class="chem teal">V⁺</text><text x="312" y="174" class="chem gold">ClO⁺ → ClO</text><path class="jet" d="M371 86H429l-9 -5m9 5-9 5"/><text x="577" y="94" class="chem teal">⁵¹V⁺</text><path class="jet" d="M519 86H534l-9 -5m9 5-9 5"/><text x="311" y="198" class="small">電荷轉移</text></svg></div>
-      <p class="caption" id="cap0">氨氣使干擾離子失去電荷。前後兩支四極柱都選 51。</p>
-      <div class="frame" id="fig1" hidden><svg class="figure" viewBox="0 0 640 238" role="img" aria-label="釩離子與氧氣反應後，在質荷比 67 量測氧化釩離子。"><text x="67" y="28" class="">入射離子</text><text x="162" y="28" class="">Q1</text><text x="310" y="28" class="">反應室　O₂</text><text x="473" y="28" class="">Q2</text><text x="587" y="28" class="">偵測器</text><rect x="122" y="46" width="80" height="163" rx="12" fill="#e5f4f1" stroke="#8fc7bf"/><rect x="219" y="46" width="190" height="163" rx="12" fill="#eff7fb" stroke="#b4cfdc"/><rect x="434" y="46" width="80" height="163" rx="12" fill="#e5f4f1" stroke="#8fc7bf"/><text x="162" y="118" class="">m/z</text><text x="162" y="151" class="chem">51</text><text x="474" y="118" class="">m/z</text><text x="474" y="151" class="chem">67</text><text x="54" y="95" class="chem teal">⁵¹V⁺</text><text x="54" y="174" class="chem gold">³⁵Cl¹⁶O⁺</text><path class="jet" d="M92 87H119l-9 -5m9 5-9 5"/><path class="lost" d="M102 166H119l-9 -5m9 5-9 5"/><text x="312" y="94" class="chem teal">V⁺ → VO⁺</text><text x="312" y="174" class="chem gold">ClO⁺</text><path class="jet" d="M371 86H429l-9 -5m9 5-9 5"/><text x="577" y="94" class="chem teal">⁵¹V¹⁶O⁺</text><path class="jet" d="M519 86H534l-9 -5m9 5-9 5"/><path class="lost" d="M348 166H411l-9 -5m9 5-9 5"/><path class="stop" d="M415 159l14 14m0-14-14 14"/><text x="313" y="198" class="small">m/z 51</text></svg></div>
-      <p class="caption" id="cap1" hidden>第一支四極柱先排除原有的 ⁶⁷Zn⁺，避免它與新生成的 ⁵¹V¹⁶O⁺ 重疊。</p>
+      <div class="tabs" role="group" aria-label="串聯質譜圖解">
+        <button aria-pressed="true" aria-controls="fig0 note0 cap0">儀器配置</button>
+        <button aria-pressed="false" aria-controls="fig1 note1 cap1">相同質荷比</button>
+        <button aria-pressed="false" aria-controls="fig2 note2 cap2">質量轉移</button>
+      </div>
+      <div class="frame">
+        <svg class="figure" viewBox="0 0 660 246" role="group" aria-label="單四極柱與串聯質譜的離子路徑">
+          <g id="fig0" role="img" aria-label="單四極柱在反應／碰撞室之後篩選離子。串聯質譜在反應／碰撞室前後各有一支四極柱。">
+            <text x="68" y="68">單四極柱</text>
+            <text x="68" y="189">串聯質譜</text>
+            <rect class="pale" x="128" y="152" width="100" height="60" rx="10"/>
+            <text x="178" y="190" class="chem teal">Q1</text>
+            <path class="jet" d="M127 61H257l-10-6m10 6-10 6M228 182H257l-10-6m10 6-10 6"/>
+            <g transform="translate(0 0)">
+              <rect x="262" y="31" width="146" height="60" rx="10" class="metal"/>
+              <text x="335" y="68">反應／碰撞室</text>
+              <rect class="pale" x="442" y="31" width="100" height="60" rx="10"/>
+              <text x="492" y="68" class="teal">四極柱</text>
+              <path class="jet" d="M408 61H437l-10-6m10 6-10 6M542 61H572l-10-6m10 6-10 6"/>
+              <text x="614" y="68">偵測器</text>
+            </g>
+            <g transform="translate(0 121)">
+              <rect x="262" y="31" width="146" height="60" rx="10" class="metal"/>
+              <text x="335" y="68">反應／碰撞室</text>
+              <rect class="pale" x="442" y="31" width="100" height="60" rx="10"/>
+              <text x="492" y="68" class="chem teal">Q2</text>
+              <path class="jet" d="M408 61H437l-10-6m10 6-10 6M542 61H572l-10-6m10 6-10 6"/>
+              <text x="614" y="68">偵測器</text>
+            </g>
+            <path class="axis" d="M14 121H646"/>
+          </g>
+          <g id="stages" hidden>
+            <text x="53" y="26">入射離子</text>
+            <text x="163" y="26">Q1</text>
+            <text x="332" y="26">反應／碰撞室</text>
+            <text x="500" y="26">Q2</text>
+            <text x="609" y="26">偵測器</text>
+            <rect x="121" y="46" width="84" height="162" rx="12" class="pale"/>
+            <rect x="225" y="46" width="214" height="162" rx="15" fill="#f1f7fb" stroke="#a0c4d8"/>
+            <rect x="458" y="46" width="84" height="162" rx="12" class="pale"/>
+            <text class="chem teal" x="54" y="94">⁵¹V⁺</text>
+            <text class="chem gold" x="54" y="175">³⁵Cl¹⁶O⁺</text>
+            <text x="163" y="135" class="chem">m/z 51</text>
+            <path class="jet" d="M100 86H255l-10-6m10 6-10 6M401 86H559l-10-6m10 6-10 6"/>
+            <path class="lost" d="M103 168H249"/>
+          </g>
+          <g id="fig1" hidden role="img" aria-label="兩支四極柱都選擇質荷比 51。氯氧離子與氨氣反應成為中性分子，釩離子通過。">
+            <text x="332" y="72" class="gas">NH₃</text>
+            <text class="chem teal" x="332" y="103">⁵¹V⁺</text>
+            <text class="chem gold" x="332" y="175">ClO⁺ → ClO</text>
+            <text class="chem" x="500" y="135">m/z 51</text>
+            <text class="chem teal" x="608" y="94">⁵¹V⁺</text>
+          </g>
+          <g id="fig2" hidden role="img" aria-label="第一支四極柱先選質荷比 51，釩離子與氧氣反應形成氧化釩離子，第二支四極柱選質荷比 67。">
+            <text x="332" y="72" class="gas">O₂</text>
+            <text class="chem teal" x="332" y="103">V⁺ → VO⁺</text>
+            <text class="chem gold" x="332" y="175">³⁵Cl¹⁶O⁺</text>
+            <path class="lost" d="M249 168H276M390 168H427"/>
+            <path class="stop" d="M435 160L451 176M451 160L435 176"/>
+            <text class="chem" x="500" y="135">m/z 67</text>
+            <text class="chem teal" x="608" y="94">⁵¹V¹⁶O⁺</text>
+          </g>
+        </svg>
+      </div>
+      <p class="caption" id="cap0">單四極柱儀器只在反應／碰撞室後進行質量篩選。</p>
+      <p class="caption" id="cap1" hidden>Q1 和 Q2 都選擇 m/z 51。</p>
+      <p class="caption" id="cap2" hidden>Q1 選擇 m/z 51，Q2 選擇 m/z 67。</p>
     </div>
     <div class="discussion">
-      <div aria-live="polite">
-        <div id="note2" hidden><h2>反應前先篩選離子</h2><p>iCAP RQ 的質量分析器位於 QCell 後方。iCAP TQ 在反應室前另有一支四極柱，可先排除不需要的質荷比。</p><p>例如量測 ⁷⁵As⁺ 時，先選 m/z 75 排除原有的 ⁹¹Zr⁺，再讓砷離子與氧氣反應，量測 m/z 91 的 ⁷⁵As¹⁶O⁺。</p></div>
-        <div id="note0"><h2>相同質荷比（On-mass）</h2><p>⁵¹V⁺ 和 ³⁵Cl¹⁶O⁺ 同時通過第一支四極柱。³⁵Cl¹⁶O⁺ 和氨氣發生電荷轉移，形成中性的 ClO。釩離子保留原本的質荷比，在 m/z 51 量測。</p></div>
-        <div id="note1" hidden><h2>質量轉移（Mass-shift）</h2><p>⁵¹V⁺ 與氧氣反應形成 ⁵¹V¹⁶O⁺，質荷比為 51 + 16 = 67。³⁵Cl¹⁶O⁺ 仍在 m/z 51，無法通過第二支四極柱。</p></div>
+      <div aria-live="polite" aria-atomic="true">
+        <div id="note0">
+          <h2>兩支四極柱各有什麼作用？</h2>
+          <p>第一支四極柱（first quadrupole, Q1）先選出進入反應／碰撞室的離子，減少其他離子參與反應的機會。</p>
+          <p>第二支四極柱（second quadrupole, Q2）再選出送往偵測器的離子。兩支四極柱可設定相同或不同的質荷比。</p>
+        </div>
+        <div id="note1" hidden>
+          <h2>相同質荷比 <span lang="en">On-mass</span></h2>
+          <p>⁵¹V⁺ 和 ³⁵Cl¹⁶O⁺ 的整數質荷比都是 51，兩者都能通過 Q1。</p>
+          <p>氯氧離子與氨氣（ammonia, NH₃）發生電荷轉移，形成中性的 ClO。釩離子保留原有的質荷比，通過 Q2。</p>
+        </div>
+        <div id="note2" hidden>
+          <h2>質量轉移 <span lang="en">Mass-shift</span></h2>
+          <p>Q1 先排除樣品中原有的 ⁶⁷Zn⁺。⁵¹V⁺ 與氧氣（oxygen, O₂）反應，形成 ⁵¹V¹⁶O⁺。</p>
+          <p>Q2 選擇 m/z 67（51 + 16），讓氧化釩離子通過。³⁵Cl¹⁶O⁺ 仍在 m/z 51，無法通過 Q2。</p>
+        </div>
       </div>
       <a class="related" href="cell.html">反應／碰撞室 →</a>
     </div>

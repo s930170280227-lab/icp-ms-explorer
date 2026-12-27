@@ -9,7 +9,6 @@ if (back && Number.isInteger(parentView) && parentView > 0) back.search = '?view
 if (back && parentView === 3 && ignitionStep > 0 && ignitionStep < 5) back.search += '&step='+ignitionStep;
 if(document.getElementById('sample-introduction') || document.getElementById('isotopes')) back.search=location.search;
 const related=document.querySelector('.related');
-if(related && parentView>0 && Number.isInteger(parentView))related.search='?from='+parentView;
 if (document.getElementById('overlap')) {
   const origin=new URLSearchParams(search);
   origin.delete('view');
@@ -43,7 +42,7 @@ function choose(index) {
   options.forEach((button, n) => {
     button.setAttribute('aria-pressed', String(n === index));
     for (const id of button.getAttribute('aria-controls').split(' ')) {
-      document.getElementById(id).hidden = index !== n;
+      document.getElementById(id).toggleAttribute('hidden',index !== n);
     }
   });
   for(const more of document.querySelectorAll('.extend, .more-topic')) {
@@ -55,23 +54,28 @@ function choose(index) {
     }
     more.search=state;
   }
+  const stages=document.getElementById('stages');
+  if(stages)stages.toggleAttribute('hidden',index===0);
+  if(related){
+    const state=new URLSearchParams();
+    if(Number.isInteger(parentView) && parentView>0)state.set('from',parentView);
+    const previous=Number(search.get('previous'));
+    if(search.has('previous') && Number.isInteger(previous) && previous>=0)state.set('view',previous);
+    state.set('previous',index);
+    related.search=state;
+  }
   const count = document.getElementById('count-control');
   if (count) {
     count.hidden = index !== 2;
     document.getElementById('dwell-control').hidden = index !== 3;
     document.querySelector('.caption').textContent = [
       '', '',
-      '無感時間（dead time）是偵測器記錄一次脈衝後，無法分辨下一次脈衝的短暫時間。',
+      '無感時間（dead time）內，偵測器無法分辨下一個脈衝。',
       '切換質荷比所需的時間不計入積分時間。',
       ''
     ][index];
   }
 
-  if (document.getElementById('ion-lens')) {
-    document.querySelector('.caption').textContent=[
-      '圓筒形電極與遮光片的配置。','','','','iCAP RQ 的 RAPID 透鏡以固定電壓運作。',''
-    ][index];
-  }
   if (document.getElementById('ionization')) {
     document.querySelector('.caption').textContent=[
       '','質量數相同時，二價正離子的質荷比為一價正離子的一半。',''
@@ -111,7 +115,9 @@ for(const group of document.querySelectorAll('.tabs,#ignition')){
     next.click();
   });
 }
-const viewIndex = Number(search.get('view'));
+const requestedView = Number(search.get('view'));
+// Preserve links to the two former lens views and the later diagrams.
+const viewIndex = document.getElementById('ion-lens') && requestedView>=2 ? requestedView-1 : requestedView;
 choose(options[viewIndex] ? viewIndex : 0);
 
 const ignitionSteps = document.querySelectorAll('#ignition button');

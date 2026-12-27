@@ -16,41 +16,86 @@
   </header>
   <div class="intro">
     <h1>離子透鏡 <span lang="en">Ion lenses</span></h1>
-    <p>離子透鏡利用電場引出、聚焦或偏轉正離子。光子和中性粒子不隨電場轉彎，可藉由遮光片或改變離子束的方向，減少到達偵測器的背景訊號。</p>
+    <p>離子透鏡利用電場引出、聚焦或偏轉正離子，將離子束導向四極柱質量分析器（quadrupole mass analyzer）。</p>
   </div>
   <div class="panel work">
     <div class="viewer">
-      <div class="tabs" role="group" aria-label="選擇圖解"><button aria-pressed="true" aria-controls="fig0 note0">構造</button><button aria-pressed="false" aria-controls="fig1 note1">聚焦</button><button aria-pressed="false" aria-controls="fig2 note2">遮光片</button><button aria-pressed="false" aria-controls="fig3 note3">離軸式</button><button aria-pressed="false" aria-controls="fig4 note4">90° 偏轉</button><button aria-pressed="false" aria-controls="fig5 note5">空間電荷</button></div>
-      <div class="frame" id="fig0"><svg class="figure" role="img" aria-label="圓筒形電極" viewBox="0 0 640 238"><image href="../assets/ion-lens.png" x="104" y="-35" width="430" height="307.14285714285717"/><text x="215" y="44" >遮光片</text><text x="343" y="39" >圓筒形電極</text><path d="M343 45V66" class="lead"/><text x="564" y="97" >出口</text><path d="M536 95L493 117" class="lead"/><text x="74" y="99" >離子束</text><path d="M34 117H127l-10-7m10 7-10 7" class="jet"/></svg></div>
-      <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="離子束如何聚焦？" viewBox="0 0 640 238"><rect x="285" y="34" width="118" height="34" rx="8" class="metal"/><rect x="285" y="180" width="118" height="34" rx="8" class="metal"/>
-<rect x="141" y="99" width="12" height="49" rx="3" class="metal"/>
-<path class="metal" d="M562 42H576V103H562ZM562 145H576V203H562Z"/><text x="344" y="26" >圓筒形電極</text><text x="147" y="216" >遮光片</text><path d="M147 148V193" class="lead"/><path d="M603 187V133" class="lead"/><text x="603" y="208" >出口</text><text x="68" y="49" class="teal">正離子</text><path d="M31 98Q148 74 286 85T560 124H615M31 150Q148 174 286 163T560 124" class="jet"/><circle cx="56" cy="93" r="21" class="teal"/><text x="56" y="100" class="white">+</text><circle cx="56" cy="155" r="21" class="teal"/><text x="56" y="162" class="white">+</text></svg></div>
-      <div class="frame" id="fig2" hidden><svg class="figure" role="img" aria-label="為什麼需要遮光片？" viewBox="0 0 640 238"><rect x="285" y="34" width="118" height="34" rx="8" class="metal"/><rect x="285" y="180" width="118" height="34" rx="8" class="metal"/>
-<rect x="141" y="99" width="12" height="49" rx="3" class="metal"/>
-<path class="metal" d="M562 42H576V103H562ZM562 145H576V203H562Z"/><text x="344" y="26" >圓筒形電極</text><text x="147" y="216" >遮光片</text><path d="M147 148V193" class="lead"/><path d="M603 187V133" class="lead"/><text x="603" y="208" >出口</text><text x="68" y="49" class="teal">正離子</text><path d="M31 124H140" class="lost"/><path d="M31 101Q148 66 286 85T560 124H615" class="jet"/><text x="76" y="156" class="gold">光子</text><circle cx="146" cy="124" r="31" class="ring"/></svg></div>
-      <div class="frame" id="fig3" hidden><svg class="figure" role="img" aria-label="多組電極使離子偏轉進入離軸配置的質量分析器，光子和中性粒子沿原軸線前進。" viewBox="0 0 640 244"><rect class="metal" x="118" y="56" width="16" height="42" rx="3"/><rect class="metal" x="118" y="126" width="16" height="50" rx="3"/><rect class="metal" x="188" y="56" width="16" height="42" rx="3"/><rect class="metal" x="188" y="126" width="16" height="50" rx="3"/><rect class="metal" x="237" y="56" width="16" height="42" rx="3"/><rect class="metal" x="237" y="126" width="16" height="50" rx="3"/><rect class="metal" x="285" y="56" width="16" height="42" rx="3"/><rect class="metal" x="285" y="126" width="16" height="50" rx="3"/>
-<rect x="356" y="49" width="39" height="74" rx="3" class="metal"/><rect x="356" y="155" width="39" height="33" rx="3" class="metal"/>
+      <div class="tabs" role="group" aria-label="選擇圖解">
+        <button aria-pressed="true" aria-controls="fig0 note0">構造</button>
+        <button aria-pressed="false" aria-controls="fig1 note1">聚焦與遮光</button>
+        <button aria-pressed="false" aria-controls="fig3 note3">離軸式</button>
+        <button aria-pressed="false" aria-controls="fig4 note4">90° 偏轉</button>
+        <button aria-pressed="false" aria-controls="fig5 note5">空間電荷</button>
+      </div>
+      <div class="frame" id="fig0"><svg class="figure" role="img" aria-label="圓筒形電極" viewBox="0 0 640 244"><image href="../assets/ion-lens.png" x="104" y="-35" width="430" height="307.14285714285717"/><text x="215" y="44" >遮光片</text><text x="343" y="39" >圓筒形電極</text><path d="M343 45V66" class="lead"/><text x="564" y="97" >出口</text><path d="M536 95L493 117" class="lead"/><text x="74" y="99" >離子束</text><path d="M34 117H127l-10-7m10 7-10 7" class="jet"/></svg></div>
+      <div class="frame" id="fig1" hidden>
+        <svg class="figure" role="img" aria-label="正離子從遮光片兩側通過，在電場作用下會聚於出口附近。沿軸線直行的光子被遮光片擋住。" viewBox="0 0 640 244">
+          <rect class="metal" x="282" y="38" width="126" height="26" rx="6"/>
+          <rect class="metal" x="282" y="184" width="126" height="26" rx="6"/>
+          <text x="345" y="26">圓筒形電極</text>
+          <path class="metal" d="M540 48H556V101H540ZM540 147H556V200H540Z"/>
+          <text x="597" y="69">出口</text>
+          <path class="lead" d="M597 78L572 113"/>
+          <rect class="metal" x="145" y="97" width="14" height="54" rx="3"/>
+          <text x="220" y="131">遮光片</text>
+          <path class="lead" d="M159 124H183"/>
+          <path class="jet" d="M23 88Q150 61 280 81C390 97 470 119 566 124H619l-11-6m11 6-11 6M23 160Q150 187 280 167C390 151 470 129 566 124"/>
+          <circle cx="57" cy="82" r="14" class="teal"/>
+          <circle cx="57" cy="166" r="14" class="teal"/>
+          <text x="57" y="88" class="white">+</text>
+          <text x="57" y="172" class="white">+</text>
+          <text x="57" y="49" class="teal">正離子</text>
+          <text x="42" y="131" class="gold">光子</text>
+          <path class="lost" d="M69 124H144"/>
+          <path stroke="#ba6716" stroke-width="3" d="M132 118L144 124L132 130"/>
+        </svg>
+      </div>
+      <div class="frame" id="fig3" hidden><svg class="figure" role="img" aria-label="多組電極使離子偏轉進入離軸配置的四極柱質量分析器，光子和中性粒子沿原軸線前進。" viewBox="0 0 640 244"><rect class="metal" x="118" y="56" width="16" height="42" rx="3"/><rect class="metal" x="118" y="126" width="16" height="50" rx="3"/><rect class="metal" x="188" y="56" width="16" height="42" rx="3"/><rect class="metal" x="188" y="126" width="16" height="50" rx="3"/><rect class="metal" x="237" y="56" width="16" height="42" rx="3"/><rect class="metal" x="237" y="126" width="16" height="50" rx="3"/><rect class="metal" x="285" y="56" width="16" height="42" rx="3"/><rect class="metal" x="285" y="126" width="16" height="50" rx="3"/>
+<rect x="356" y="49" width="39" height="74" rx="3" class="metal"/><rect x="356" y="167" width="39" height="27" rx="3" class="metal"/>
 <rect x="471" y="130" width="146" height="26" rx="7" class="metal"/><rect x="471" y="184" width="146" height="26" rx="7" class="metal"/>
-<path class="lost" d="M23 112H350"/><path class="jet" d="M24 112H280C361 112 401 170 461 170H600l-10-6m10 6-10 6"/><text x="63" y="89" class="">離子束</text><text x="211" y="30" class="">透鏡電極</text><text x="529" y="83" class="gold">光子與中性粒子</text><text x="544" y="235" class="">四極柱</text><text x="317" y="226" class="teal">偏轉後的正離子</text><path class="lead" d="M367 207L433 168M449 78L350 112"/></svg></div>
-      <div class="frame" id="fig4" hidden><svg class="figure" role="img" aria-label="iCAP RQ 的正離子經引出透鏡後向上偏轉 90° 通往 QCell，光子及中性粒子沿原方向前進。" viewBox="0 0 640 244"><g class="metal"><path d="M23 162L87 123H102L43 162ZM23 178L87 217H102L43 178Z"/><path d="M146 131H158L138 160H126ZM126 180H138L158 209H146Z"/></g>
-<text x="65" y="96" class="">截取錐</text><path class="lead" d="M67 104V133"/><text x="165" y="235" class="">引出透鏡</text><path class="lead" d="M151 215V209"/>
-<path fill="#e3eff4" stroke="#66839a" d="M226 129H280Q309 129 309 100V80H338V104Q338 148 291 149H226ZM414 80V108Q414 139 400 153H443V80ZM226 191H443V212H226Z"/>
-<rect x="308" y="8" width="136" height="53" rx="8" fill="#dbf4f0" stroke="#7fbbb8"/>
-<text x="376" y="41" class="">QCell</text><text x="129" y="34" class="teal">90° 偏轉</text><text x="179" y="82" class="">RAPID 透鏡</text><path class="lead" d="M205 89L251 129"/><text x="529" y="149" class="gold">光子與中性粒子</text><text x="505" y="54" class="teal">正離子</text><path class="lead" d="M466 60L378 76"/>
-<path d="M25 170H608l-11-6m11 6-11 6" stroke="#b5651b" stroke-width="3" stroke-dasharray="8 6"/>
-<path d="M25 170H303Q376 170 376 106V63l-7 12m7-12 7 12" class="jet" style="stroke-width:5"/>
-<g fill="#07756e"><circle cx="101" cy="170" r="6"/><circle cx="215" cy="170" r="6"/><circle cx="303" cy="170" r="6"/><circle cx="376" cy="102" r="6"/></g></svg></div>
+<path class="lost" d="M23 112H351"/><path class="jet" d="M24 112H255C326 112 375 170 461 170H600l-10-6m10 6-10 6"/><text x="63" y="89" class="">離子束</text><text x="211" y="30" class="">透鏡電極</text><text x="529" y="83" class="gold">光子與中性粒子</text><text x="544" y="235">四極柱質量分析器</text><text x="317" y="226" class="teal">偏轉後的正離子</text><path class="lead" d="M367 207L433 168M449 78L421 42H348L337 112"/></svg></div>
+      <div class="frame" id="fig4" hidden>
+        <svg class="figure" role="img" aria-label="正離子在電場中偏轉 90°，朝四極柱質量分析器前進。光子與中性粒子沿原方向直行。" viewBox="0 0 640 244">
+          <g class="metal">
+            <path d="M23 162L87 123H102L43 162ZM23 178L87 217H102L43 178Z"/>
+            <path d="M146 131H158L138 160H126ZM126 180H138L158 209H146Z"/>
+            <path d="M226 129H280Q309 129 309 100V91H338V104Q338 148 291 149H226ZM414 91V108Q414 139 400 153H443V91ZM226 191H443V212H226Z"/>
+            <rect x="336" y="6" width="26" height="69" rx="7"/>
+            <rect x="390" y="6" width="26" height="69" rx="7"/>
+          </g>
+          <text x="65" y="96">截取錐</text><path class="lead" d="M67 104V135"/>
+          <text x="165" y="235">引出透鏡</text><path class="lead" d="M151 215V209"/>
+          <text x="215" y="78">偏轉電極</text><path class="lead" d="M218 86L253 129"/>
+          <text x="530" y="47">四極柱質量分析器</text><path class="lead" d="M445 41H416"/>
+          <text x="536" y="149" class="gold">光子與中性粒子</text>
+          <text x="252" y="33" class="teal">正離子</text><path class="lead" d="M282 38L330 80H375"/>
+          <path class="lost" d="M306 170H613"/>
+          <path stroke="#ba6716" stroke-width="3" d="M602 164L613 170L602 176"/>
+          <path d="M25 170H303Q376 170 376 106V9l-6 11m6-11 6 11" class="jet"/>
+          <g fill="#07756e"><circle cx="101" cy="170" r="5"/><circle cx="211" cy="170" r="5"/><circle cx="303" cy="170" r="5"/><circle cx="376" cy="102" r="5"/><circle cx="376" cy="44" r="5"/></g>
+        </svg>
+      </div>
       <div class="frame" id="fig5" hidden><svg class="figure" role="img" aria-label="同為正電荷的離子彼此排斥，速度相近時質量較小的離子偏離軸線較多。" viewBox="0 0 640 244"><path class="axis" d="M32 121H290"/><path class="ray" d="M36 121H165Q352 121 561 42l-14-1m14 1-8 11M165 121Q352 121 561 200l-14 1m14-1-8-11"/><path class="jet" d="M36 121H165Q365 121 562 99l-13-4m13 4-12 8M165 121Q365 121 562 143l-13 4m13-4-12-8"/><text x="91" y="92" class="">正離子束</text><text x="449" y="37" class="blue">較輕的離子</text><text x="530" y="127" class="teal">較重的離子</text></svg></div>
-      <p class="caption">此處以設有遮光片的離子透鏡為例。實際電極配置依機型而異。</p>
     </div>
     <div class="discussion">
       <div aria-live="polite" aria-atomic="true">
-        <div id="note3" hidden><h2>離軸式離子光學系統</h2><p>在離軸式（off-axis）設計中，質量分析器的入口偏離原本的離子束軸線。多組電極先讓離子束會聚，再使它偏轉，對準分析器入口。</p><p>沿原軸線前進的光子和中性粒子便不容易進入分析器。</p></div>
-        <div id="note4" hidden><h2>正離子偏轉 90°</h2><p>Thermo Scientific iCAP RQ 的引出透鏡（extraction lens）將正離子導向直角正離子偏轉透鏡（Right Angular Positive Ion Deflection, RAPID）。</p><p>正離子在電場中轉彎，進入反應／碰撞室（QCell）。光子與中性粒子則沿原方向穿過透鏡後方的開口。</p></div>
+        <div id="note3" hidden>
+          <h2>離軸式離子光學系統</h2>
+          <p>離軸式（off-axis）設計中，四極柱質量分析器的入口偏離原來的離子束軸線。電場使正離子偏轉，對準入口。</p>
+          <p>光子與中性粒子直行，不易進入分析器。</p>
+        </div>
+        <div id="note4" hidden>
+          <h2>正離子偏轉 90°</h2>
+          <p>正離子通過引出透鏡（extraction lens）後，在偏轉電極間的電場中轉向 90°，朝四極柱質量分析器前進。</p>
+          <p>光子與中性粒子沿原方向穿過開口。</p>
+        </div>
         <div id="note5" hidden><h2>空間電荷效應</h2><p>當離子束中正離子密度較高時，離子間的排斥力使離子束發散，稱為空間電荷效應（space charge effect）。</p><p>在速度和電荷相近時，較輕的離子較容易偏離軸線。不同質量的離子可能需要不同的聚焦電位。</p></div>
         <div id="note0"><h2>圓筒形電極</h2><p>離子束通過電極中央的空間，電極周圍的電場會改變離子的運動方向。</p></div>
-        <div id="note1" hidden><h2>離子束如何聚焦？</h2><p>正離子在電場中受力，運動方向隨之改變。適當調整電極的電位，可讓發散的離子束在出口附近會聚。</p></div>
-        <div id="note2" hidden><h2>為什麼需要遮光片？</h2><p>電漿也會發出光。光子不受電場偏轉，若到達偵測器，可能提高背景訊號。遮光片阻擋直行的光，離子則可繞過遮光片。</p></div>
+        <div id="note1" hidden>
+          <h2>正離子與光子的路徑</h2>
+          <p>調整圓筒形電極的電位，可使繞過遮光片的正離子在出口附近會聚。</p>
+          <p>光子不受電場偏轉。遮光片擋住沿軸線直行的光，降低偵測器的背景訊號。</p>
+        </div>
       </div>
     </div>
   </div>

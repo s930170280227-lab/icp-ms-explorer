@@ -41,8 +41,8 @@
         <div id="note4" hidden><h2>分立式電子倍增器</h2><p>iCAP RQ 使用分立式電子倍增器（discrete dynode electron multiplier）。每一級電極都有不同的電位，電子在電場中加速，撞擊下一級電極時釋放更多二次電子。</p><p>訊號較弱時逐一計數脈衝，訊號較強時可利用類比電流量測。</p></div>
         <div id="note0"><h2>連續式電子倍增器</h2><p>連續式電子倍增器是一根彎曲的漏斗狀管。正離子由較寬的入口進入，撞擊內壁後釋出二次電子（secondary electrons）。</p><p>iCAP RQ 採用分立式電子倍增器，二次電子依序撞擊各級電極而倍增。</p></div>
         <div id="note1" hidden><h2>二次電子的產生</h2><p>電子在電場中加速，撞擊另一側管壁，再釋出更多二次電子。經過多次撞擊，電子數目逐次增加，最後由收集極收集。</p></div>
-        <div id="note3" hidden><h2>停留時間（Dwell time）</h2><p>停留時間是每次掃描時，在指定質荷比收集訊號的時間，常以毫秒（millisecond, ms）表示。每個質荷比只量一點時，停留時間乘以掃描次數，就是該點的總積分時間。</p></div>
-        <div id="note2" hidden><h2>每秒計數（Counts per second, cps）</h2><p>每秒計數等於脈衝數除以量測時間（秒）。此例假設每個脈衝都可分辨。<output id="rate" class="calc"></output></p></div>
+        <div id="note3" hidden><h2>停留時間 <span lang="en">Dwell time</span></h2><p>停留時間是每次掃描時，在指定質荷比收集訊號的時間，常以毫秒（millisecond, ms）表示。每個質荷比只量一點時，停留時間乘以掃描次數，就是該點的總積分時間。</p></div>
+        <div id="note2" hidden><h2>每秒計數 <span lang="en">Counts per second, cps</span></h2><p>每秒計數等於脈衝數除以量測時間（秒）。此例假設每個脈衝都可分辨。<output id="rate" class="calc"></output></p></div>
       </div>
       <div id="dwell-control" hidden class="counter">
         <label for="dwell">每次停留</label><input id="dwell" type="range" min="10" max="100" step="10" value="50"><output id="dwell-value" for="dwell"></output>

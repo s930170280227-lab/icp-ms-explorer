@@ -76,8 +76,22 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 .figure .stop {stroke:#a64e13;stroke-width:4}
 .extensions {display:flex;gap:16px;justify-content:space-between;border-top:1px solid var(--edge)}
 .discussion .extensions a {border:0;white-space:nowrap}
-#tandem .discussion h2 {font-size:18px}
 #cell .figure .chem,#tandem .figure .chem {font-size:24px}
+.lesson .intro p,.lesson .caption,.feedback p {text-wrap:balance}
+.lesson .discussion h2 span[lang="en"] {display:inline-block;font:500 clamp(16px,1.35vw,18px)/1.35 "Segoe UI",sans-serif;color:var(--text)}
+.lesson .discussion p {text-wrap:pretty}
+@media(min-width:941px) {
+  :is(#detector,#interface,#ionization,#plasma,#quadrupole,#spray-chamber) .work {
+    min-height:clamp(272px,calc(17.6vw + 87px),344px)
+  }
+  :is(#detector,#interface,#ionization,#plasma,#quadrupole,#spray-chamber) .viewer {justify-content:flex-start}
+  :is(#detector,#interface,#ionization,#plasma,#quadrupole,#spray-chamber) .frame {margin-block:auto}
+  :is(#detector,#ionization) .caption:empty {display:block;min-height:1.4em}
+  #plasma .caption {min-height:clamp(28.4px,calc(2vw + 6px),31.6px)}
+}
+@media(min-width:1151px) {
+  :is(#detector,#interface,#ionization,#plasma,#quadrupole,#spray-chamber) .work {min-height:clamp(316px,calc(17.6vw + 98px),344px)}
+}
 #spray-efficiency table {border-collapse:collapse;width:100%;font-size:clamp(14px,1.3vw,16px);line-height:1.45;color:var(--text);text-align:left}
 #spray-efficiency :is(td,th) {padding:9px 10px;border-bottom:1px solid var(--edge)}
 #spray-efficiency th {white-space:nowrap;color:var(--dark)}
@@ -115,3 +129,16 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 .strength {display:flex;align-items:center;gap:10px;font-size:15px;color:#914610;font-weight:600}
 .strength span {color:var(--text);font-size:14px;font-weight:400}
 .strength input {width:clamp(170px,20vw,250px);margin:0;accent-color:#ae5716;cursor:pointer}
+:is(#cell,#tandem) .frame {max-width:100%}
+:is(#cell,#tandem) .viewer {justify-content:space-between;gap:5px;padding-block:7px}
+:is(#cell,#tandem) .discussion {justify-content:space-between;gap:10px}
+:is(#cell,#tandem) .discussion p {line-height:1.55}
+:is(#cell,#tandem) .figure .tip-gold {stroke:#ba6716;stroke-width:3}
+:is(#cell,#tandem) .figure .gas {fill:#28638b;font-size:21px}
+:is(#cell,#tandem) .figure .muted {fill:var(--text);font-weight:500}
+:is(#cell,#tandem) .tabs button {padding-inline:clamp(8px,1vw,14px)}
+:is(#cell,#tandem) .caption {min-height:1.4em}
+@media(min-width:941px) and (max-width:1150px){
+ :is(#cell,#tandem) .discussion {padding:14px 16px}
+ :is(#cell,#tandem) .discussion h2 {font-size:18px}
+}
