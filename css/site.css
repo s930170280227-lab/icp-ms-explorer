@@ -57,7 +57,7 @@ strong {font-size:clamp(19px,1.85vw,29px)}
   .home .guide {margin-block:clamp(6px,2.8vw - 21px,24px)}
   .home footer {margin-top:clamp(12px,1vw,14px)}
 }
-.guide {font-size:clamp(15px,1.38vw,20px);color:var(--text);margin:clamp(12px,2.1vw,35px) 0}
+.guide {text-wrap:balance;font-size:clamp(15px,1.38vw,20px);color:var(--text);margin:clamp(12px,2.1vw,35px) 0}
 .tools {display:flex;align-items:center;background:linear-gradient(175deg,#f8fefd,#edf9f7);border:1px solid #abdfda;border-radius:48px;margin:0 8px;box-shadow:var(--shadow);padding:5px}
 svg {width:1.58em;height:1.58em;stroke:var(--teal);stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .tools a {display:flex;align-items:center;justify-content:center;gap:1em;flex:1;font-size:clamp(18px,1.68vw,26px);font-weight:700;padding:.8em .25em;position:relative}
@@ -83,7 +83,7 @@ footer a:hover,.bibliography a:hover {color:var(--dark);text-decoration:underlin
 .sources h2 {display:block;margin:0;color:var(--dark);font-size:21px}
 .sources h2::before,.sources h2::after {display:none}
 .sources ul {padding:0;margin:6px 0 0;list-style:none}
-.sources li {font-size:clamp(14px,1.35vw,16px);line-height:1.55;padding:5px 0;overflow-wrap:anywhere}
+.sources li {text-wrap:pretty;font-size:clamp(14px,1.35vw,16px);line-height:1.55;padding:5px 0;overflow-wrap:anywhere}
 .sources li+li {border-top:1px solid #ddecf0}
 .sources li a {color:var(--teal);font-weight:600}
 @media(max-width:900px){

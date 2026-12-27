@@ -102,7 +102,15 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 #calibration .discussion h2 span {display:block}
 #calibration .frame {max-width:100%;min-height:0}
 #calibration .figure text {font-size:19px}
-#calibration .figure .small {font-size:17px}
+#calibration .figure text[text-anchor="end"] {text-anchor:end}
+#calibration .figure .small,#calibration .figure .small text {font-size:17px}
+#calibration #copper text {font-size:21px}
+#calibration #copper .teal,#calibration #copper .blue {font-size:22px}
+@media(max-width:540px){
+  #calibration .figure text {font-size:22px}
+  #calibration .figure .small,#calibration .figure .small text {font-size:20px}
+  #calibration #copper text {font-size:24px}
+}
 #sample-introduction .viewer,#calibration .viewer,#mass-scan .viewer {justify-content:flex-start;gap:6px}
 #sample-introduction .frame,#calibration .frame,#mass-scan .frame {margin-block:auto}
 #mass-scan .work,#sector .work {min-height:clamp(280px,26vw,336px)}
@@ -139,7 +147,9 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 :is(#cell,#tandem,#tof,#mcp) .figure text {font-size:19px}
 #cell .figure .chem,#tandem .figure .chem {font-size:23px}
 #tof .figure .arrival {font-size:18px}
-.lesson .intro p {text-wrap:wrap}
+.lesson .intro p {text-wrap:pretty}
+.lesson :is(h1,h2),.lesson :is(h1,h2) span {text-wrap:balance}
+.lesson .keep {white-space:nowrap}
 .lesson .caption,.feedback p {text-wrap:balance}
 .mz-link {color:var(--dark);font-weight:650;text-decoration:underline;text-decoration-color:#80c9bf;text-underline-offset:4px}
 .mz-link:hover {text-decoration-color:currentColor}

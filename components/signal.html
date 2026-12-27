@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>偵測模式與無感時間 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css">
-  <link rel="stylesheet" href="../css/lesson.css?v=6876024">
+  <link rel="stylesheet" href="../css/lesson.css?v=type1">
   <script defer src="../js/lesson.js"></script>
 </head>
 <body>
@@ -24,13 +24,13 @@
       </div>
       <div class="frame" id="fig0"><table><tr><th scope="col">模式</th><th scope="col">量測項目</th><th scope="col">適用情形</th></tr><tr><th scope="row">脈衝計數</th><td>單位時間內的脈衝數</td><td>較弱的離子訊號</td></tr><tr><th scope="row">類比模式</th><td>收集極的平均電流</td><td>較強的離子訊號</td></tr></table></div>
       <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="第二個離子在第一個脈衝的無感時間內到達，三個入射事件只記錄成兩個脈衝。" viewBox="0 0 640 244"><rect x="181" y="43" width="138" height="159" fill="#ffedd4" rx="6"/><text x="250" y="30" class="gold">無感時間</text><text x="81" y="85" class="">離子到達</text><text x="81" y="182" class="">記錄脈衝</text><path class="lead" d="M140 100H596M140 196H596"/><path class="ray" d="M181 99V59M527 99V59"/><path class="lost" d="M246 99V59"/><path class="jet" d="M140 196H181V144H212V196H527V144H558V196H596"/><text x="409" y="85" class="">3 個離子</text><text x="409" y="181" class="">2 個脈衝</text><text x="534" y="228" class="">時間 →</text></svg></div>
-      <div class="frame" id="fig2" hidden><div class="rate-demo"><div class="equation">n<sub>校正</sub> = n<sub>量測</sub> / (1 − n<sub>量測</sub> τ)</div><label for="ns">無感時間 τ　<output id="tau">20 ns</output></label><input id="ns" type="range" min="20" max="100" step="5" value="20"><p>量測計數率　1,000,000 cps</p><b>校正計數率　<output id="corrected"></output></b></div></div>
+      <div class="frame" id="fig2" hidden><div class="rate-demo"><div class="equation">n<sub>校正</sub> = n<sub>量測</sub> / (1 − n<sub>量測</sub> τ)</div><label for="ns">無感時間 τ　<output id="tau">20 ns</output></label><input id="ns" type="range" min="20" max="100" step="5" value="20"><p>量測計數率　1,000,000&nbsp;cps</p><b>校正計數率　<output id="corrected"></output></b></div></div>
       <div class="frame" id="fig3" hidden><table><tr><th scope="col">偵測器</th><th scope="col">訊號產生方式</th></tr><tr><th scope="row">連續式電子倍增器</th><td>電子沿連續管壁多次撞擊</td></tr><tr><th scope="row">分立式電子倍增器</th><td>電子依序撞擊各級電極</td></tr><tr><th scope="row">法拉第杯</th><td>收集離子並量測電流</td></tr></table></div>
     </div>
     <div class="discussion" aria-live="polite">
       <div id="note0"><h2>訊號太強時如何量測？</h2><p>離子接連到達時，部分脈衝落在無感時間內，造成漏計。訊號較強時可改用類比模式，直接量測平均電流。</p><p>以 iCAP RQ 為例，兩種模式共用一個分立式電子倍增器，最短停留時間都是 100 µs。</p></div>
       <div id="note1" hidden><h2>為什麼會漏計脈衝？</h2><p>第二個離子在第一個脈衝的無感時間內到達，第三個離子到達時系統已恢復。</p><p>三個離子只記錄到兩個脈衝。計數率越高，漏計的比例通常越大。</p></div>
-      <div id="note2" hidden><h2>無感時間與計數率</h2><p>以非延長型無感時間模型為例，τ 用秒表示，計數率以每秒計數（counts per second, cps）表示。1 奈秒（nanosecond, ns）等於 10⁻⁹ 秒。</p><p>在相同的計數率下，無感時間越長，漏計的脈衝越多。實際校正須使用該偵測系統的模型與無感時間。</p></div>
+      <div id="note2" hidden><h2>無感時間與計數率</h2><p>以非延長型無感時間模型為例，τ 用秒表示，計數率以每秒計數（counts per second,&nbsp;cps）表示。1 奈秒（nanosecond, ns）等於 10⁻⁹ 秒。</p><p>在相同的計數率下，無感時間越長，漏計的脈衝越多。實際校正須使用該偵測系統的模型與無感時間。</p></div>
       <div id="note3" hidden><h2>電子倍增與直接收集</h2><p>電子倍增器利用二次電子逐級放大訊號。連續式以管壁作為倍增表面，分立式電子倍增器（discrete dynode electron multiplier）則由多級電極組成。</p><p>法拉第杯（Faraday cup）直接收集離子，適合量測較強的離子束。</p></div>
     </div>
   </div>
