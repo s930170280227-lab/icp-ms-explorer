@@ -35,14 +35,19 @@ function update() {
   byId('result').textContent = result[1];
   remember();
 }
-document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => view(b.dataset.view));
+function switchView(button) {
+  siteMotion.switchTo(button, () => view(button.dataset.view));
+}
+document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => switchView(b));
 byId('nozzle').onclick = () => {
-  view('tip');
-  document.querySelector('[data-view="tip"]').focus({preventScroll:true});
+  const tip = document.querySelector('[data-view="tip"]');
+  switchView(tip);
+  tip.focus({preventScroll:true});
 };
 water.onchange = gas.onchange = () => {
-  if (!byId('photo').hasAttribute('hidden')) view('cut');
+  if (!byId('photo').hasAttribute('hidden')) switchView(document.querySelector('[data-view="cut"]'));
   update();
+  siteMotion.value(document.querySelector('.feedback'));
 };
 water.checked = params.get('water') !== '0';
 gas.checked = params.get('gas') !== '0';

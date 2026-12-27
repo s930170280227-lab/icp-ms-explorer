@@ -64,6 +64,7 @@ function select(e,mass='',restore=false) {
   $('symbol').textContent=e.s;
   $('name').textContent=named(e);
   const old=$('periodic').querySelector('[aria-pressed=true]');
+  if(!restore && old!==$('el-'+e.s))siteMotion.reveal(document.querySelector('.tool aside'));
   if(old){old.setAttribute('aria-pressed','false');old.tabIndex=-1}
   $('el-'+e.s).tabIndex=0;
   $('el-'+e.s).setAttribute('aria-pressed','true');
@@ -209,11 +210,19 @@ function results(e,m,initialPage=0,restore=false,focus='') {
       (i+1)+' / '+total+(total>5?'　質荷比 '+sheet[0].mass+'–'+sheet.at(-1).mass:''),i)));
     paint();
   }
-  $('prior').onclick=()=>{if(page>0){page--;paint()}};
-  $('more').onclick=()=>{if(page+1<sheets.length){page++;paint()}};
-  $('position').onchange=()=>{page=Number($('position').value);paint()};
+  function turn(next){
+    if(next<0 || next>=sheets.length || next===page)return;
+    const previous=page;
+    page=next;
+    paint();
+    siteMotion.reveal(host,page-previous);
+  }
+  $('prior').onclick=()=>turn(page-1);
+  $('more').onclick=()=>turn(page+1);
+  $('position').onchange=()=>turn(Number($('position').value));
   reflowResults=layout;
   layout();
+  if(!restore)siteMotion.reveal(host);
 }
 if(lookup) {
   $('all').onclick=()=>searchElements('all');

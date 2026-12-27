@@ -43,6 +43,7 @@ tables.addEventListener('keydown',event=>{
   tables.querySelector('[data-index="'+next+'"] button').focus();
 });
 function show(index,selected=-1,mass='',restore=false){
+  const previous=page;
   page=Math.max(0,Math.min(index,pages-1));
   $('error').hidden=true;
   document.querySelector('.panel').hidden=false;
@@ -57,6 +58,7 @@ function show(index,selected=-1,mass='',restore=false){
       ).join('')+'</tbody></table>';
   }).join('');
   chooseRow(selected,mass,restore);
+  if(!restore && previous!==page)siteMotion.reveal(tables,page-previous);
 }
 function search(term,restore=false){
   const key=term.normalize('NFKC').trim();

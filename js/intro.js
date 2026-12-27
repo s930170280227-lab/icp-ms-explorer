@@ -11,7 +11,7 @@
     '鈰溶液的質譜。選取質譜峰以查看離子組成。'
   ];
   steps.forEach((button, i) => {
-    button.addEventListener('click', () => {
+    button.addEventListener('click', () => siteMotion.switchTo(button, () => {
       steps.forEach((item, n) => {
         item.setAttribute('aria-pressed', n === i);
         drawings[n].toggleAttribute('hidden', n !== i);
@@ -19,7 +19,7 @@
       });
       illustration.setAttribute('role', drawings[i].id === 'spectrum' ? 'group' : 'img');
       illustration.setAttribute('aria-label', descriptions[i]);
-    });
+    }));
   });
 
   const elementNames = {16:'氧', 40:'氬', 140:'鈰'};
@@ -30,6 +30,10 @@
   const peaks = [...document.querySelectorAll('#spectrum [data-peak]')];
   const link = document.getElementById('peak-link');
   function selectPeak(peak) {
+    if (document.readyState === 'complete' && peak.getAttribute('aria-pressed') !== 'true') {
+      siteMotion.value(document.getElementById('ion'));
+      siteMotion.value(document.getElementById('explanation'));
+    }
     const mass = peak.dataset.peak;
     for (const item of peaks) item.setAttribute('aria-pressed', item === peak);
     const ion = peak.querySelector('text').textContent;
@@ -57,12 +61,12 @@
   const units = [...document.querySelectorAll('#scale button')];
   const lod = document.querySelector('#sensitivity a');
   for (const button of units) {
-    button.addEventListener('click', () => {
+    button.addEventListener('click', () => siteMotion.switchTo(button, () => {
       for (const unit of units) unit.setAttribute('aria-pressed', unit === button);
       lod.search = new URLSearchParams({origin:'intro', unit:button.dataset.unit});
       document.getElementById('mass').textContent = button.dataset.mass;
       document.getElementById('comparison').textContent = button.dataset.comparison;
-    });
+    }));
   }
   units.find(button => button.dataset.unit === params.get('unit'))?.click();
 })();

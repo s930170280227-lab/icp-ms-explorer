@@ -6,6 +6,7 @@ byId('formula-toggle').onclick = event => {
   const show = byId('equation').hidden;
   byId('explanation').hidden = show;
   byId('equation').hidden = !show;
+  siteMotion.reveal(byId(show ? 'equation' : 'explanation'), show ? 1 : -1);
   event.currentTarget.setAttribute('aria-expanded', String(show));
   event.currentTarget.textContent = show ? '查看說明' : '查看公式';
 };

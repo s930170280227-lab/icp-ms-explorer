@@ -1,0 +1,87 @@
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --settle: cubic-bezier(.22,.7,.28,1);
+    --adjust: 150ms var(--settle);
+  }
+
+  /* Only the illustration is captured. The controls remain live during a swap. */
+  :root[data-swap] {view-transition-name:none}
+  :root[data-swap=view] .viewer > :is(.frame:not([hidden]), .stage),
+  :root[data-swap=step] #journey svg,
+  :root[data-swap=unit] #scale .solution {view-transition-name:diagram}
+  :root[data-swap]::view-transition {pointer-events:none}
+  ::view-transition-group(diagram),
+  ::view-transition-old(diagram),
+  ::view-transition-new(diagram) {
+    animation-duration:200ms;
+    animation-timing-function:var(--settle);
+  }
+
+  /* The highlight takes the previous button's position and width. */
+  /* Restore solid text immediately after the moving highlight clears. */
+  .tabs button, .tool nav a, .sequence button, #ignition button {
+    transition:background-color var(--adjust);
+  }
+  .sources nav a, #periodic button, #energy-results td {
+    transition:color var(--adjust),background-color var(--adjust),border-color var(--adjust);
+  }
+  :is(.tabs, .tool nav, .sequence, #ignition) {isolation:isolate}
+  :is(.tabs, .tool nav, .sequence) :is(button, a):is(.glide, .depart),
+  #ignition :is(.glide, .depart) {
+    position:relative;
+    transition:none;
+    background:transparent;
+    box-shadow:none;
+    border-color:transparent;
+  }
+  /* Keep each letter legible as the dark edge passes beneath it. */
+  @supports (background-clip:text) {
+    :is(.tabs, .tool nav) :is(button, a):is(.glide, .depart) {
+      --covered:white;
+      --bare:var(--dark);
+      color:transparent;
+      background:linear-gradient(to var(--toward),var(--covered) 50%,var(--bare) 50%) 0 0/200% 100%;
+      background-clip:text;
+      animation:ink 180ms var(--settle) both;
+    }
+    :is(.tabs, .tool nav) :is(button, a).depart {--covered:var(--dark);--bare:white}
+  }
+  @keyframes ink {
+    from {background-position-x:var(--ink-start)}
+    to {background-position-x:var(--ink-end)}
+  }
+  .glide::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    border-radius:inherit;
+    background:linear-gradient(175deg,#0a8b86,#066963);
+    box-shadow:inset 0 2px 3px #ffffff44,0 1px 3px #04575821;
+    transform-origin:left center;
+    pointer-events:none;
+    animation:glide 180ms var(--settle);
+  }
+  .sequence .glide::before {
+    inset:-1px;
+    background:#d6f4ee;
+    box-shadow:inset 0 0 0 2px var(--teal);
+  }
+  #ignition .glide::before {
+    background:#d3f2ed;
+    box-shadow:inset 0 -2px var(--teal);
+  }
+  @keyframes glide {
+    from {transform:translateX(var(--start-x)) scaleX(var(--start-scale))}
+    to {transform:translateX(0) scaleX(1)}
+  }
+
+  /* Move continuous curves together with their points. Counts stay discrete. */
+  #lumen, #walls, #speed-arrow, #peaks path, #detection-limit .figure path {
+    transition:d var(--adjust),fill var(--adjust);
+  }
+  #detection-limit .figure circle {transition:cx var(--adjust),cy var(--adjust)}
+  #spread {transition:y var(--adjust),height var(--adjust)}
+  #dl-label {transition:transform var(--adjust)}
+  #centre {transition:stop-color var(--adjust)}
+}

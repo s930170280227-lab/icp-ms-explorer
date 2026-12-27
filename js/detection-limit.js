@@ -108,8 +108,7 @@
     path('projection', 'M56 ' + y(3 * s) + 'H' + x(dl) + 'V180');
     attr('crossing', 'cx', x(dl));
     attr('crossing', 'cy', y(3 * s));
-    attr('dl-label', 'x', x(dl) + 36);
-    attr('dl-label', 'y', y(3 * s) + 15);
+    attr('dl-label', 'transform', 'translate(' + (x(dl) + 36) + ' ' + (y(3 * s) + 15) + ')');
     set('dl-result', (3 * s) + ' ÷ ' + number(m) + ' ≈ ' + label);
     describe('calibration-line', '淨訊號 ' + 3 * s + ' cps 除以斜率 ' + number(m) + '，偵測極限約為 ' + label + '。');
   }

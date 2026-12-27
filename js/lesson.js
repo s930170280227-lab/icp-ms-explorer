@@ -122,7 +122,9 @@ function choose(index) {
     ][Number(options[index].getAttribute('aria-controls').match(/\d+/)[0])];
   }
 }
-options.forEach((button,n) => button.addEventListener('click', () => choose(n)));
+options.forEach((button,n) => button.addEventListener('click', () => {
+  siteMotion.switchTo(button, () => choose(n));
+}));
 for(const group of document.querySelectorAll('.tabs,#ignition')){
   const buttons=[...group.querySelectorAll('button')];
   group.addEventListener('keydown',event=>{
@@ -148,7 +150,7 @@ else if (options.length) choose(options[viewIndex] ? viewIndex : 0);
 
 const ignitionSteps = document.querySelectorAll('#ignition button');
 for (const step of ignitionSteps) {
-  step.addEventListener('click', () => {
+  step.addEventListener('click', () => siteMotion.switchTo(step, () => {
     for (const button of ignitionSteps) {
       button.setAttribute('aria-pressed', String(button === step));
       for (const id of button.getAttribute('aria-controls').split(' ')) {
@@ -156,7 +158,7 @@ for (const step of ignitionSteps) {
       }
     }
     choose(ignitionView);
-  });
+  }));
 }
 if (viewIndex === ignitionView && ignitionSteps[ignitionStep]) ignitionSteps[ignitionStep].click();
 

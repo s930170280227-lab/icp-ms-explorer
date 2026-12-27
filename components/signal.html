@@ -6,7 +6,9 @@
   <title>偵測模式與無感時間 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css">
   <link rel="stylesheet" href="../css/lesson.css?v=type1">
-  <script defer src="../js/lesson.js"></script>
+  <link rel="stylesheet" href="../css/motion.css">
+  <script defer src="../js/motion.js"></script>
+  <script defer src="../js/lesson.js?v=motion1"></script>
 </head>
 <body>
 <main class="lesson module detail" id="signal">
@@ -24,7 +26,7 @@
       </div>
       <div class="frame" id="fig0"><table><tr><th scope="col">模式</th><th scope="col">量測項目</th><th scope="col">適用情形</th></tr><tr><th scope="row">脈衝計數</th><td>單位時間內的脈衝數</td><td>較弱的離子訊號</td></tr><tr><th scope="row">類比模式</th><td>收集極的平均電流</td><td>較強的離子訊號</td></tr></table></div>
       <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="第二個離子在第一個脈衝的無感時間內到達，三個入射事件只記錄成兩個脈衝。" viewBox="0 0 640 244"><rect x="181" y="43" width="138" height="159" fill="#ffedd4" rx="6"/><text x="250" y="30" class="gold">無感時間</text><text x="81" y="85" class="">離子到達</text><text x="81" y="182" class="">記錄脈衝</text><path class="lead" d="M140 100H596M140 196H596"/><path class="ray" d="M181 99V59M527 99V59"/><path class="lost" d="M246 99V59"/><path class="jet" d="M140 196H181V144H212V196H527V144H558V196H596"/><text x="409" y="85" class="">3 個離子</text><text x="409" y="181" class="">2 個脈衝</text><text x="534" y="228" class="">時間 →</text></svg></div>
-      <div class="frame" id="fig2" hidden><div class="rate-demo"><div class="equation">n<sub>校正</sub> = n<sub>量測</sub> / (1 − n<sub>量測</sub> τ)</div><label for="ns">無感時間 τ　<output id="tau">20 ns</output></label><input id="ns" type="range" min="20" max="100" step="5" value="20"><p>量測計數率　1,000,000&nbsp;cps</p><b>校正計數率　<output id="corrected"></output></b></div></div>
+      <div class="frame" id="fig2" hidden><div class="rate-demo"><div class="equation">n<sub>校正</sub> = n<sub>量測</sub> / (1 − n<sub>量測</sub> τ)</div><label for="ns">無感時間 τ　<output id="tau" for="ns">20 ns</output></label><input id="ns" type="range" min="20" max="100" step="5" value="20"><p>量測計數率　1,000,000&nbsp;cps</p><b>校正計數率　<output id="corrected"></output></b></div></div>
       <div class="frame" id="fig3" hidden><table><tr><th scope="col">偵測器</th><th scope="col">訊號產生方式</th></tr><tr><th scope="row">連續式電子倍增器</th><td>電子沿連續管壁多次撞擊</td></tr><tr><th scope="row">分立式電子倍增器</th><td>電子依序撞擊各級電極</td></tr><tr><th scope="row">法拉第杯</th><td>收集離子並量測電流</td></tr></table></div>
     </div>
     <div class="discussion" aria-live="polite">
