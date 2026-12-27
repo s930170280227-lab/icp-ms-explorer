@@ -11,6 +11,8 @@ ICP-MS Explorer 是輔仁大學微系統整合暨化學分析實驗室（MI&CAL�
 | 要修改的內容 | 對應位置 |
 | --- | --- |
 | 首頁的七個部件、簡介與三個工具入口 | `index.html` |
+| 全站目錄、章節及延伸主題層級 | `js/catalog.js`、`js/references.js` |
+| 偵測器構造、脈衝計數與無感時間 | `components/detector.html`、`components/signal.html`、`js/lesson.js` |
 | [ICP-MS 能做什麼？](components/intro.html) 的分析流程、鈰質譜與水中濃度比較 | `components/intro.html`、`css/intro.css`、`js/intro.js` |
 | 全站共用參考資料與圖像出處 | `references.html` |
 | 霧化器剖面與噴嘴 | `components/nebulizer.html`、`css/nebulizer.css`、`js/nebulizer.js` |

@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>飛行時間式質量分析器 ｜ ICP-MS Explorer</title>
-  <link rel="stylesheet" href="../css/site.css">
-  <link rel="stylesheet" href="../css/lesson.css?v=type1">
-  <link rel="stylesheet" href="../css/motion.css">
+  <link rel="stylesheet" href="../css/site.css?v=topics1">
+  <link rel="stylesheet" href="../css/lesson.css?v=topics1">
+  <link rel="stylesheet" href="../css/motion.css?v=topics1">
   <script defer src="../js/motion.js"></script>
-  <script defer src="../js/lesson.js?v=motion1"></script>
+  <script defer src="../js/catalog.js"></script>
+  <script defer src="../js/lesson.js?v=topics1"></script>
   <script defer src="../js/tof.js?v=mz-23"></script>
 </head>
 <body>
@@ -21,9 +22,9 @@
   <div class="panel work">
     <div class="viewer">
       <div class="tabs" role="group" aria-label="飛行時間式質量分析器">
-        <button aria-pressed="true" aria-controls="flight separation">直線飛行</button>
-        <button aria-pressed="false" aria-controls="orthogonal acceleration">正交加速</button>
-        <button aria-pressed="false" aria-controls="reflectron mirror">離子反射鏡</button>
+        <button aria-pressed="true" aria-controls="flight separation">飛行原理</button>
+        <button aria-pressed="false" aria-controls="orthogonal acceleration" data-topic="離子光學設計">正交加速</button>
+        <button aria-pressed="false" aria-controls="reflectron mirror" data-topic="離子光學設計">離子反射鏡</button>
       </div>
       <div class="frame" id="flight">
         <svg class="figure" role="img" aria-label="同時出發的三組離子，質荷比越小越早到達。每組到達時，時間軸上出現對應的訊號峰。" viewBox="0 0 640 264">

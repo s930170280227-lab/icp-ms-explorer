@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>感應耦合電漿 ｜ ICP-MS Explorer</title>
-  <link rel="stylesheet" href="../css/site.css">
-  <link rel="stylesheet" href="../css/lesson.css?v=type1">
-  <link rel="stylesheet" href="../css/motion.css">
+  <link rel="stylesheet" href="../css/site.css?v=topics1">
+  <link rel="stylesheet" href="../css/lesson.css?v=topics1">
+  <link rel="stylesheet" href="../css/motion.css?v=topics1">
   <script defer src="../js/motion.js"></script>
-  <script defer src="../js/lesson.js?v=motion1"></script>
+  <script defer src="../js/catalog.js"></script>
+  <script defer src="../js/lesson.js?v=topics1"></script>
 </head>
 <body>
 <main class="lesson module" id="plasma">
@@ -22,7 +23,14 @@
   </div>
   <div class="panel work">
     <div class="viewer">
-      <div class="tabs" role="group" aria-label="選擇圖解"><button aria-pressed="true" aria-controls="fig0 note0">整體構造</button><button aria-pressed="false" aria-controls="fig1 note1">炬管結構</button><button aria-pressed="false" aria-controls="fig2 note2">環狀電漿</button><button aria-pressed="false" aria-controls="fig4 note4 ignition">電漿點火</button><button aria-pressed="false" aria-controls="fig3 note3">霧滴到離子</button></div>
+      <div class="tabs" role="group" aria-label="選擇圖解">
+        <button aria-pressed="true" aria-controls="fig0 note0" data-topic="電漿源構造">整體</button>
+        <button aria-pressed="false" aria-controls="fig1 note1" data-topic="電漿源構造">石英炬管</button>
+        <button aria-pressed="false" aria-controls="fig2 note2" data-topic="電漿源構造">環狀電漿</button>
+        <button aria-pressed="false" aria-controls="fig4 note4 ignition">電漿點火</button>
+        <button aria-pressed="false" aria-controls="fig3 note3">霧滴到離子</button>
+      </div>
+      <div id="ignition" role="group" aria-label="點火步驟" hidden><button aria-pressed="true" aria-controls="spark0 step0">1 通入氬氣</button><button aria-pressed="false" aria-controls="spark1 step1">2 電磁感應</button><button aria-pressed="false" aria-controls="spark2 step2">3 火花放電</button><button aria-pressed="false" aria-controls="spark3 step3">4 碰撞游離</button><button aria-pressed="false" aria-controls="spark4 step4">5 維持放電</button></div>
       <div class="frame" id="fig0"><svg class="figure" role="img" aria-label="電漿源的石英炬管、感應線圈與氬電漿" viewBox="0 0 640 238"><image href="../assets/plasma.png" x="69" y="-69" width="515" height="367.86"/><text x="224" y="25" >石英炬管</text><text x="338" y="229" >感應線圈</text><path d="M338 211V187" class="lead"/><text x="508" y="212" >電漿</text><text x="42" y="73" class="blue">氣溶膠</text><path d="M44 84V117H242l-10-6m10 6-10 6" class="ray"/></svg></div>
       <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="三層同心石英管。樣品由中央導入，輔助氣與冷卻氣分別由內外兩層環隙進入。" viewBox="0 0 640 238"><g fill="#e5e5e6" stroke="#41464e" stroke-width="2">
 <path d="M100 96V40H557V47H107V96ZM100 120V175H116V168H107V120ZM154 175H224V204H232V168H154ZM260 204V175H557V168H252V204Z"/>
@@ -51,7 +59,6 @@
       </svg></div>
         <div id="spark4" hidden><svg class="figure" role="img" aria-label="持續供應能量" viewBox="0 0 640 238"><path d="M45 58H433M45 180H433M45 79H237M45 159H237M32 110H224M32 128H224" stroke="#424852" stroke-width="5"/><g transform="translate(268 0)"><path d="M0 38v162" stroke="#c48440" stroke-opacity=".18" stroke-width="15"/><circle cy="38" r="10" fill="#c67d36"/><circle cy="200" r="10" fill="#c67d36"/></g><g transform="translate(319 0)"><path d="M0 38v162" stroke="#c48440" stroke-opacity=".18" stroke-width="15"/><circle cy="38" r="10" fill="#c67d36"/><circle cy="200" r="10" fill="#c67d36"/></g><g transform="translate(370 0)"><path d="M0 38v162" stroke="#c48440" stroke-opacity=".18" stroke-width="15"/><circle cy="38" r="10" fill="#c67d36"/><circle cy="200" r="10" fill="#c67d36"/></g><path class="argon" d="M53 69H238M53 169H238"/><path class="argon-head" d="M249 69l-14-6v12ZM249 169l-14-6v12Z"/><path d="M261 102Q235 26 548 108H264ZM261 136Q235 212 548 130H264Z" class="pale"/><ellipse class="teal" cx="330" cy="87" rx="62" ry="12"/><ellipse class="teal" cx="330" cy="151" rx="62" ry="12"/><path d="M25 119H567l-11-6m11 6-11 6" class="ray"/><text x="119" y="28" class="blue">樣品氣溶膠</text><path d="M119 36V116M501 57L421 88" class="lead"/><text x="520" y="44">氬電漿</text><text x="319" y="233">感應線圈</text></svg></div>
       </div>
-      <div id="ignition" role="group" aria-label="點火步驟" hidden><button aria-pressed="true" aria-controls="spark0 step0">1 通入氬氣</button><button aria-pressed="false" aria-controls="spark1 step1">2 電磁感應</button><button aria-pressed="false" aria-controls="spark2 step2">3 火花放電</button><button aria-pressed="false" aria-controls="spark3 step3">4 碰撞游離</button><button aria-pressed="false" aria-controls="spark4 step4">5 維持放電</button></div>
       <p class="caption">霧滴隨氬氣由炬管中央進入電漿。</p>
     </div>
     <div class="discussion">

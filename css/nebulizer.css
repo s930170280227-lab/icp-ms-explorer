@@ -1,4 +1,4 @@
-@import url("lesson.css?v=6876024");
+@import url("lesson.css?v=topics1");
 .stage {position:relative;width:100%;max-width:clamp(440px,43vw,595px);aspect-ratio:640/268;margin:4px 0}
 #nozzle {position:absolute;left:78.6%;top:44.8%;width:14%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid #bd7721;border-radius:50%;background:#ffcf5009;box-shadow:0 0 0 3px #ffca642e}
 #photo:not([hidden])~#nozzle {top:38.4%}

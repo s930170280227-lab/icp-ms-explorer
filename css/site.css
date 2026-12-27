@@ -72,12 +72,21 @@ footer a:hover,.bibliography a:hover {color:var(--dark);text-decoration:underlin
 .bibliography header,.bibliography .back {padding:5px 0;font-size:14px}
 .sources {display:grid;grid-template-columns:36% 1fr;border:1px solid var(--edge);border-radius:20px;box-shadow:var(--shadow)}
 .sources nav {display:grid;grid-template-columns:1fr 1fr;background:#f1faf9;padding:6px;gap:1px;border-radius:20px 0 0 20px;align-content:start}
-.sources nav a {font-size:clamp(14px,1.28vw,16px);font-weight:600;padding:1px 2px;text-align:center;line-height:1.5;border-radius:10px}
+.sources nav a {font-size:clamp(14px,1.28vw,16px);font-weight:600;padding:4px 3px;text-align:center;line-height:1.5;border-radius:10px}
 @media(min-width:941px) and (max-width:1100px){
   .sources nav {row-gap:0}
   .sources nav a {line-height:1.45}
 }
 .sources nav a:hover {background:white;text-decoration:none}
+@media(min-width:941px) {.sources {min-height:clamp(370px,35vw,420px)}}
+.sources nav a.ancestor {color:var(--dark);background:#d6f1ec}
+.source-group:not([hidden]) {
+  grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;
+  margin:6px 4px 0;border-top:1px solid var(--edge);padding-top:5px
+}
+.source-group strong {grid-column:1/-1;font-size:14px;color:var(--dark);padding:2px 6px}
+.sources .source-group a {font-size:14px}
+.sources nav > a[href="#general"] {grid-column:1/-1}
 .sources [aria-current=page],.sources [aria-current=page]:hover {background:var(--teal);color:white}
 .source-detail {padding:12px 20px}
 .sources h2 {display:block;margin:0;color:var(--dark);font-size:21px}
@@ -158,4 +167,50 @@ small {display:inline-block;background:var(--ice);color:var(--dark);padding:.3em
   .part img {transform:none!important}
   .part:after {transform:rotate(45deg)!important}
   h2:after {transform:rotate(180deg)!important}
+}
+
+/* One directory is available from home, lessons and tools. */
+.start {gap:10px}
+main :is(.start,header) button.catalog-open {
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  color:var(--dark);background:transparent;border:1px solid var(--edge);
+  border-radius:10px;padding:4px 10px;font:600 14px/1.4 "Segoe UI","Microsoft JhengHei",sans-serif;
+}
+main header .catalog-open {margin:0 auto 0 10px}
+main .start button.catalog-open {font-size:clamp(14px,1.2vw,17px);padding-inline:12px}
+.catalog-open::before {
+  content:"";width:15px;height:2px;border-radius:2px;
+  background:currentColor;box-shadow:0 5px,0 -5px
+}
+main :is(.start,header) button.catalog-open:hover {background:#e2f5f0}
+.catalog {
+  width:min(96%,870px);max-width:96%;max-height:94dvh;padding:0;
+  border:1px solid var(--edge);border-radius:18px;color:var(--ink);overscroll-behavior:contain;
+  box-shadow:0 12px 48px #102b462b
+}
+.catalog::backdrop {background:#102b4659}
+.catalog-head {
+  position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;
+  background:#f2fbfa;border-bottom:1px solid var(--edge);padding:6px 16px;color:var(--dark);font-size:19px
+}
+.catalog-head button {background:white;border:1px solid var(--edge);border-radius:50%;width:32px;height:32px;color:var(--dark);font:24px/1 Arial;cursor:pointer}
+.catalog-body {display:grid;grid-template-columns:1fr 1.15fr 1fr;column-gap:20px;padding:16px}
+.catalog-body > div:nth-child(3) {grid-column:2;grid-row:1/4}
+.catalog-body > div:nth-child(4) {grid-column:3;grid-row:1/4}
+.catalog-body h3 {margin:0 0 4px;color:var(--teal);font-size:15px;border-bottom:1px solid var(--edge);padding:0 6px 4px}
+.catalog ul {list-style:none;padding:0;margin:0 0 8px}
+.catalog ul ul {border-left:2px solid #cceae6;padding-left:8px;margin:0 0 4px 12px}
+.catalog a {display:block;padding:3px 7px;border-radius:7px;line-height:1.45;font-size:16px;font-weight:600;scroll-margin-top:54px}
+.catalog ul ul a {color:var(--text);font-size:14px;font-weight:500}
+.catalog a:hover {background:#e2f5f0}
+.catalog a[aria-current] {background:var(--teal);color:white}
+@media(max-width:760px){
+  .catalog .catalog-body {display:block;padding:12px}
+  .catalog .catalog-body a {padding-block:7px}
+  .catalog-head {padding-block:4px}
+  main header button.catalog-open {margin-left:4px}
+}
+@media(max-width:460px) {
+  main header button.catalog-open[aria-haspopup] {font-size:0;padding:13px 8px;gap:0;flex:none}
+  .tool header nav {width:100%;justify-content:center}
 }

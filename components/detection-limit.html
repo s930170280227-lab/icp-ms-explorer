@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>偵測極限 ｜ ICP-MS Explorer</title>
-  <link rel="stylesheet" href="../css/site.css">
-  <link rel="stylesheet" href="../css/lesson.css?v=type1">
+  <link rel="stylesheet" href="../css/site.css?v=topics1">
+  <link rel="stylesheet" href="../css/lesson.css?v=topics1">
   <link rel="stylesheet" href="../css/range.css">
   <link rel="stylesheet" href="../css/detection-limit.css?v=lod4">
-  <link rel="stylesheet" href="../css/motion.css">
+  <link rel="stylesheet" href="../css/motion.css?v=topics1">
   <script defer src="../js/motion.js"></script>
-  <script defer src="../js/lesson.js?v=motion1"></script>
-  <script defer src="../js/detection-limit.js?v=motion1"></script>
+  <script defer src="../js/catalog.js"></script>
+  <script defer src="../js/lesson.js?v=topics1"></script>
+  <script defer src="../js/detection-limit.js?v=net1"></script>
 </head>
 <body>
 <main class="lesson module" id="detection-limit">
@@ -29,18 +30,16 @@
       </div>
       <div class="frame" id="blank-plot">
         <svg class="figure" viewBox="0 0 560 222" role="img" id="readings">
-          <text x="58" y="19">訊號（cps）</text>
-          <text x="432" y="19" class="teal">空白溶液（模擬 24 次）</text>
-          <path class="grid" d="M55 41H536 M55 171H536"/>
-          <path class="lead" d="M55 29V184H536"/>
-          <text x="30" y="47">110</text><text x="30" y="112">100</text><text x="30" y="177">90</text>
-          <rect x="56" width="480" id="spread" fill="#d6f2ed"/>
-          <path class="mean" d="M55 106H536"/>
+          <text x="280" y="22" class="teal">空白訊號的分布</text>
+          <rect id="spread" y="36" height="130" fill="#d6f2ed" rx="5"/>
           <path id="trace" class="jet"/>
-          <g id="dots"></g>
-          <text x="66" y="205">1</text><text x="205" y="205">8</text><text x="365" y="205">16</text><text x="525" y="205">24</text>
+          <path class="mean" d="M280 34V166"/>
+          <path class="lead" d="M30 166H530"/>
+          <text x="55" y="188">−20</text><text x="167.5" y="188">−10</text><text x="280" y="188">0</text>
+          <text x="392.5" y="188">10</text><text x="505" y="188">20</text>
+          <text x="280" y="216">與空白平均值的差（cps）</text>
         </svg>
-        <div class="legend"><span>平均值 100 cps</span><span id="band-label"></span></div>
+        <div class="legend"><span>空白平均值</span><span id="band-label"></span></div>
       </div>
       <div class="frame" id="curve-plot" hidden>
         <svg class="figure" viewBox="0 0 560 222" role="img" id="bell">
@@ -52,9 +51,9 @@
           <path class="lost" id="cut"/>
           <path class="ray" id="probe"/>
           <circle class="blue" id="probe-dot" cy="76" r="6"/>
-          <text x="55" y="188">80</text><text x="167.5" y="188">90</text><text x="280" y="188">100</text>
-          <text x="392.5" y="188">110</text><text x="505" y="188">120</text>
-          <text x="280" y="216">訊號（cps）</text>
+          <text x="55" y="188">−20</text><text x="167.5" y="188">−10</text><text x="280" y="188">0</text>
+          <text x="392.5" y="188">10</text><text x="505" y="188">20</text>
+          <text x="280" y="216">淨訊號（cps）</text>
         </svg>
         <div class="legend"><span class="threshold">訊號門檻</span><span class="sample">樣品訊號</span><small>峰高固定，僅比較分布寬度</small></div>
       </div>
@@ -82,20 +81,20 @@
         <label for="noise">空白標準差 s <output id="noise-out" for="noise"></output></label>
         <input id="noise" type="range" min="1" max="6" step="0.5" value="3">
         <div class="ends"><span>1 cps</span><span>6 cps</span></div>
-        <p>空白訊號的波動越大，微弱的樣品訊號就越難辨認。</p>
+        <p>扣除空白平均值後，曲線中心在零。標準差越大，分布越寬，越難分辨微弱訊號。</p>
       </div>
       <div id="curve-note" hidden>
         <h2>訊號要比背景高多少？</h2>
-        <p>將空白平均值加上 k 倍的空白標準差，估算能與背景區分的最低訊號。這裡取 <b>k = 3</b>。</p>
-        <div class="result"><span>訊號門檻 = 空白平均值 + 3s</span><div id="cut-formula"></div></div>
-        <label for="signal">樣品訊號 <output id="signal-out" for="signal"></output></label>
-        <input id="signal" type="range" min="95" max="120" step="0.5" value="105">
-        <div class="ends"><span>95 cps</span><span>120 cps</span></div>
+        <p>先從樣品訊號扣除空白平均值，得到淨訊號。這裡以空白標準差的 <b>3 倍</b>作為淨訊號門檻。</p>
+        <div class="result"><span>淨訊號門檻 = 3s</span><div id="cut-formula"></div></div>
+        <label for="signal">樣品淨訊號 <output id="signal-out" for="signal"></output></label>
+        <input id="signal" type="range" min="0" max="20" step="0.5" value="9">
+        <div class="ends"><span>0 cps</span><span>20 cps</span></div>
         <p id="verdict" role="status"></p>
       </div>
       <div id="line-note" hidden>
         <h2>扣除空白後換算濃度</h2>
-        <p>淨訊號為 <b id="net-signal"></b>。除以檢量線斜率 m，即可估算偵測極限。</p>
+        <p>淨訊號門檻為 <b id="net-signal"></b>。除以檢量線斜率 m，即可估算偵測極限。</p>
         <label for="sigma">空白標準差 s <output id="sigma-out" for="sigma"></output></label>
         <input id="sigma" type="range" min="1" max="6" step="0.5" value="3">
         <label for="slope">檢量線斜率 m <output id="slope-out" for="slope"></output></label>

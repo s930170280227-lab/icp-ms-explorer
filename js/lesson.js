@@ -5,7 +5,20 @@ const back = document.querySelector('.return');
 const ignitionStep = Number(search.get('step'));
 const ignitionView=options.findIndex(button=>button.getAttribute('aria-controls').includes('ignition'));
 const parentView = Number(search.get('from'));
+// Keep the original view numbers even when a diagram moves under a topic.
+const lessonId = document.querySelector('main').id;
+const viewNumber = index => Number(options[index]?.dataset.viewId ?? index);
+const oldView = search.get('view');
+if (lessonId === 'ion-lens' && oldView === '5') location.replace('space-charge.html');
+if (lessonId === 'detector' && oldView === '3') location.replace('signal.html');
+if (lessonId === 'signal' && oldView === '3') location.replace('detector.html?view=4');
 if (back && Number.isInteger(parentView) && parentView > 0) back.search = '?view=' + parentView;
+if (lessonId === 'signal' && parentView === 3) back.search = '';
+if (lessonId === 'dwell-time' && search.has('tab')) {
+  const target = new URLSearchParams({view: search.get('tab')});
+  if (parentView > 0) target.set('from', parentView);
+  back.search = target;
+}
 if (back && parentView === 3 && ignitionStep > 0 && ignitionStep < 5) back.search += '&step='+ignitionStep;
 if(document.getElementById('sample-introduction') || document.getElementById('isotopes')) back.search=location.search;
 const related=document.querySelector('.related');
@@ -62,7 +75,39 @@ if(strength){
   strength.addEventListener('input',drawPeaks);
   drawPeaks();
 }
+// Only peer topics belong in the main row. Keep each topic's last example
+// selected, and let the original buttons own the diagram and its explanation.
+const topics = new Map();
+for (const [index, option] of options.entries()) {
+  const title = option.dataset.topic;
+  if (!title) continue;
+  if (!topics.has(title)) {
+    const button = document.createElement('button');
+    const row = document.createElement('div');
+    row.className = 'sequence variants';
+    row.id = 'variants-' + index;
+    row.hidden = true;
+    row.setAttribute('role','group');
+    row.setAttribute('aria-label',title);
+    button.type = 'button';
+    button.textContent = title;
+    button.setAttribute('aria-controls',row.id);
+    button.setAttribute('aria-pressed','false');
+    option.before(button);
+    option.parentElement.after(row);
+    const topic = {button, row, selected:index};
+    topics.set(title,topic);
+    button.onclick = () => siteMotion.switchTo(button, () => choose(topic.selected));
+  }
+  topics.get(title).row.append(option);
+}
 function choose(index) {
+  const active = options[index].dataset.topic;
+  for (const [title, topic] of topics) {
+    topic.button.setAttribute('aria-pressed', String(title === active));
+    topic.row.hidden = title !== active;
+    if (!topic.row.hidden) topic.selected = index;
+  }
   if (lodLink) setCalibrationReturn(index);
   if(strength){
     const {ion,interferent,mass,query}=options[index].dataset;
@@ -75,7 +120,8 @@ function choose(index) {
     example.search='?q='+query;
   }
   options.forEach((button, n) => {
-    button.setAttribute('aria-pressed', String(n === index));
+    const topic = topics.get(button.dataset.topic);
+    button.setAttribute('aria-pressed', String(n === (topic?.selected ?? index)));
     for (const id of button.getAttribute('aria-controls').split(' ')) {
       document.getElementById(id).toggleAttribute('hidden',index !== n);
     }
@@ -84,7 +130,11 @@ function choose(index) {
     ? [...document.querySelectorAll('#ignition button')].findIndex(b=>b.getAttribute('aria-pressed')==='true') : -1;
   for(const more of document.querySelectorAll('.extend, .more-topic')) {
     if (more.pathname.endsWith('/ionization-energy.html')) continue;
-    const state=new URLSearchParams({from:index});
+    const state=new URLSearchParams({from:viewNumber(index)});
+    if (lessonId === 'signal' && more.pathname.endsWith('/dwell.html')) {
+      state.set('tab', viewNumber(index));
+      state.set('from', parentView || 0);
+    }
     if(more.dataset.origin)state.set('origin',more.dataset.origin);
     if(activeStep>0)state.set('step',activeStep);
     more.search=state;
@@ -125,7 +175,7 @@ function choose(index) {
 options.forEach((button,n) => button.addEventListener('click', () => {
   siteMotion.switchTo(button, () => choose(n));
 }));
-for(const group of document.querySelectorAll('.tabs,#ignition')){
+for(const group of document.querySelectorAll('.tabs,.sequence,#ignition')){
   const buttons=[...group.querySelectorAll('button')];
   group.addEventListener('keydown',event=>{
     if(event.altKey || event.ctrlKey || event.metaKey)return;
@@ -143,7 +193,7 @@ for(const group of document.querySelectorAll('.tabs,#ignition')){
 const savedView = options.findIndex(button => button.dataset.viewId === search.get('view'));
 const requestedView = savedView >= 0 ? savedView : Number(search.get('view'));
 // Preserve links to the two former lens views and the later diagrams.
-const viewIndex = document.getElementById('ion-lens') && requestedView>=2 ? requestedView-1 : requestedView;
+const viewIndex = lessonId === 'ion-lens' && oldView === '2' ? 1 : requestedView;
 // The former internal-standard element table is now part of the method.
 if (lodLink && requestedView === 4) choose(1);
 else if (options.length) choose(options[viewIndex] ? viewIndex : 0);
@@ -165,15 +215,24 @@ if (viewIndex === ignitionView && ignitionSteps[ignitionStep]) ignitionSteps[ign
 const events = document.getElementById('events');
 if (events) {
   function calculate() {
-    const n = Number(events.value), ms = Number(document.getElementById('duration').value);
+    const n = Number(events.value);
     document.getElementById('events-value').value = n;
-    document.getElementById('time-value').value = ms + ' ms';
+    const end = document.getElementById('end');
+    const result = document.getElementById('rate');
+    const input = document.getElementById('duration');
+    const ms = input.valueAsNumber;
+    const d = Array.from({length:n},(_,i) => 'H' + (32 + (i+.5)*578/n) + 'v-78h5v78').join('');
+    document.getElementById('pulses').setAttribute('d','M32 158'+d+'H610');
+    if (!ms || !input.validity.valid) {
+      result.value = '請輸入大於零的量測時間';
+      end.textContent = '';
+      return;
+    }
     const rate = n * 1000 / ms;
     const sign = Number.isInteger(rate) ? ' = ' : ' ≈ ';
-    document.getElementById('rate').textContent = n + ' ÷ ' + (ms/1000) + sign + Math.round(rate) + ' cps';
-    const d = Array.from({length:n},(_,i) => 'H' + (48 + i*550/n) + 'v-78h5v78').join('');
-    document.getElementById('pulses').setAttribute('d','M32 158'+d+'H610');
-    document.getElementById('end').textContent = ms + ' ms';
+    const number = v => v.toLocaleString('en-US',{maximumSignificantDigits:8});
+    result.value = n + ' 次 ÷ ' + number(ms/1000) + ' 秒' + sign + number(rate) + ' cps';
+    end.textContent = (String(ms).length > 6 ? ms.toExponential(1) : ms) + ' ms';
   }
   document.getElementById('count-control').oninput = calculate;
   calculate();
@@ -199,10 +258,27 @@ if (dwell) {
 }
 const ns=document.getElementById('ns');
 if(ns){
+  function showArrivals(){
+    const early = document.querySelector('input[name=arrival]:checked').value === 'early';
+    document.getElementById('arrival-two').setAttribute('transform',early ? 'translate(280 0)' : 'translate(468 0)');
+    document.getElementById('incoming').setAttribute('class',early?'lost':'ray');
+    document.getElementById('registered').toggleAttribute('hidden',early);
+    document.getElementById('missed').toggleAttribute('hidden',!early);
+    const outcome = early
+      ? '第二個離子落在橘色區段內，儀器只記到第一個脈衝。'
+      : '第二個離子到達時，系統已恢復。下排出現兩個分開的脈衝，兩次都記到了。';
+    document.getElementById('arrival-chart').setAttribute('aria-label',outcome);
+    document.getElementById('outcome').textContent=outcome;
+  }
+  document.querySelector('.arrival-choice').addEventListener('change',showArrivals);
+  showArrivals();
   function updateCorrection(){
-    const seconds=Number(ns.value)*1e-9;
-    document.getElementById('tau').textContent=ns.value+' ns';
-    document.getElementById('corrected').textContent=Math.round(1e6/(1-1e6*seconds)).toLocaleString('en-US')+' cps';
+    const busy = 1e6 * Number(ns.value) * 1e-9;
+    document.getElementById('tau').value=ns.value+' ns';
+    document.getElementById('wait-ns').textContent=ns.value+' ns';
+    document.getElementById('busy').textContent=Number(busy.toFixed(3))+' 秒';
+    document.getElementById('available').value=Number((1-busy).toFixed(3))+' 秒';
+    document.getElementById('corrected').value=Math.round(1e6/(1-busy)).toLocaleString('en-US')+' cps';
   }
   ns.addEventListener('input',updateCorrection);
   updateCorrection();

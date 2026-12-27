@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>霧化室 ｜ ICP-MS Explorer</title>
-  <link rel="stylesheet" href="../css/site.css">
-  <link rel="stylesheet" href="../css/lesson.css?v=type1">
-  <link rel="stylesheet" href="../css/motion.css">
+  <link rel="stylesheet" href="../css/site.css?v=topics1">
+  <link rel="stylesheet" href="../css/lesson.css?v=topics1">
+  <link rel="stylesheet" href="../css/motion.css?v=topics1">
   <script defer src="../js/motion.js"></script>
-  <script defer src="../js/lesson.js?v=motion1"></script>
+  <script defer src="../js/catalog.js"></script>
+  <script defer src="../js/lesson.js?v=topics1"></script>
 </head>
 <body>
 <main class="lesson module" id="spray-chamber">
@@ -22,7 +23,12 @@
   </div>
   <div class="panel work">
     <div class="viewer">
-      <div class="tabs" role="group" aria-label="選擇圖解"><button aria-pressed="true" aria-controls="fig0 note0">旋流式霧化室</button><button aria-pressed="false" aria-controls="fig1 note1">小霧滴</button><button aria-pressed="false" aria-controls="fig2 note2">大霧滴</button><button aria-pressed="false" aria-controls="fig3 note3">Scott 雙通式</button></div>
+      <div class="tabs" role="group" aria-label="選擇圖解">
+        <button aria-pressed="true" aria-controls="fig0 note0" data-topic="霧化室構造">旋流式</button>
+        <button aria-pressed="false" aria-controls="fig1 note1" data-topic="霧滴篩選">小霧滴</button>
+        <button aria-pressed="false" aria-controls="fig2 note2" data-topic="霧滴篩選">大霧滴</button>
+        <button aria-pressed="false" aria-controls="fig3 note3" data-topic="霧化室構造">Scott 雙通式</button>
+      </div>
       <div class="frame" id="fig0"><svg class="figure" role="img" aria-label="旋流式霧化室（cyclonic spray chamber）" viewBox="0 0 640 238"><image href="../assets/spray-chamber.png" x="124" y="-12" width="365" height="260.7142857142857"/><path d="M107 119H156L200 130M368 25H466M358 217H451" class="lead"/><text x="107" y="111" >霧化器接頭</text><text x="518" y="32" >通往炬管</text><text x="498" y="226" >廢液出口</text></svg></div>
       <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="隨氣流轉彎" viewBox="0 0 640 238"><path d="M47 96H210L306 50V6M47 142H210Q219 168 306 184V228M356 6V50L452 96V150Q443 171 336 184V228M306 51V89M306 133V142M356 142V133M356 89V51" class="metal" style="fill:none;stroke-width:6"/><path d="M306 89V133M356 89V133" class="axis"/><text x="439" y="26" >通往炬管</text><text x="407" y="222" >排出廢液</text><text x="116" y="76" >氣溶膠</text><path d="M52 116Q263 112 409 105C505 100 330 212 330 135V14l-8 12m8-12 8 12" class="jet"/><circle cx="103.73" cy="114.95" r="4" class="teal"/><circle cx="184.18" cy="113.03" r="4" class="teal"/><circle cx="243.17" cy="111.36" r="4" class="teal"/><circle cx="351.17" cy="107.55" r="4" class="teal"/><circle cx="425.52" cy="133.19" r="4" class="teal"/><circle cx="357.65" cy="162.11" r="4" class="teal"/><circle cx="330" cy="89" r="4" class="teal"/><circle cx="330" cy="51" r="4" class="teal"/></svg></div>
       <div class="frame" id="fig2" hidden><svg class="figure" role="img" aria-label="撞上室壁後排出" viewBox="0 0 640 238"><path d="M47 96H210L306 50V6M47 142H210Q219 168 306 184V228M356 6V50L452 96V150Q443 171 336 184V228M306 51V89M306 133V142M356 142V133M356 89V51" class="metal" style="fill:none;stroke-width:6"/><path d="M306 89V133M356 89V133" class="axis"/><text x="439" y="26" >通往炬管</text><text x="407" y="222" >排出廢液</text><text x="116" y="76" >氣溶膠</text><path d="M53 115H443Q457 159 408 164L321 184V225l-7-11m7 11 7-11" class="ray"/><circle cx="109" cy="115" r="8" class="blue"/><circle cx="204" cy="115" r="8" class="blue"/><circle cx="289" cy="115" r="8" class="blue"/><circle cx="376" cy="115" r="8" class="blue"/><circle cx="439" cy="115" r="8" class="blue"/><circle cx="426.74" cy="159.56" r="8" class="blue"/><circle cx="364" cy="174" r="8" class="blue"/><circle cx="321" cy="197" r="7" class="blue"/></svg></div>

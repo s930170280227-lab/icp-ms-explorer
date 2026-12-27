@@ -40,7 +40,6 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 .figure .lost {stroke:#ba6716;stroke-dasharray:6 6;stroke-width:3;fill:none}
 .figure .axis {stroke:#99b9c6;stroke-dasharray:4 7}
 .caption:empty {display:none}
-#pulse-note a {color:var(--dark);text-decoration:underline;text-underline-offset:3px}
 .caption {font-size:14px;text-align:center;line-height:1.4}
 .discussion {display:flex;flex-direction:column;justify-content:center;gap:14px;border-left:1px solid var(--edge);background:#f5fbfa;padding:clamp(16px,2vw,28px)}
 .discussion p {margin-top:8px;line-height:1.75}
@@ -192,11 +191,6 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 #spray-efficiency .frame {min-height:clamp(212px,20vw,260px);display:grid;align-content:center}
 #spray-efficiency .frame[hidden] {display:none}
 #spray-efficiency .discussion p {line-height:1.62}
-#ignition {display:flex;justify-content:center;gap:4px;width:100%;flex-wrap:wrap}
-#ignition[hidden] {display:none}
-#ignition button {font-size:clamp(14px,1.25vw,16px);color:var(--dark);line-height:1.6;padding:3px 7px;border-radius:8px}
-#ignition button:hover {background:#e6f7f4}
-#ignition [aria-pressed=true] {background:#d3f2ed;box-shadow:inset 0 -2px var(--teal)}
 #plasma .discussion p {line-height:1.6}
 #spray-chamber .discussion p {line-height:1.6}
 #spray-chamber .tabs button {padding-inline:9px}
@@ -204,7 +198,6 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 .figure .argon {stroke:#7826bb;stroke-width:4;stroke-dasharray:13 6;fill:none}
 .figure .argon-head {fill:#7826bb}
 .figure text,.figure image,#instrument svg text {user-select:none;-webkit-user-select:none}
-#ion-lens .tabs button {min-width:0;padding-inline:clamp(6px,.78vw,10px)}
 #ion-lens .discussion p,#interface .discussion p {line-height:1.55}
 .detail .discussion p {line-height:1.58}
 .detail .frame {min-height:clamp(215px,20vw,254px);display:grid;align-content:center}
@@ -235,4 +228,71 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 @media(min-width:941px) and (max-width:1150px){
  :is(#cell,#tandem) .discussion {padding:14px 16px}
  :is(#cell,#tandem) .discussion h2 {font-size:18px}
+}
+
+/* Topics stay in the first row. Each second row belongs to one topic. */
+.module .viewer:has(.variants) {justify-content:flex-start;gap:5px}
+.module .viewer:has(.variants) > .frame {margin-block:auto;min-height:0}
+.module .viewer:has(.variants) > .tabs {max-width:100%;width:min(100%,430px)}
+.module .viewer:has(.variants) > .tabs button {min-width:0;padding-inline:9px}
+.module .viewer:has(.variants) > .tabs:has(button:nth-child(2):last-child) {width:min(100%,310px)}
+.module :is(.variants,#ignition) {
+  display:flex;align-items:center;justify-content:center;gap:5px;max-width:100%;
+  margin:0;flex-wrap:wrap
+}
+.module :is(.variants,#ignition)[hidden] {display:none}
+.module :is(.variants,#ignition) button {
+  color:var(--dark);background:white;font-size:14px;line-height:1.45;
+  border:1px solid var(--edge);border-radius:9px;padding:4px 12px;
+  white-space:nowrap;flex:none
+}
+.module #ignition button {padding-inline:6px}
+.module :is(.variants,#ignition) button:hover {background:var(--ice)}
+.module :is(.variants,#ignition) button[aria-pressed=true] {
+  background:#d6f4ee;border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)
+}
+.module .viewer:has(.variants) .caption:empty {display:none}
+.module:has(.variants) .work {min-height:clamp(296px,calc(17.6vw + 115px),367px)}
+.module:has(.variants) .discussion {padding-block:12px;gap:8px}
+.module:has(.variants) .discussion p {line-height:1.55}
+#detector .term,#signal .term {font-size:14px;line-height:1.42;color:var(--text)}
+#signal #count-control {margin-top:14px}
+#signal .rate-demo {width:95%}
+#signal .equation {font-size:clamp(15px,1.38vw,18px);font-weight:600;text-wrap:balance;line-height:1.5}
+#duration {font:inherit;border:1px solid #88b9b4;color:var(--dark);border-radius:7px;height:30px;padding:2px 6px}
+#signal .calc {font-size:clamp(16px,1.4vw,18px);overflow-wrap:anywhere}
+.arrival-choice {border:none;padding:0;margin:10px 0 0;accent-color:var(--teal)}
+.arrival-choice legend {font-weight:600;color:var(--dark);padding:0}
+.arrival-choice label {display:inline-flex;padding:6px 12px 4px 0;align-items:center;gap:6px;cursor:pointer}
+.arrival-choice input {margin:0}
+#signal #outcome {color:var(--dark);min-height:3.1em}
+@media(min-width:941px) {
+  .module:has(.variants) .viewer {padding-block:6px;gap:4px}
+  .module:has(.variants) .tabs button {padding-block:6px}
+  .module:has(.variants) .variants button {padding-block:3px}
+  :is(#cell,#tandem,#tof) .frame {max-width:min(52vw,608px)}
+  :is(#cell,#tandem,#tof) .work {min-height:clamp(307px,calc(19.4vw + 114px),350px)}
+  #interface .work {min-height:clamp(286px,calc(17.6vw + 116px),355px)}
+  #plasma .work {min-height:clamp(286px,calc(19vw + 106px),361px)}
+  #detector .work,#mass-scan .work {min-height:clamp(288px,calc(17.6vw + 100px),339px)}
+  #spray-efficiency .frame {min-height:0}
+  :is(#spray-efficiency,#plasma-conditions) .work {min-height:clamp(285px,calc(17.6vw + 94px),334px)}
+  :is(#spray-efficiency,#plasma-conditions,#sample-introduction) :is(th,td) {padding-block:5px}
+  #sample-introduction .work {min-height:clamp(296px,calc(17.6vw + 112px),353px)}
+  #sample-introduction #fig2 :is(th,td) {padding-block:3px}
+  #spray-efficiency .caption {margin-top:4px}
+}
+@media(max-width:940px) {
+  .module .viewer:has(.variants) > .tabs button {padding-inline:5px;font-size:14px}
+  .module :is(.variants,#ignition) button {padding:7px 8px}
+  .module #ignition button {padding-inline:5px}
+  .module .viewer:has(.variants) {gap:9px}
+  .lesson footer:has(.topics) {row-gap:5px}
+}
+@media(max-width:580px){
+  .module .viewer:has(.variants) > .tabs {flex-wrap:nowrap}
+  .module .viewer:has(.variants) > .tabs button {flex:1 1 auto;white-space:nowrap;min-height:40px}
+  .lesson footer .topics {order:1;width:100%;margin:0;justify-content:flex-start}
+  .lesson footer .topics + a {margin-left:auto}
+  .lesson footer .topics .extensions {flex-wrap:wrap}
 }

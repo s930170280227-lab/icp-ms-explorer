@@ -4,49 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>參考資料 ｜ ICP-MS Explorer</title>
-  <link rel="stylesheet" href="css/site.css?v=type1">
-  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/site.css?v=topics1">
+  <link rel="stylesheet" href="css/motion.css?v=topics1">
   <script defer src="js/motion.js"></script>
-  <script defer src="js/references.js?v=motion1"></script>
+  <script defer src="js/catalog.js"></script>
+  <script defer src="js/references.js?v=topics1"></script>
 </head>
 <body>
 <main class="bibliography">
   <header><a class="back" href="index.html">← 返回首頁</a></header>
   <h1>參考資料</h1>
   <div class="sources">
-    <nav aria-label="依頁面查閱">
-      <a href="#index">首頁</a>
-      <a href="#intro">ICP-MS 能做什麼？</a>
-      <a href="#mz">質荷比</a>
-      <a href="#nebulizer">同心式霧化器</a>
-      <a href="#bernoulli">白努利定理</a>
-      <a href="#sample-introduction">樣品導入方式</a>
-      <a href="#spray-chamber">霧化室</a>
-      <a href="#spray-efficiency">霧滴篩選與傳送效率</a>
-      <a href="#plasma">感應耦合電漿</a>
-      <a href="#plasma-conditions">電漿分區與操作條件</a>
-      <a href="#ionization">游離能與二價離子</a>
-      <a href="#interface">介面錐</a>
-      <a href="#ion-lens">離子透鏡</a>
-      <a href="#quadrupole">四極柱質量分析器</a>
-      <a href="#mass-scan">質量掃描與解析度</a>
-      <a href="#cell">反應／碰撞室</a>
-      <a href="#msms">串聯質譜</a>
-      <a href="#tof">飛行時間式質量分析器</a>
-      <a href="#sector">扇形磁場質量分析器</a>
-      <a href="#detector">偵測器</a>
-      <a href="#signal">偵測模式與無感時間</a>
-      <a href="#mcp">微通道板偵測器</a>
-      <a href="#dwell">停留時間</a>
-      <a href="#calibration">從訊號到濃度</a>
-      <a href="#detection-limit">偵測極限</a>
-      <a href="#periodic-table">元素週期表</a>
-      <a href="#isotopes">同位素與天然豐度</a>
-      <a href="#ionization-energy">游離能表</a>
-      <a href="#interference">質譜干擾查詢</a>
-      <a href="#overlap">質譜干擾判讀</a>
-      <a href="#general">共用書目與用語</a>
-    </nav>
+    <nav aria-label="依頁面查閱"></nav>
     <div class="source-detail" aria-live="polite">
       <div data-page="index" hidden>
         <h2><a href="index.html">首頁 →</a></h2>
@@ -171,9 +140,13 @@
         <ul>
           <li>Taylor（2001），頁 32–34，圖 4.3。圓筒形電極與遮光片。離子束聚焦及光子路徑為示意。</li>
           <li><a href="https://www.agilent.com/cs/library/primers/public/primer-atomic-spectroscopy-selection-5994-4048en-agilent.pdf#page=6" target="_blank" rel="noopener">Agilent，儀器構造 ↗</a></li>
-          <li>Taylor（2001），頁 32–33，空間電荷效應。Thomas（2013），頁 41–45，圖 6.2–6.5。偏轉圖只示意原理。電位高低依<a href="https://courses.physics.illinois.edu/phys102/fa2013/handouts/handout4.pdf#page=5" target="_blank" rel="noopener">伊利諾大學電位講義 ↗</a>標示相對方向。</li>
+          <li>Thomas（2013），頁 41–45，圖 6.2–6.5。偏轉圖只示意原理。電位高低依<a href="https://courses.physics.illinois.edu/phys102/fa2013/handouts/handout4.pdf#page=5" target="_blank" rel="noopener">伊利諾大學電位講義 ↗</a>標示相對方向。</li>
           <li><a href="https://documents.thermofisher.com/TFS-Assets/CMD/Specification-Sheets/PS-43318-ICP-MS-iCAP-RQ-PS43318-EN.pdf#page=5" target="_blank" rel="noopener">Thermo Scientific，iCAP RQ 規格書，頁 5 ↗</a>。<a href="https://documents.thermofisher.com/TFS-Assets/CMD/brochures/sn-44415-icp-ms-single-quadrupole-sn44415-en.pdf#page=3" target="_blank" rel="noopener">iCAP RQ SmartNotes，頁 3–4 ↗</a>，引出透鏡與 90° 偏轉原理。</li>
         </ul>
+      </div>
+      <div data-page="space-charge" hidden>
+        <h2><a href="components/space-charge.html">空間電荷效應 →</a></h2>
+        <ul><li>Taylor（2001），頁 32–33，空間電荷效應。圖中離子路徑僅示意偏離方向與相對幅度。</li></ul>
       </div>
       <div data-page="quadrupole" hidden>
         <h2><a href="components/quadrupole.html">四極柱質量分析器 →</a></h2>
@@ -230,7 +203,7 @@
       <div data-page="detector" hidden>
         <h2><a href="components/detector.html">偵測器 →</a></h2>
         <ul>
-          <li>Taylor（2001），頁 47–50，圖 4.14、4.16。連續式與分立式電子倍增器。圖 4.14 入口旁的「＋」容易誤讀，連續式圖解依頁 47 正文標出入口負高壓。分立式圖解為通用構造示意，電極數量未依特定機型繪製。</li>
+          <li>Taylor（2001），頁 47–50，圖 4.14、4.16、4.17。連續式、分立式電子倍增器與法拉第杯。Thomas（2013），頁 99–102，入射離子、二次電子及脈衝的關係。圖 4.14 入口旁的「＋」容易誤讀，連續式圖解依頁 47 正文標出入口負高壓。分立式圖解為通用構造示意，電極數量未依特定機型繪製。</li>
           <li>國家教育研究院，<a href="https://data.gov.tw/dataset/14845" target="_blank" rel="noopener">化學術語</a>。</li>
           <li><a href="https://documents.thermofisher.com/TFS-Assets/CMD/Specification-Sheets/PS-43318-ICP-MS-iCAP-RQ-PS43318-EN.pdf#page=5" target="_blank" rel="noopener">Thermo Scientific，iCAP RQ 規格書，頁 5 ↗</a>。</li>
         </ul>
@@ -238,9 +211,9 @@
       <div data-page="signal" hidden>
         <h2><a href="components/signal.html">偵測模式與無感時間 →</a></h2>
         <ul>
-          <li>Taylor（2001），頁 47–50，圖 4.14–4.17。脈衝計數、類比模式、分立式電子倍增器與法拉第杯。</li>
-          <li>Taylor（2001），頁 48 式 4.6。固定量測計數率為每秒 10⁶ 次，以書中 20–100 ns 的範圍試算。原文舉例的 1% 校正量按式 4.6 換算約對應 9.9 ns，與本頁滑桿範圍不同。脈衝時序為原理示意。</li>
-          <li>Thomas（2013），第 11 章。電子倍增器與兩種偵測模式。</li>
+          <li>Agilent，<a href="https://www.agilrom.ro/wp-content/uploads/2019/04/5991-8828EN_nanoparticle_sensivity_flyer.pdf#page=1" target="_blank" rel="noopener">Nanoparticle Analysis by ICP-MS ↗</a>，5991-8828EN，第 1 頁。0.1 ms 記到 5 次，換算為 50,000 cps。尖峰只表示次數，不代表實測時間序列。</li>
+          <li>Thomas（2013），頁 99–100、104–105。脈衝辨識、下一個離子在前一脈衝期間到達時的漏計，以及雙模式讀取。</li>
+          <li>Taylor（2001），頁 48 式 4.6。以量測值 10⁶ cps、無感時間 20–100 ns，依 n校正 = n量測 ÷ (1 − n量測 × τ) 換算，τ 用秒。20 ns 時為 1,020,408 cps。原文另述的 1% 與此範圍不符，試算採用公式。</li>
           <li><a href="https://documents.thermofisher.com/TFS-Assets/CMD/Specification-Sheets/PS-43318-ICP-MS-iCAP-RQ-PS43318-EN.pdf#page=5" target="_blank" rel="noopener">Thermo Scientific，iCAP RQ 規格書，頁 5 ↗</a>。</li>
         </ul>
       </div>
@@ -274,7 +247,7 @@
           <li>Skoog、Holler 與 Crouch，《Principles of Instrumental Analysis》第 7 版，頁 17 表 1-3、表 1-5 及式 1-10，頁 18「Detection Limit」、式 1-12、1-13 與例 1-2。以空白平均值加 k 倍標準差估算訊號門檻，再扣除空白平均值，除以檢量線斜率。此處取 k = 3。</li>
           <li>國際純化學暨應用化學聯合會，<a href="https://goldbook.iupac.org/terms/view/L03540" target="_blank" rel="noopener">Limit of detection ↗</a>、<a href="https://goldbook.iupac.org/terms/view/D01629" target="_blank" rel="noopener">Detection limit ↗</a>。偵測極限、空白與信心水準，以及檢出與定量的區別。</li>
           <li>Taylor（2001），頁 151–152，第 10.2 節與附錄 4。鎘例提供預設的標準差 3 cps 和斜率 1,400 cps/(µg/L)。本站採 3s / m 估算，原例使用 t 值。</li>
-          <li>空白圖在書中建議的 20–30 次範圍內模擬 24 次，平均設為 100 cps。常態曲線以相同峰高呈現。檢量線假設截距等於空白平均值，扣除空白後通過原點。</li>
+          <li>兩張分布圖都以扣除空白平均值後的淨訊號為橫軸。常態曲線依標準差計算，峰高固定。鎘的預設值代入 3s / m 得 0.00643 µg/L，並非原書以 t 值計算的結果。</li>
           <li>臺灣用語參考<a href="https://www.fda.gov.tw/Tc/faqContent.aspx?id=41" target="_blank" rel="noopener">食藥署，偵測極限與定量極限 ↗</a>。</li>
         </ul>
       </div>

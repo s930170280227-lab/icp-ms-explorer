@@ -4,29 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>偵測器 ｜ ICP-MS Explorer</title>
-  <link rel="stylesheet" href="../css/site.css">
-  <link rel="stylesheet" href="../css/lesson.css?v=type1">
-  <link rel="stylesheet" href="../css/motion.css">
+  <link rel="stylesheet" href="../css/site.css?v=topics1">
+  <link rel="stylesheet" href="../css/lesson.css?v=topics1">
+  <link rel="stylesheet" href="../css/motion.css?v=topics1">
   <script defer src="../js/motion.js"></script>
-  <script defer src="../js/lesson.js?v=motion1"></script>
+  <script defer src="../js/catalog.js"></script>
+  <script defer src="../js/lesson.js?v=topics1"></script>
 </head>
 <body>
-<main class="lesson module" id="detector">
+<main class="lesson module detail" id="detector">
   <header>
     <a class="back" href="../index.html">← 返回首頁</a>
     <span>質量篩選與偵測　07 / 07</span>
   </header>
   <div class="intro">
     <h1>偵測器 <span lang="en">Detector</span></h1>
-    <p>電子倍增器（electron multiplier）將通過四極柱的離子轉換成可量測的電訊號。</p>
+    <p>離子通過四極柱後，撞上電子倍增器（electron multiplier）。它會放大微弱的訊號，讓儀器能夠記錄。</p>
   </div>
   <div class="panel work">
     <div class="viewer">
       <div class="tabs" role="group" aria-label="選擇圖解">
-        <button aria-pressed="true" aria-controls="fig0 note0">連續式</button>
-        <button aria-pressed="false" aria-controls="fig4 note4">分立式</button>
+        <button aria-pressed="true" aria-controls="fig0 note0" data-topic="倍增器構造">連續式</button>
+        <button aria-pressed="false" aria-controls="fig4 note4" data-topic="倍增器構造">分立式</button>
         <button aria-pressed="false" aria-controls="fig1 note1">電子倍增</button>
-        <button aria-pressed="false" aria-controls="fig2 note2 count-control pulse-note">脈衝計數</button>
+        <button aria-pressed="false" aria-controls="fig3 note3" data-view-id="4">偵測器比較</button>
       </div>
       <div class="frame" id="fig4" hidden><svg class="figure" role="img" aria-label="離子撞擊第一級電極後，二次電子在各級電極之間加速並逐級倍增，最後到達收集極。" viewBox="0 0 640 244"><g stroke="#536b7d" fill="none" stroke-width="7"><path d="M109 160l15 15h32l15 -15"/><path d="M188 83l15 -15h32l15 15"/><path d="M267 160l15 15h32l15 -15"/><path d="M346 83l15 -15h32l15 15"/><path d="M425 160l15 15h32l15 -15"/><path d="M504 83l15 -15h32l15 15"/></g><text x="55" y="75" class="">正離子</text><path class="jet" d="M26 100Q98 100 140 170l-12-6m12 6-1-13"/><text x="295" y="26" class="">倍增電極</text><path class="lead" d="M257 32L219 65M334 32L377 65"/><rect class="metal" x="559" y="170" width="66" height="12" rx="3"/>
         <path stroke="#2864ac" d="M535 72Q537 140 566 170M537 72Q546 139 575 170M539 72Q555 138 584 170M541 72Q564 137 593 170M543 72Q573 136 602 170M545 72Q582 135 611 170M547 72Q591 134 620 170"/>
@@ -37,27 +38,37 @@
         <text x="492" y="34" class="gold">二次電子</text><path d="M461 41L391 86" class="lead"/>
         <text x="565" y="215">收集極</text><path class="lead" d="M490 211H526"/></svg></div>
       <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="二次電子的產生" viewBox="0 0 640 238"><path d="M77 54H538M77 188H538" class="lead"/><circle cx="44" cy="105" r="21" class="teal"/><text x="44" y="112" class="white">+</text><path d="M65 105L124 54M124 54L220 188M124 54L253 188M220 188L342 54M220 188L376 54M253 188L395 54M253 188L427 54M342 54L552 140M376 54L552 130M395 54L552 120M427 54L552 110" class="jet"/><circle cx="174" cy="123.79" r="5" class="blue"/><circle cx="200" cy="132.95" r="5" class="blue"/><circle cx="296" cy="104.52" r="5" class="blue"/><circle cx="321" cy="101.24" r="5" class="blue"/><circle cx="344" cy="102.13" r="5" class="blue"/><circle cx="360" cy="105.6" r="5" class="blue"/><circle cx="488" cy="113.79" r="5" class="blue"/><circle cx="494" cy="104.95" r="5" class="blue"/><circle cx="502" cy="98.98" r="5" class="blue"/><circle cx="504" cy="88.5" r="5" class="blue"/><path d="M552 67V170H585V181" class="lead"/><text x="587" y="201" >收集極</text><text x="124" y="28" >離子撞擊</text><text x="384" y="28" class="blue">二次電子</text><text x="315" y="222" >管壁展開示意</text></svg></div>
-      <div class="frame" id="fig2" hidden><svg class="figure" role="img" aria-label="每秒計數（counts per second, cps）" viewBox="0 0 640 238"><path d="M32 40V183H614" class="lead"/><path id="pulses" class="jet"/><text x="70" y="24" >訊號</text><text x="35" y="209" >0</text><text id="end" x="570" y="209"></text><text x="320" y="209" >量測時間</text></svg></div>
-      <p class="caption" id="pulse-note" hidden>無感時間內無法分辨下一個脈衝。<a href="signal.html?view=2&amp;from=3">查看計數率校正公式 →</a></p>
+      <div class="frame" id="fig3" hidden><table><tr><th scope="col">偵測器</th><th scope="col">訊號產生方式</th></tr><tr><th scope="row">連續式電子倍增器</th><td>電子沿連續管壁多次撞擊</td></tr><tr><th scope="row">分立式電子倍增器</th><td>電子依序撞擊各級電極</td></tr><tr><th scope="row">法拉第杯</th><td>收集離子並量測電流</td></tr></table></div>
     </div>
     <div class="discussion">
       <div aria-live="polite" aria-atomic="true">
-        <div id="note4" hidden><h2>分立式電子倍增器</h2><p>iCAP RQ 使用分立式電子倍增器（discrete dynode electron multiplier）。每一級電極都有不同的電位，電子在電場中加速，撞擊下一級電極時釋放更多二次電子。</p><p>訊號較弱時逐一計數脈衝，訊號較強時可利用類比電流量測。</p></div>
-        <div id="note0"><h2>連續式電子倍增器 <span lang="en">Continuous dynode electron multiplier</span></h2><p>入口施加負高壓，吸引正離子進入彎管。正離子撞擊內壁，釋出二次電子（secondary electrons）。</p><p>沿管壁往收集端，電位逐漸升高。電子在電場中加速，反覆撞擊內壁，產生更多電子，最後到達收集極。</p></div>
-        <div id="note1" hidden><h2>二次電子的產生</h2><p>電子在電場中加速，撞擊另一側管壁，再釋出更多二次電子。經過多次撞擊，電子數目逐次增加，最後由收集極收集。</p></div>
-        <div id="note2" hidden><h2>每秒計數 <span lang="en">Counts per second, cps</span></h2><p>脈衝計數（pulse counting）時，將脈衝數除以秒數，即為每秒計數。此例假設每個脈衝都可分辨。<output id="rate" class="calc"></output></p></div>
+        <div id="note0"><h2>沿著彎管放大訊號</h2>
+          <p>正離子從左邊的負高壓入口進入，撞上管壁，打出幾個電子。這些電子稱為<b>二次電子</b>（secondary electrons）。</p>
+          <p>電子受電場加速，反覆撞擊同一段連續管壁，數量越來越多，最後到達右側的收集極。</p>
+          <p class="term" lang="en">Continuous dynode electron multiplier</p>
+        </div>
+        <div id="note4" hidden><h2>沿著一級級電極放大訊號</h2>
+          <p>先看左邊的綠線。正離子撞上第一級電極，打出電子。沿著藍線往右看，電子在電場中加速，每撞到下一級電極，就會打出更多電子。</p>
+          <p>這些電極彼此分開，所以稱為<b>分立式</b>。iCAP RQ 採用這種設計。</p>
+          <p class="term" lang="en">Discrete dynode electron multiplier</p>
+        </div>
+        <div id="note1" hidden><h2>一顆離子會算好幾次嗎？</h2>
+          <p>圖中只有左邊的一顆正離子入射。它撞出電子，電子再撞出更多電子。這些電子幾乎同時抵達收集極，形成一次短暫的電流變化，稱為<b>脈衝</b>（pulse）。</p>
+          <p>在脈衝計數模式下，這一群電子只產生<b>一次計數</b>。放大的是電訊號，離子數量沒有增加。</p>
+        </div>
+        <div id="note3" hidden><h2>需要先放大訊號嗎？</h2>
+          <p>離子很少時，直接收集到的電流很微弱。連續式與分立式電子倍增器都會先放大訊號，差別在於電子撞擊的是管壁或一級級電極。</p>
+          <p>離子束夠強時，法拉第杯（Faraday cup）可以直接收集離子、量測電流。</p>
+        </div>
       </div>
-      <div id="count-control" hidden class="counter"><label for="events">脈衝數</label><input id="events" type="range" min="0" max="20" value="8"><output id="events-value" for="events"></output><label for="duration">時間</label><input id="duration" type="range" min="100" max="1000" step="100" value="200"><output id="time-value" for="duration"></output></div>
     </div>
   </div>
   <footer>
     <a rel="prev" href="quadrupole.html">← 四極柱</a>
     <nav class="topics" aria-label="延伸閱讀">
-      <a class="more-topic" href="signal.html">偵測模式與無感時間</a>
       <a class="more-topic" href="mcp.html">微通道板偵測器</a>
-      <a class="more-topic" href="dwell.html">停留時間</a>
+      <a class="more-topic" href="signal.html">偵測模式與無感時間</a>
       <a class="more-topic" href="calibration.html">從訊號到濃度</a>
-      <a class="more-topic" data-origin="detector" href="detection-limit.html?origin=detector">偵測極限</a>
     </nav>
     <a href="../references.html#detector">參考資料</a>
   </footer>

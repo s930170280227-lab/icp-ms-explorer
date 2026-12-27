@@ -4,39 +4,109 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>偵測模式與無感時間 ｜ ICP-MS Explorer</title>
-  <link rel="stylesheet" href="../css/site.css">
-  <link rel="stylesheet" href="../css/lesson.css?v=type1">
-  <link rel="stylesheet" href="../css/motion.css">
+  <link rel="stylesheet" href="../css/site.css?v=topics1">
+  <link rel="stylesheet" href="../css/lesson.css?v=topics1">
+  <link rel="stylesheet" href="../css/motion.css?v=topics1">
   <script defer src="../js/motion.js"></script>
-  <script defer src="../js/lesson.js?v=motion1"></script>
+  <script defer src="../js/catalog.js"></script>
+  <script defer src="../js/lesson.js?v=topics1"></script>
 </head>
 <body>
 <main class="lesson module detail" id="signal">
   <header><a class="back return" href="detector.html">← 返回偵測器</a><a href="../index.html">首頁</a></header>
-  <div class="intro"><h1>偵測模式與無感時間 <span lang="en">Detection modes and dead time</span></h1>
-    <p><b>脈衝計數（pulse counting）</b>記錄單位時間內的脈衝數，<b>類比模式（analog mode）</b>量測平均電流。</p>
-    <p><b>無感時間</b>是記錄一個脈衝後，偵測系統無法分辨下一個脈衝的時間。</p></div>
+  <div class="intro">
+    <h1>偵測模式與無感時間 <span lang="en">Detection modes and dead time</span></h1>
+    <p>脈衝計數（pulse counting）逐一記錄訊號。訊號太密時，無感時間會造成漏計，可改用類比模式量測平均電流。</p>
+  </div>
   <div class="panel work">
     <div class="viewer">
       <div class="tabs" role="group" aria-label="偵測模式與無感時間">
-        <button aria-pressed="true" aria-controls="fig0 note0">偵測模式</button>
+        <button aria-pressed="true" data-topic="偵測模式" aria-controls="fig0 note0">脈衝計數</button>
         <button aria-pressed="false" aria-controls="fig1 note1">無感時間</button>
         <button aria-pressed="false" aria-controls="fig2 note2">計數率校正</button>
-        <button aria-pressed="false" aria-controls="fig3 note3">偵測器比較</button>
+        <button aria-pressed="false" data-topic="偵測模式" data-view-id="4" aria-controls="fig4 note4">類比模式</button>
       </div>
-      <div class="frame" id="fig0"><table><tr><th scope="col">模式</th><th scope="col">量測項目</th><th scope="col">適用情形</th></tr><tr><th scope="row">脈衝計數</th><td>單位時間內的脈衝數</td><td>較弱的離子訊號</td></tr><tr><th scope="row">類比模式</th><td>收集極的平均電流</td><td>較強的離子訊號</td></tr></table></div>
-      <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="第二個離子在第一個脈衝的無感時間內到達，三個入射事件只記錄成兩個脈衝。" viewBox="0 0 640 244"><rect x="181" y="43" width="138" height="159" fill="#ffedd4" rx="6"/><text x="250" y="30" class="gold">無感時間</text><text x="81" y="85" class="">離子到達</text><text x="81" y="182" class="">記錄脈衝</text><path class="lead" d="M140 100H596M140 196H596"/><path class="ray" d="M181 99V59M527 99V59"/><path class="lost" d="M246 99V59"/><path class="jet" d="M140 196H181V144H212V196H527V144H558V196H596"/><text x="409" y="85" class="">3 個離子</text><text x="409" y="181" class="">2 個脈衝</text><text x="534" y="228" class="">時間 →</text></svg></div>
-      <div class="frame" id="fig2" hidden><div class="rate-demo"><div class="equation">n<sub>校正</sub> = n<sub>量測</sub> / (1 − n<sub>量測</sub> τ)</div><label for="ns">無感時間 τ　<output id="tau" for="ns">20 ns</output></label><input id="ns" type="range" min="20" max="100" step="5" value="20"><p>量測計數率　1,000,000&nbsp;cps</p><b>校正計數率　<output id="corrected"></output></b></div></div>
-      <div class="frame" id="fig3" hidden><table><tr><th scope="col">偵測器</th><th scope="col">訊號產生方式</th></tr><tr><th scope="row">連續式電子倍增器</th><td>電子沿連續管壁多次撞擊</td></tr><tr><th scope="row">分立式電子倍增器</th><td>電子依序撞擊各級電極</td></tr><tr><th scope="row">法拉第杯</th><td>收集離子並量測電流</td></tr></table></div>
+      <div class="frame" id="fig0">
+        <svg class="figure" role="img" aria-label="每個向上的尖峰代表一次計數" viewBox="0 0 640 212">
+          <path class="lead" d="M32 42V163H614"/>
+          <path id="pulses" class="jet"/>
+          <text x="70" y="28">訊號</text><text x="35" y="195">0</text>
+          <text id="end" x="566" y="195"></text><text x="320" y="195">量測時間</text>
+        </svg>
+      </div>
+      <div class="frame" id="fig4" hidden>
+        <table>
+          <tr><th scope="col">模式</th><th scope="col">量什麼？</th><th scope="col">何時使用？</th></tr>
+          <tr><th scope="row">脈衝計數</th><td>每秒的脈衝數</td><td>脈衝分得開</td></tr>
+          <tr><th scope="row">類比模式</th><td>收集極的平均電流</td><td>脈衝太密集</td></tr>
+        </table>
+      </div>
+      <div class="frame" id="fig1" hidden>
+        <svg class="figure" id="arrival-chart" role="img" aria-label="第二個離子在恢復前到達，只有第一個脈衝被記錄" viewBox="0 0 640 246">
+          <text x="79" y="87">離子到達</text><text x="79" y="183">記錄脈衝</text>
+          <rect x="186" y="43" width="192" height="166" rx="6" fill="#ffead0"/>
+          <text class="gold" x="282" y="28">無感時間</text>
+          <path d="M378 44V210" stroke="#cb8b3b" stroke-dasharray="5 4"/>
+          <text x="378" y="237" class="gold">恢復</text>
+          <path class="lead" d="M140 106H603M140 201H603l-11-6m11 6-11 6"/>
+          <text x="573" y="235">時間</text>
+          <path class="ray" d="M186 105V61"/>
+          <path class="jet" d="M140 201H186V148H216V201H595"/>
+          <g id="arrival-two" transform="translate(291 0)">
+            <path id="incoming" class="lost" d="M0 105V61"/>
+            <path id="registered" class="jet" d="M0 201V148H30V201" hidden/>
+            <path id="missed" d="M-9 164l18 18m0-18-18 18" stroke="#ac5108" stroke-width="4"/>
+            <text x="65" y="89" class="small">第二個</text>
+          </g>
+        </svg>
+      </div>
+      <div class="frame" id="fig2" hidden>
+        <div class="rate-demo">
+          <div class="equation">校正計數率 ＝ 量測計數率 ÷ 可計數時間比例</div>
+          <label for="ns">無感時間 τ　<output id="tau" for="ns">20 ns</output></label>
+          <input id="ns" type="range" min="20" max="100" step="5" value="20">
+          <p>量測計數率　1,000,000 cps</p>
+          <p>每秒可計數的時間　<output id="available" for="ns"></output></p>
+          <b>校正計數率　<output id="corrected" for="ns"></output></b>
+        </div>
+      </div>
     </div>
-    <div class="discussion" aria-live="polite">
-      <div id="note0"><h2>訊號太強時如何量測？</h2><p>離子接連到達時，部分脈衝落在無感時間內，造成漏計。訊號較強時可改用類比模式，直接量測平均電流。</p><p>以 iCAP RQ 為例，兩種模式共用一個分立式電子倍增器，最短停留時間都是 100 µs。</p></div>
-      <div id="note1" hidden><h2>為什麼會漏計脈衝？</h2><p>第二個離子在第一個脈衝的無感時間內到達，第三個離子到達時系統已恢復。</p><p>三個離子只記錄到兩個脈衝。計數率越高，漏計的比例通常越大。</p></div>
-      <div id="note2" hidden><h2>無感時間與計數率</h2><p>以非延長型無感時間模型為例，τ 用秒表示，計數率以每秒計數（counts per second,&nbsp;cps）表示。1 奈秒（nanosecond, ns）等於 10⁻⁹ 秒。</p><p>在相同的計數率下，無感時間越長，漏計的脈衝越多。實際校正須使用該偵測系統的模型與無感時間。</p></div>
-      <div id="note3" hidden><h2>電子倍增與直接收集</h2><p>電子倍增器利用二次電子逐級放大訊號。連續式以管壁作為倍增表面，分立式電子倍增器（discrete dynode electron multiplier）則由多級電極組成。</p><p>法拉第杯（Faraday cup）直接收集離子，適合量測較強的離子束。</p></div>
+    <div class="discussion">
+      <div id="note0">
+        <h2>一秒能記到幾次？</h2>
+        <p>每個尖峰代表一次計數。先把量測時間從毫秒換成秒，再用脈衝數除以秒數，就能算出每秒計數（cps）。</p>
+        <div id="count-control" class="counter">
+          <label for="events">脈衝數</label><input id="events" type="range" min="0" max="50" value="5"><output id="events-value" for="events"></output>
+          <label for="duration">量測時間</label><input type="number" id="duration" value="0.1" min="0.000001" step="any" inputmode="decimal"><span>毫秒</span>
+        </div>
+        <output id="rate" class="calc" for="events duration"></output>
+        <p class="term">1 秒 = 1,000 毫秒。cps 是 counts per second 的縮寫。</p>
+      </div>
+      <div id="note4" hidden>
+        <h2>脈衝太密，還能量嗎？</h2>
+        <p>可以。離子接連到達時，脈衝可能重疊，很難逐一分辨。<b>類比模式</b>（analog mode）直接量測這段時間內的平均電流。</p>
+        <p>iCAP RQ 的兩種模式共用同一個分立式電子倍增器，最短停留時間都是 100 µs。</p>
+      </div>
+      <div id="note1" hidden>
+        <h2 id="count-title">為什麼會漏計？</h2>
+        <p>上排是離子到達的時刻，下排是儀器的紀錄。第一個脈衝產生後，系統有一小段時間無法分辨下一個脈衝，稱為<b>無感時間</b>（dead time）。</p>
+        <fieldset class="arrival-choice">
+          <legend>第二個離子何時到達？</legend>
+          <label><input type="radio" name="arrival" value="early" checked> 恢復前</label>
+          <label><input type="radio" name="arrival" value="late"> 恢復後</label>
+        </fieldset>
+        <p id="outcome" aria-live="polite">第二個離子落在橘色區段內，儀器只記到第一個脈衝。</p>
+      </div>
+      <div id="note2" hidden>
+        <h2>漏掉的次數怎麼估算？</h2>
+        <p>假設一秒記到 100 萬次，每次需要 <b id="wait-ns"></b> 恢復。加起來，這一秒有 <b id="busy"></b> 的時間無法計數。</p>
+        <p>把記到的次數除以剩下的秒數，就能估算實際計數率。恢復時間越長，漏計越多，校正值也越高。</p>
+        <p class="term">1 ns 是十億分之一秒。這裡用非延長型模型，漏計不會重啟無感時間。</p>
+      </div>
     </div>
   </div>
   <footer>
+    <nav class="topics" aria-label="延伸閱讀"><a class="more-topic" href="dwell.html">停留時間</a></nav>
     <a href="../references.html#signal">參考資料</a>
   </footer>
 </main>

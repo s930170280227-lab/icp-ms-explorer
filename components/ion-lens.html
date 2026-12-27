@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>離子透鏡 ｜ ICP-MS Explorer</title>
-  <link rel="stylesheet" href="../css/site.css">
-  <link rel="stylesheet" href="../css/lesson.css?v=type1">
-  <link rel="stylesheet" href="../css/motion.css">
+  <link rel="stylesheet" href="../css/site.css?v=topics1">
+  <link rel="stylesheet" href="../css/lesson.css?v=topics1">
+  <link rel="stylesheet" href="../css/motion.css?v=topics1">
   <script defer src="../js/motion.js"></script>
-  <script defer src="../js/lesson.js?v=motion1"></script>
+  <script defer src="../js/catalog.js"></script>
+  <script defer src="../js/lesson.js?v=topics1"></script>
 </head>
 <body>
 <main class="lesson module" id="ion-lens">
@@ -23,11 +24,10 @@
   <div class="panel work">
     <div class="viewer">
       <div class="tabs" role="group" aria-label="選擇圖解">
-        <button aria-pressed="true" aria-controls="fig0 note0">構造</button>
+        <button aria-pressed="true" aria-controls="fig0 note0">電極構造</button>
         <button aria-pressed="false" aria-controls="fig1 note1">聚焦與遮光</button>
-        <button aria-pressed="false" aria-controls="fig3 note3">離軸式</button>
-        <button aria-pressed="false" aria-controls="fig4 note4">90° 偏轉</button>
-        <button aria-pressed="false" aria-controls="fig5 note5">空間電荷</button>
+        <button aria-pressed="false" aria-controls="fig3 note3" data-topic="離子偏轉" data-view-id="3">離軸式</button>
+        <button aria-pressed="false" aria-controls="fig4 note4" data-topic="離子偏轉" data-view-id="4">90° 偏轉</button>
       </div>
       <div class="frame" id="fig0"><svg class="figure" role="img" aria-label="圓筒形電極" viewBox="0 0 640 244"><image href="../assets/ion-lens.png" x="104" y="-35" width="430" height="307.14285714285717"/><text x="215" y="44" >遮光片</text><text x="343" y="39" >圓筒形電極</text><path d="M343 45V66" class="lead"/><text x="564" y="97" >出口</text><path d="M536 95L493 117" class="lead"/><text x="74" y="99" >離子束</text><path d="M34 117H127l-10-7m10 7-10 7" class="jet"/></svg></div>
       <div class="frame" id="fig1" hidden>
@@ -78,7 +78,6 @@
           <g fill="#07756e"><circle cx="101" cy="170" r="5"/><circle cx="211" cy="170" r="5"/><circle cx="303" cy="170" r="5"/><circle cx="376" cy="102" r="5"/><circle cx="376" cy="44" r="5"/></g>
         </svg>
       </div>
-      <div class="frame" id="fig5" hidden><svg class="figure" role="img" aria-label="同為正電荷的離子彼此排斥，速度相近時質量較小的離子偏離軸線較多。" viewBox="0 0 640 244"><path class="axis" d="M32 121H290"/><path class="ray" d="M36 121H165Q352 121 561 42l-14-1m14 1-8 11M165 121Q352 121 561 200l-14 1m14-1-8-11"/><path class="jet" d="M36 121H165Q365 121 562 89l-13-4m13 4-12 8M165 121Q365 121 562 153l-13 4m13-4-12-8"/><text x="91" y="92" class="">正離子束</text><text x="445" y="33" class="blue">較輕的離子</text><text x="543" y="128" class="teal">較重的離子</text></svg></div>
     </div>
     <div class="discussion">
       <div aria-live="polite" aria-atomic="true">
@@ -92,7 +91,6 @@
           <p>正離子通過引出透鏡（extraction lens）後，受電場作用，朝電位較低的一側偏轉 90°，進入四極柱。</p>
           <p>光子與中性粒子沿原方向直行，穿過電極間的開口。</p>
         </div>
-        <div id="note5" hidden><h2>空間電荷效應</h2><p>基質濃度高時，離子束中的正離子密度可能增加。正離子互相排斥，使離子束發散，這稱為空間電荷效應（space charge effect）。</p><p>在速度和電荷相近時，較輕的離子較容易偏離軸線，使量到的訊號減弱。不同質量的離子可能需要不同的聚焦電位。</p></div>
         <div id="note0"><h2>圓筒形電極 <span lang="en">Cylindrical electrodes</span></h2><p>離子束通過電極中央的空間，電極周圍的電場會改變離子的運動方向。</p></div>
         <div id="note1" hidden>
           <h2>正離子與光子的路徑</h2>
@@ -104,6 +102,7 @@
   </div>
   <footer>
     <a rel="prev" href="interface.html">← 介面錐</a><a rel="next" href="quadrupole.html">四極柱 →</a>
+    <nav class="topics" aria-label="延伸閱讀"><a class="more-topic" href="space-charge.html">空間電荷效應</a></nav>
     <a href="../references.html#ion-lens">參考資料</a>
   </footer>
 </main>
