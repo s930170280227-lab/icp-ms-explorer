@@ -24,6 +24,7 @@
         <button aria-pressed="true" aria-controls="note0" data-ion="⁵⁸Ni⁺" data-interferent="⁵⁸Fe⁺" data-mass="58" data-query="58Ni">同重素</button>
         <button aria-pressed="false" aria-controls="note1" data-ion="⁷⁵As⁺" data-interferent="⁴⁰Ar³⁵Cl⁺" data-mass="75" data-query="75As">氬氯離子</button>
         <button aria-pressed="false" aria-controls="note2" data-ion="⁵⁶Fe⁺" data-interferent="⁴⁰Ar¹⁶O⁺" data-mass="56" data-query="56Fe">氬氧離子</button>
+        <button aria-pressed="false" aria-controls="note3" data-ion="⁷⁵As⁺" data-interferent="¹⁵⁰Nd²⁺" data-mass="75" data-query="75As">二價離子</button>
       </div>
       <div class="frame">
         <svg class="figure" role="img" id="peaks" viewBox="0 0 640 244" aria-label="待測離子和干擾離子的訊號在同一質荷比相加">
@@ -59,6 +60,7 @@
         <div id="note0"><h2>同重素干擾</h2><p>⁵⁸Ni 和 ⁵⁸Fe 是不同元素的同重素。若把 m/z 58 的訊號全歸給鎳，樣品中的 ⁵⁸Fe⁺ 就會使鎳的測值偏高。</p></div>
         <div id="note1" hidden><h2>多原子離子干擾</h2><p>氬和氯形成的 ⁴⁰Ar³⁵Cl⁺ 也會在 m/z 75 產生訊號，可能使砷的測值偏高。</p></div>
         <div id="note2" hidden><h2>多原子離子干擾</h2><p>⁴⁰Ar¹⁶O⁺ 會干擾 ⁵⁶Fe⁺ 的量測。若改測其他鐵同位素，須一併考量天然豐度與可能的干擾。</p></div>
+        <div id="note3" hidden><h2>二價離子干擾</h2><p>¹⁵⁰Nd²⁺ 帶兩個正電荷，150 ÷ 2 = 75。它與 ⁷⁵As⁺ 的訊號重疊，可能使砷的測值偏高。¹⁵⁰Sm²⁺ 也會造成相同問題。</p><p>氦氣碰撞能減少氬氯離子干擾，卻未必能消除釹、釤的二價離子干擾。</p></div>
       </div>
       <a id="example" href="interference.html?q=58Ni">查詢 ⁵⁸Ni⁺ 的干擾</a>
     </div>

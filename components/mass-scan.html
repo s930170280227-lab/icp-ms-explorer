@@ -22,6 +22,7 @@
         <button aria-pressed="false" aria-controls="fig2 note2">解析度</button>
         <button aria-pressed="false" aria-controls="fig3 note3">低解析度</button>
         <button aria-pressed="false" aria-controls="fig4 note4">高解析度</button>
+        <button aria-pressed="false" aria-controls="fig5 note5">豐度靈敏度</button>
       </div>
       <div class="frame" id="fig0"><table><tr><th scope="col">量測方式</th><th scope="col">量測位置</th><th scope="col">常見用途</th></tr><tr><th scope="row">單離子監測</th><td>固定一個 m/z</td><td>追蹤特定離子</td></tr><tr><th scope="row">掃描</th><td>依序掃過質量範圍</td><td>觀察質譜圖</td></tr><tr><th scope="row">跳峰</th><td>依序切換指定的 m/z</td><td>多元素定量、同位素比值</td></tr></table></div>
       <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="鉈和鉛的質譜示意，203 與 205 以鉈為主，206、207、208 為鉛，204 標為鉛。" viewBox="0 0 640 244"><path class="lead" d="M63 27V188H613"/><text x="334" y="237" class="">m/z</text><text transform="translate(21 108) rotate(-90)" class="small">離子訊號</text><path class="ray" d="M70 188C95 188 88 121 112 121S132 188 154 188"/><text x="112" y="111" class="">Tl</text><text x="112" y="209" class="small">203</text><path class="jet" d="M160 188C185 188 178 181 202 181S222 188 244 188"/><text x="202" y="171" class="">Pb</text><text x="202" y="209" class="small">204</text><path class="ray" d="M250 188C275 188 268 45 292 45S312 188 334 188"/><text x="292" y="35" class="">Tl</text><text x="292" y="209" class="small">205</text><path class="jet" d="M340 188C365 188 358 132 382 132S402 188 424 188"/><text x="382" y="122" class="">Pb</text><text x="382" y="209" class="small">206</text><path class="jet" d="M430 188C455 188 448 139 472 139S492 188 514 188"/><text x="472" y="129" class="">Pb</text><text x="472" y="209" class="small">207</text><path class="jet" d="M520 188C545 188 538 82 562 82S582 188 604 188"/><text x="562" y="72" class="">Pb</text><text x="562" y="209" class="small">208</text></svg></div>
@@ -63,11 +64,26 @@
           <text transform="translate(38 108) rotate(-90)" class="small">離子訊號</text>
           <text x="601" y="221">m/z</text>
           <path class="axis" d="M206 160V190M470 160V190"/>
-          <text x="206" y="221">55.935</text><text x="470" y="221">55.957</text>
+          <text x="206" y="221">55.93439</text><text x="470" y="221">55.95675</text>
           <path class="jet" d="M108 187H143C188 187 174 156 206 156S224 187 269 187H340"/>
           <text x="206" y="132" class="chem teal">⁵⁶Fe⁺</text>
           <path stroke="#ae5a11" stroke-width="3" d="M340 187H375C454 187 430 76 470 76S486 187 565 187H576"/>
           <text x="470" y="53" class="chem gold">⁴⁰Ar¹⁶O⁺</text>
+        </svg>
+      </div>
+      <div class="frame" id="fig5" hidden>
+        <svg class="figure" viewBox="0 0 640 244" role="img" aria-label="質荷比 238 的鈾主峰，左側峰尾延伸到 237。為便於觀察，峰尾高度已誇大。">
+          <path class="lead" d="M64 24V190H605"/>
+          <text transform="translate(28 108) rotate(-90)" class="small">離子訊號</text>
+          <path fill="#d1eeeb" stroke="#087d79" stroke-width="3" d="M72 189Q170 189 215 176C336 141 320 26 362 26S387 184 580 189"/>
+          <path class="axis" d="M362 27V190M509 166V190"/>
+          <path class="lost" d="M215 163V190"/>
+          <circle cx="215" cy="176" r="5" fill="#ae5716"/>
+          <text x="423" y="37" class="teal">²³⁸U⁺</text>
+          <text x="190" y="101" class="gold">峰尾訊號</text>
+          <text x="190" y="129" class="small">（放大示意）</text>
+          <path class="lead" d="M197 137L215 159"/>
+          <text x="215" y="218">237</text><text x="362" y="218">238</text><text x="509" y="218">239</text><text x="587" y="218">m/z</text>
         </svg>
       </div>
     </div>
@@ -76,11 +92,16 @@
       <div id="note1" hidden><h2>讀取鉈與鉛的質譜</h2><p>質譜圖（mass spectrum）的橫軸是質荷比，縱軸是離子訊號。鉈的兩個峰在 m/z 203 和 205，鉛的峰分布在 204、206、207 和 208。</p><p>m/z 204 也可能有 ²⁰⁴Hg⁺，須另行判斷。</p></div>
       <div id="note2" hidden>
         <h2>10% 峰谷法 <span lang="en">10% valley definition</span></h2>
-        <p>圖中兩個峰等高。以基線為零，谷底高度正好是峰高的 <b>10%</b>。此時兩個峰頂的間距為 <b>Δm&nbsp;=&nbsp;m₂&nbsp;−&nbsp;m₁</b>。</p>
-        <p>以一價離子為例，解析力（resolving power）為 <b>R&nbsp;=&nbsp;m&nbsp;/&nbsp;Δm</b>，其中 m 是兩峰的平均質量。當 m 相同時，能分辨的質量差愈小，解析力愈高。</p>
+        <p>等高峰間的谷底為峰高的 <b>10%</b>。兩峰高度接近時，以較低峰的 10% 為準。峰頂間距為 <b>Δm&nbsp;=&nbsp;m₂&nbsp;−&nbsp;m₁</b>。</p>
+        <p>以一價離子為例，解析力（resolving power）為 <b>R&nbsp;=&nbsp;m&nbsp;/&nbsp;Δm</b>，其中 m 是兩峰的平均質量。比較解析力時，須註明 m/z 和測量方法。</p>
       </div>
-      <div id="note3" hidden><h2>低解析度 <span lang="en">Low resolution</span></h2><p>一般四極柱能分開 m/z 55、56 和 57 的峰。⁵⁶Fe⁺ 和 ⁴⁰Ar¹⁶O⁺ 卻都落在 56 附近，兩者只相差約 0.022。</p><p>兩種離子的訊號重疊成一個峰，無法從峰高判斷有多少訊號來自鐵。</p></div>
-      <div id="note4" hidden><h2>高解析度 <span lang="en">High resolution</span></h2><p>以雙聚焦扇形磁場質譜儀量測 m/z 56 附近的訊號，可分開這兩個峰。左邊是 ⁵⁶Fe⁺，右邊是 ⁴⁰Ar¹⁶O⁺。量測左邊的峰，就能避開氬氧離子的干擾。</p><p>所需的解析力約為 56 ÷ 0.022 ≈ 2,550。縮小狹縫能提高解析度，通過的離子也會減少。</p></div>
+      <div id="note3" hidden><h2>低解析度 <span lang="en">Low resolution</span></h2><p>一般四極柱能分開 m/z 55、56 和 57 的峰。⁵⁶Fe⁺ 和 ⁴⁰Ar¹⁶O⁺ 卻都落在 56 附近，兩者的 m/z 只相差約 0.02236。</p><p>兩種離子的訊號重疊成一個峰，無法從峰高判斷有多少訊號來自鐵。</p></div>
+      <div id="note4" hidden><h2>高解析度 <span lang="en">High resolution</span></h2><p>雙聚焦扇形磁場質譜儀可分開左側的 ⁵⁶Fe⁺ 與右側的 ⁴⁰Ar¹⁶O⁺。兩者各少一個電子，計算質量差時，電子質量相互抵銷。</p><p>由峰距估算，解析力約為 55.95 ÷ 0.02236 ≈ <b>2,500</b>。縮小狹縫能提高解析度，但通過的離子也會減少。</p></div>
+      <div id="note5" hidden>
+        <h2>豐度靈敏度 <span lang="en">Abundance sensitivity</span></h2>
+        <p>強峰的峰尾可能蓋過相鄰的弱峰。以 ²³⁸U⁺ 為例，量測 m/z 237 時，也可能量到鈾的峰尾。</p>
+        <p>iCAP RQ 規格用左側峰尾訊號除以主峰訊號，比值小於 0.5 ppm。這個比值愈小，峰尾影響愈小。部分教材採倒數，閱讀時須確認分子與分母。</p>
+      </div>
     </div>
   </div>
   <footer><a href="../references.html#mass-scan">參考資料</a></footer>

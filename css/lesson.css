@@ -40,6 +40,7 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 .figure .lost {stroke:#ba6716;stroke-dasharray:6 6;stroke-width:3;fill:none}
 .figure .axis {stroke:#99b9c6;stroke-dasharray:4 7}
 .caption:empty {display:none}
+#pulse-note a {color:var(--dark);text-decoration:underline;text-underline-offset:3px}
 .caption {font-size:14px;text-align:center;line-height:1.4}
 .discussion {display:flex;flex-direction:column;justify-content:center;gap:14px;border-left:1px solid var(--edge);background:#f5fbfa;padding:clamp(16px,2vw,28px)}
 .discussion p {margin-top:8px;line-height:1.75}

@@ -124,7 +124,7 @@ function candidateList(formulas) {
 function coverHeight() {
   const w=document.documentElement.clientWidth;
   const sizes=[[941,474],[1024,489],[1080,502],[1120,515],[1440,635],[1500,656],[1536,666],[1600,679],[1700,683]];
-  if(w<941)return 474;
+  if(w<941)return 900;
   for(let i=1;i<sizes.length;i++){
     const [x,y]=sizes[i-1], [next,height]=sizes[i];
     if(w<=next)return y+(height-y)*(w-x)/(next-x);
@@ -168,6 +168,8 @@ function results(e,m,initialPage=0,restore=false,focus='') {
     if(['75','75As','As'].includes(activeKey))guide.set('view',1);
     if(['56','56Fe','Fe'].includes(activeKey))guide.set('view',2);
     $('guide').search=guide;
+    guide.set('view',3);
+    $('double-guide').search=guide;
     $('summary').textContent=(activeKey==='all'?'全部':activeKey)+'，第 '+(page+1)+' 頁，共 '+sheets.length+' 頁';
     body.innerHTML=sheets[page].map(r=>r.html).join('');
     $('position').value=page;

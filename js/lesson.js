@@ -85,10 +85,6 @@ function choose(index) {
     state.set('previous',index);
     related.search=state;
   }
-  if(document.getElementById('count-control')){
-    const pulses=options[index].getAttribute('aria-controls').includes('count-control');
-    document.querySelector('.caption').textContent=pulses?'無感時間（dead time）內，偵測器無法分辨下一個脈衝。':'';
-  }
   for(const link of document.querySelectorAll('.mz-link, .topics a[href*="mz.html"]')){
     const params=new URLSearchParams(location.search);
     params.delete('view');

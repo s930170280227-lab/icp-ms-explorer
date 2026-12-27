@@ -87,8 +87,8 @@
     <div class="discussion" aria-live="polite">
       <div id="note0"><h2>外標法 <span lang="en">External standard calibration</span></h2><p>將標準溶液與樣品分開配製。量測各標準溶液的訊號，以濃度 x 為橫軸、訊號 y 為縱軸，建立檢量線（calibration curve）。</p><p>若檢量線為 y = mx + b，從樣品訊號扣除截距 b，再除以斜率 m，即得濃度。圖中每秒約 400 次計數對應約 0.4 µg/L。</p></div>
       <div id="note1" hidden><h2>內標法 <span lang="en">Internal standard method</span></h2><p>使空白、標準溶液和樣品中的內標準濃度相同。待測元素和內標準的訊號若按相同比例變化，比值就不變。</p><p>以火焰光譜法測鈉為例，鋰是內標準。鈉、鋰訊號比為 4.4 ÷ 95 ≈ 0.0463，對應的鈉濃度約為 3.55 ppm。</p></div>
-      <div id="addition-note" hidden><h2>標準添加法 <span lang="en">Standard additions</span></h2><p>以比色法測鐵為例，各取 10.00 mL 水樣，分別加入 0、5、10、15、20 mL 的 11.1 ppm 鐵標準液。顯色後定容至 50.00 mL，量測吸光度。</p><p>直線外推至吸光度為零，截距為 −6.314 mL。原水樣中鐵的濃度為 11.1 × 6.314 ÷ 10.00 ≈ 7.01 ppm。</p></div>
-      <div id="isotope-note" hidden><h2>同位素稀釋法 <span lang="en">Isotope dilution</span></h2><p>在樣品中加入已知量、富含 ⁶⁵Cu 的標準品。混合均勻後，⁶⁵Cu／⁶³Cu 由約 0.45 增至 1，兩種同位素的莫耳數相等。</p><p>由混合前後的同位素比值，可算出原樣中銅的莫耳數約為添加量的 2.62 倍。再除以取樣體積，即得原樣的莫耳濃度。</p></div>
+      <div id="addition-note" hidden><h2>標準添加法 <span lang="en">Standard additions</span></h2><p>以比色法測鐵，各取 10.00 mL 水樣，分別加入 0、5、10、15、20 mL 的 11.1 ppm 鐵標準液，顯色後定容至 50.00 mL。外推至吸光度為零，得 −6.314 mL。原樣濃度為 11.1 × 6.314 ÷ 10.00 ≈ 7.01 ppm。</p><p>在線性範圍內，各份基質效應相同時可補償靈敏度變化。空白或重疊離子的額外訊號仍須另行扣除。</p></div>
+      <div id="isotope-note" hidden><h2>同位素稀釋法 <span lang="en">Isotope dilution</span></h2><p>加入已知量、富含 ⁶⁵Cu 的標準品，充分混合並達到平衡後，⁶⁵Cu／⁶³Cu 由約 0.45 增至 1。原樣中銅的莫耳數約為添加量的 2.62 倍，除以取樣體積即得莫耳濃度。</p><p>量測時須排除兩個峰的干擾，並依方法校正質量歧視（mass bias）。</p></div>
       <div id="standards-note" hidden><h2>如何選擇內標準？</h2><p>選用樣品中含量可忽略、沒有明顯質譜干擾，又能反映待測元素訊號變化的同位素。</p><p>在感應耦合電漿質譜法中，常依待測離子的質荷比範圍選用不同的內標準。</p></div>
       <div id="note2" hidden><h2>多小的訊號能與背景區分？</h2><p>每秒計數（counts per second, cps）的背景標準差愈小，或檢量線斜率愈大，計算出的檢出極限（detection limit）就愈低。</p><p>自由度為 9 時，2.262 × 3 ÷ 1,400 約為 0.00485 µg/L。不同檢測方法可能採用不同的計算規定。</p></div>
     </div>

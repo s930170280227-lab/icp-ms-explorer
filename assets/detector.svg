@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 588 420" width="588" height="420">
+  <title>連續式電子倍增器，入口為負高壓</title>
+  <desc>正離子由左側進入。二次電子反覆撞擊彎管內壁，在右下方由收集極收集。</desc>
+  <defs>
+    <linearGradient id="channel" x2="0.4" y2="1">
+      <stop stop-color="#d8e6eb"/><stop offset=".4" stop-color="#f9fcfd"/><stop offset="1" stop-color="#d6eeeb"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#314d60" stroke-width="5" stroke-linejoin="round">
+    <path fill="url(#channel)" d="M106 90C338 90 504 131 523 330L474 335C449 232 331 231 106 235Z"/>
+    <ellipse fill="#e2eef2" cx="106" cy="162.5" rx="26" ry="72.5"/>
+    <ellipse fill="white" cx="106" cy="162.5" rx="17" ry="63" stroke-width="3"/>
+    <path fill="none" d="M144 235V300" stroke-width="4"/>
+    <circle cx="144" cy="305" r="22" fill="white" stroke="#096e69"/>
+    <path d="M130 305H158" stroke="#096e69" stroke-width="6"/>
+    <path d="M469 349L532 342" stroke-width="12"/>
+  </g>
+  <path d="M22 158L279 111M263 104L279 111L267 123" stroke="#087d79" fill="none" stroke-width="5"/>
+  <g fill="none" stroke="#b45c14" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M286 111L324 234L367 130L389 241L424 164L436 261L475 211L461 295L506 266L480 326L519 312L497 345"/>
+    <path d="M286 111L343 235L384 138L404 247L443 176L445 272L487 228L466 301L513 287L490 333L521 319L509 344"/>
+    <path d="M367 130L373 240L412 156L423 252L462 196L454 284L497 249L476 320L516 298L488 345"/>
+  </g>
+  <g fill="#b45c14">
+    <circle cx="286" cy="111" r="6"/><circle cx="324" cy="234" r="5"/><circle cx="343" cy="235" r="5"/>
+    <circle cx="367" cy="130" r="5"/><circle cx="384" cy="138" r="5"/>
+  </g>
+</svg>

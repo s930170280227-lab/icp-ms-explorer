@@ -34,4 +34,4 @@ ICP-MS Explorer 是輔仁大學微系統整合暨化學分析實驗室（MI&CAL�
 ## 圖片出處
 
 - 霧化器、霧化室與介面錐取自 [Glass Expansion 型錄](https://www.geicp.com/docs/ge-catalogue/Agilent-7700)，頁 33–35。
-- 電漿、離子透鏡、四極柱與偵測器取自 Howard E. Taylor (2001), *Inductively Coupled Plasma-Mass Spectrometry: Practices and Techniques*，圖 3.1、4.3、4.4、4.14。電漿與離子透鏡的圖示調整為由左至右。
+- 電漿、離子透鏡、四極柱取自 Howard E. Taylor (2001), *Inductively Coupled Plasma-Mass Spectrometry: Practices and Techniques*，圖 3.1、4.3、4.4。偵測器 SVG 依頁 47–48 的連續式電子倍增原理繪製。電漿與離子透鏡的圖示調整為由左至右。

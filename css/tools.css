@@ -152,6 +152,9 @@
 .tool .formula {border-radius:6px;background:#eef4f8;color:#234764;font:500 16px/1.32 "Segoe UI","Microsoft JhengHei",sans-serif;padding:4px 7px;white-space:nowrap}
 #interference .pages {padding:5px}
 #interference .pages button {padding:5px 14px}
+#interference .scope {margin:0 0 8px;padding:5px 12px;background:#fff6e8;color:#703e10;border-radius:9px;font-size:15px}
+#interference .scope a {font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#interference footer {gap:12px;padding-top:5px;text-align:left}
 #interference footer a {margin-left:auto}
 .tool footer a {flex-shrink:0}
 @media(min-width:941px) and (max-width:1240px) {
@@ -171,3 +174,25 @@
 .software-group .formula {background:#f4effa;color:#533c80}
 #interference table {table-layout:fixed}
 #interference .pages[hidden] {display:none}
+@media(max-width:760px) {
+  #interference table,#interference tbody {display:block}
+  #interference thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #interference tbody tr {display:grid;grid-template-columns:1fr 1fr 1.35fr}
+  #interference tbody tr+tr {border-top:2px solid var(--edge)}
+  #interference td {padding:5px 8px;height:auto}
+  #interference td:nth-child(n+4) {grid-column:1/-1;text-align:left;border-left:0;padding:6px 10px}
+  #interference td::before {display:block;color:var(--text);font-size:13px;font-weight:600;margin-bottom:2px}
+  #interference td:first-child::before {content:"質荷比"}
+  #interference td:nth-child(2)::before {content:"待測離子"}
+  #interference td:nth-child(3)::before {content:"天然豐度"}
+  #interference td:nth-child(4)::before {content:"同重素干擾"}
+  #interference td:nth-child(5)::before {content:"多原子離子干擾"}
+  #interference .formula {margin:0;font-size:15px}
+  #interference .ions {gap:3px}
+  #interference footer {align-items:start}
+  #interference .pages {gap:6px}
+  #interference .pages button {flex:none;padding-inline:8px}
+  #interference #position {min-width:0}
+  #interference form {width:100%}
+  #interference #find {flex:1;width:0}
+}
