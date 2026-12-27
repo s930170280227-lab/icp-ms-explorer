@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>同位素與天然豐度 ｜ ICP-MS Explorer</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/lesson.css">
+  <script defer src="../js/lesson.js"></script>
+</head>
+<body>
+<main class="lesson module detail" id="isotopes">
+  <header><a class="back return" href="../tools/periodic-table.html">← 返回元素週期表</a><a href="../index.html">首頁</a></header>
+  <div class="intro"><h1>同位素與天然豐度</h1><p>同一元素的原子都有相同的質子數。中子數不同時，質量數也不同，這些原子互稱同位素（isotopes）。</p></div>
+  <div class="panel work">
+    <div class="viewer">
+      <div class="tabs" role="group" aria-label="同位素與天然豐度">
+        <button aria-pressed="true" aria-controls="fig0 note0">氯的同位素</button>
+        <button aria-pressed="false" aria-controls="fig1 note1">天然豐度</button>
+      </div>
+      <div class="frame" id="fig0"><table><tr><th scope="col">原子</th><th scope="col">³⁵Cl</th><th scope="col">³⁷Cl</th></tr><tr><th scope="row">質子數</th><td>17</td><td>17</td></tr><tr><th scope="row">中子數</th><td>18</td><td>20</td></tr><tr><th scope="row">質量數</th><td>35</td><td>37</td></tr><tr><th scope="row">中性原子的電子數</th><td>17</td><td>17</td></tr><tr><th scope="row">天然豐度</th><td>75.76%</td><td>24.24%</td></tr></table></div>
+      <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="氯的同位素比例，氯 35 約為氯 37 的三倍。" viewBox="0 0 640 244"><rect x="42" y="78" width="421.23" height="78" fill="#087d79"/><rect x="463.23" y="78" width="134.77" height="78" fill="#355d97"/><text x="251" y="55" class="chem">³⁵Cl</text><text x="529" y="55" class="chem">³⁷Cl</text><text x="251" y="126" class="white">75.76%</text><text x="529" y="126" class="white">24.24%</text><text x="320" y="214" class="">75.76 ÷ 24.24 ≈ 3.13</text></svg></div>
+    </div>
+    <div class="discussion" aria-live="polite">
+      <div id="note0"><h2>質量數是怎麼來的？</h2><p>氯的原子序是 17，表示原子核中有 17 個質子。加上 18 個中子，質量數是 35。加上 20 個中子，質量數是 37。</p><p>這兩種原子各失去一個電子後，就形成 ³⁵Cl⁺ 與 ³⁷Cl⁺。</p></div>
+      <div id="note1" hidden><h2>原子數的比例</h2><p>天然豐度（natural abundance）表示元素中某一同位素所占的原子數比例。依這組氯的組成數值，³⁵Cl 的原子數約為 ³⁷Cl 的 3.13 倍。</p><p>儀器量到的訊號比還會受到質量歧視和質譜干擾影響。</p></div>
+    </div>
+  </div>
+  <footer><a href="../references.html#isotopes">參考資料</a></footer>
+</main>
+</body>
+</html>

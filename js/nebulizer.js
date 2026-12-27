@@ -12,6 +12,7 @@ const captions = {
 function remember() {
   const view = document.querySelector('[data-view][aria-pressed="true"]').dataset.view;
   theory.search = new URLSearchParams({view, water: +water.checked, gas: +gas.checked});
+  document.querySelector(".more-topic").search=theory.search;
 }
 function view(which) {
   document.querySelectorAll('[data-view]').forEach(button =>

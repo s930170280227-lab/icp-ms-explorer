@@ -46,15 +46,15 @@ footer a:hover,.bibliography a:hover {color:var(--dark);text-decoration:underlin
 .bibliography h1 {margin:0 0 8px;font-size:26px}
 .bibliography header,.bibliography .back {padding:5px 0;font-size:14px}
 .sources {display:grid;grid-template-columns:36% 1fr;border:1px solid var(--edge);border-radius:20px;box-shadow:var(--shadow)}
-.sources nav {display:grid;grid-template-columns:1fr 1fr;background:#f1faf9;padding:12px;gap:4px;border-radius:20px 0 0 20px;align-content:start}
-.sources nav a {font-size:clamp(14px,1.3vw,16px);font-weight:600;padding:5px 4px;text-align:center;line-height:1.55;border-radius:10px}
+.sources nav {display:grid;grid-template-columns:1fr 1fr;background:#f1faf9;padding:10px 6px;gap:2px;border-radius:20px 0 0 20px;align-content:start}
+.sources nav a {font-size:clamp(14px,1.28vw,16px);font-weight:600;padding:3px 2px;text-align:center;line-height:1.55;border-radius:10px}
 .sources nav a:hover {background:white;text-decoration:none}
 .sources [aria-current=page],.sources [aria-current=page]:hover {background:var(--teal);color:white}
-.source-detail {padding:16px 23px}
+.source-detail {padding:12px 20px}
 .sources h2 {display:block;margin:0;color:var(--dark);font-size:21px}
 .sources h2::before,.sources h2::after {display:none}
 .sources ul {padding:0;margin:6px 0 0;list-style:none}
-.sources li {font-size:clamp(14px,1.35vw,16px);line-height:1.55;padding:7px 0;overflow-wrap:anywhere}
+.sources li {font-size:clamp(14px,1.35vw,16px);line-height:1.55;padding:5px 0;overflow-wrap:anywhere}
 .sources li+li {border-top:1px solid #ddecf0}
 .sources li a {color:var(--teal);font-weight:600}
 @media(max-width:900px){

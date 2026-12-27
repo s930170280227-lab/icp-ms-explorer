@@ -7,13 +7,18 @@
   <link rel="stylesheet" href="../css/site.css">
   <link rel="stylesheet" href="../css/tools.css">
   <script defer src="../data/isotopes.js"></script>
+  <script defer src="../js/tool-nav.js"></script>
   <script defer src="../js/tools.js"></script>
 </head>
 <body>
 <main class="tool" id="periodic-table">
   <header>
-    <a class="back" href="../index.html">← 返回首頁</a>
-    <nav aria-label="學習工具"><a href="periodic-table.html" aria-current="page">元素週期表</a><a href="interference.html">質譜干擾查詢</a><a id="see-energy" href="ionization-energy.html">游離能表</a></nav>
+    <a class="back" id="origin" href="../index.html">← 返回首頁</a>
+    <nav aria-label="學習工具">
+      <a id="periodic-link" href="periodic-table.html" aria-current="page">元素週期表</a>
+      <a id="see-energy" href="ionization-energy.html">游離能表</a>
+      <a id="query-link" href="interference.html">質譜干擾查詢</a>
+    </nav>
   </header>
   <div class="head">
     <h1>元素週期表 <span lang="en">Periodic table</span></h1>
@@ -35,7 +40,7 @@
         <a id="to-query" href="interference.html">查詢干擾 →</a>
       </aside>
     </div>
-  <footer><span>天然豐度（natural abundance）是某同位素在該元素所有天然同位素中所占的原子數比例。</span><a href="../references.html#periodic-table">參考資料</a></footer>
+  <footer><a class="more-topic" href="../components/isotopes.html">同位素與天然豐度 →</a><span>天然豐度（natural abundance）是某同位素在該元素所有天然同位素中所占的原子數比例。</span><a href="../references.html#periodic-table">參考資料</a></footer>
 </main>
 </body>
 </html>

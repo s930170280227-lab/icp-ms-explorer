@@ -39,6 +39,7 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 .figure .ray {stroke:#296cb1;stroke-width:3;fill:none}
 .figure .lost {stroke:#ba6716;stroke-dasharray:6 6;stroke-width:3;fill:none}
 .figure .axis {stroke:#99b9c6;stroke-dasharray:4 7}
+.caption:empty {display:none}
 .caption {font-size:14px;text-align:center;line-height:1.4}
 .discussion {display:flex;flex-direction:column;justify-content:center;gap:14px;border-left:1px solid var(--edge);background:#f5fbfa;padding:clamp(16px,2vw,28px)}
 .discussion p {margin-top:8px;line-height:1.75}
@@ -94,3 +95,23 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 #plasma .discussion p {line-height:1.6}
 #spray-chamber .discussion p {line-height:1.6}
 #spray-chamber .tabs button {padding-inline:9px}
+.figure .torch-wall {stroke:#444a54;stroke-width:6}
+.figure .argon {stroke:#7826bb;stroke-width:4;stroke-dasharray:13 6;fill:none}
+.figure .argon-head {fill:#7826bb}
+.figure text,.figure image,#instrument svg text {user-select:none;-webkit-user-select:none}
+#ion-lens .tabs button {min-width:0;padding-inline:clamp(6px,.78vw,10px)}
+#ion-lens .discussion p,#interface .discussion p {line-height:1.55}
+.lesson .more-topic {font-weight:600;color:var(--dark);font-size:15px}
+.detail .discussion p {line-height:1.58}
+.detail .frame {min-height:clamp(215px,20vw,254px);display:grid;align-content:center}
+.detail .frame[hidden] {display:none}
+.detail table {text-align:left;border-collapse:collapse;width:100%;color:var(--text);font-size:clamp(14px,1.32vw,16px);line-height:1.4}
+.detail :is(td,th) {padding:7px 10px;border-bottom:1px solid #d4e6e9}
+.detail th {color:var(--dark)}
+.detail tr:first-child {background:#e5f5f3}
+.rate-demo {margin:auto;width:90%;line-height:1.9;font-variant-numeric:tabular-nums}
+.rate-demo input {width:100%;display:block;margin:12px 0;accent-color:var(--teal)}
+.equation {margin-bottom:12px;background:#e2f6f2;text-align:center;color:var(--dark);font-size:20px;padding:6px;border-radius:10px}
+.strength {display:flex;align-items:center;gap:10px;font-size:15px;color:#914610;font-weight:600}
+.strength span {color:var(--text);font-size:14px;font-weight:400}
+.strength input {width:clamp(170px,20vw,250px);margin:0;accent-color:#ae5716;cursor:pointer}

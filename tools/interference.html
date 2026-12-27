@@ -8,31 +8,49 @@
   <link rel="stylesheet" href="../css/tools.css">
   <script defer src="../data/isotopes.js"></script>
   <script defer src="../data/polyatomic.js"></script>
+  <script defer src="../js/tool-nav.js"></script>
   <script defer src="../js/tools.js"></script>
 </head>
 <body>
 <main class="tool" id="interference">
   <header>
-    <a class="back" href="../index.html">← 返回首頁</a>
-    <nav aria-label="學習工具"><a href="periodic-table.html">元素週期表</a><a href="interference.html" aria-current="page">質譜干擾查詢</a></nav>
+    <a class="back" id="origin" href="../index.html">← 返回首頁</a>
+    <nav aria-label="學習工具">
+      <a id="periodic-link" href="periodic-table.html">元素週期表</a>
+      <a id="see-energy" href="ionization-energy.html">游離能表</a>
+      <a id="query-link" href="interference.html" aria-current="page">質譜干擾查詢</a>
+    </nav>
   </header>
   <div class="head">
     <h1>質譜干擾查詢 <span lang="en">Mass spectral interferences</span></h1>
     <form role="search">
-      <input id="find" type="search" autocomplete="off" list="options" aria-label="元素符號、質荷比或同位素" placeholder="Fe、56 或 56Fe">
+      <input id="find" type="search" autocomplete="off" list="options" aria-label="元素符號、質荷比或同位素" placeholder="元素、質荷比或同位素">
       <datalist id="options"></datalist>
       <button type="submit">查詢</button>
     </form>
   </div>
-  <p id="error" role="alert" hidden></p>
-  <div class="tip"><span><a id="guide" href="overlap.html">如何判讀干擾？ →</a></span>
-    <div><button type="button" id="all">瀏覽全部</button><a href="../data/interference.csv" download="ICP-MS-interference.csv">下載完整表格 ↓</a></div>
+  <div class="tip">
+    <div class="shortcuts" role="group" aria-label="快速查詢">
+      <button type="button" data-query="Fe">鐵 Fe</button>
+      <button type="button" data-query="Ni">鎳 Ni</button>
+      <button type="button" data-query="As">砷 As</button>
+      <button type="button" data-query="Se">硒 Se</button>
+      <button type="button" data-query="Cd">鎘 Cd</button>
+      <button type="button" data-query="Pb">鉛 Pb</button>
+      <button type="button" id="all" data-query="all">瀏覽全部</button>
+    </div>
+    <div class="actions">
+      <a id="guide" href="overlap.html">如何判讀干擾？</a>
+      <a href="../data/interference.csv" download="ICP-MS-interference.csv"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>下載完整表格</a>
+    </div>
   </div>
+  <p id="error" role="alert" hidden></p>
+  <p id="summary" class="sr" role="status"></p>
   <div class="results panel">
       <div id="result-table"></div>
       <div class="pages"><button id="prior">上一頁</button><select id="position" aria-label="選擇頁次"></select><button id="more">下一頁</button></div>
     </div>
-  <footer><p id="info" role="status"></p><a href="../references.html#interference">參考資料</a></footer>
+  <footer><a href="../references.html#interference">參考資料</a></footer>
 </main>
 </body>
 </html>

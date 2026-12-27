@@ -3,14 +3,9 @@ const $ = id => document.getElementById(id);
 const periodic = !!$('periodic');
 const lookup = !!$('interference');
 const params = new URLSearchParams(location.search);
-const common = {
-  H:'氫',He:'氦',Li:'鋰',Be:'鈹',B:'硼',C:'碳',N:'氮',O:'氧',F:'氟',Ne:'氖',Na:'鈉',Mg:'鎂',Al:'鋁',Si:'矽',P:'磷',S:'硫',Cl:'氯',Ar:'氬',K:'鉀',Ca:'鈣',
-  Sc:'鈧',Ti:'鈦',V:'釩',Cr:'鉻',Mn:'錳',Fe:'鐵',Co:'鈷',Ni:'鎳',Cu:'銅',Zn:'鋅',Ga:'鎵',Ge:'鍺',As:'砷',Se:'硒',Br:'溴',Kr:'氪',Rb:'銣',Sr:'鍶',Y:'釔',Zr:'鋯',Nb:'鈮',Mo:'鉬',Ru:'釕',Rh:'銠',Pd:'鈀',Ag:'銀',Cd:'鎘',In:'銦',Sn:'錫',Sb:'銻',Te:'碲',I:'碘',Xe:'氙',Cs:'銫',Ba:'鋇',La:'鑭',Ce:'鈰',Pr:'鐠',Nd:'釹',Sm:'釤',Eu:'銪',Gd:'釓',Tb:'鋱',Dy:'鏑',Ho:'鈥',Er:'鉺',Tm:'銩',Yb:'鐿',Lu:'鎦',Hf:'鉿',Ta:'鉭',W:'鎢',Re:'錸',Os:'鋨',Ir:'銥',Pt:'鉑',Au:'金',Hg:'汞',Tl:'鉈',Pb:'鉛',Bi:'鉍',Th:'釷',U:'鈾'
-};
 const iso = (s,m) => '<sup>'+m+'</sup>'+s;
 const abundance = e => Object.keys(e.a);
 const most = e => abundance(e).sort((a,b)=>e.a[b]-e.a[a])[0];
-const byName = key => elements.find(e=>e.s.toLowerCase()===key.toLowerCase() || common[e.s]===key);
 const named = e => (common[e.s]?common[e.s]+'　':'')+'原子序 '+e.z;
 const button = (html,action) => {
   const b = document.createElement('button');
@@ -25,6 +20,7 @@ for (const e of elements) {
   $('options').append(option);
 }
 function grid() {
+  const positions=new Map();
   for (const e of elements) {
     const z = e.z, r = [2,10,18,36,54,86,118].findIndex(end=>z<=end)+1;
     let col = z-[0,0,2,10,18,36,54,86][r], row = r;
@@ -34,6 +30,18 @@ function grid() {
     else if (r>5 && col>17) col-=14;
     const b = button('<small>'+z+'</small>'+e.s,()=>select(e));
     b.id = 'el-'+e.s;
+    b.tabIndex=-1;
+    b.setAttribute('aria-pressed','false');
+    positions.set(row*20+col,b);
+    b.addEventListener('keydown',event=>{
+      const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-20,ArrowDown:20}[event.key];
+      if(!step || event.altKey || event.ctrlKey || event.metaKey)return;
+      event.preventDefault();
+      for(let i=row*20+col+step;i>=21 && i<=198 && i%20>0 && i%20<19;i+=step){
+        const next=positions.get(i);
+        if(next){next.click();next.focus();break}
+      }
+    });
     b.style.gridArea = row+' / '+col;
     b.title = named(e);
     b.setAttribute('aria-label',e.s+' '+named(e));
@@ -47,14 +55,18 @@ function grid() {
     $('periodic').append(note);
   }
 }
-function select(e,m=most(e)) {
+function select(e,mass='',restore=false) {
+  const m=mass||most(e);
   $('error').hidden=true;
+  document.querySelector('.panel').hidden=false;
+  toolNav.set((mass||'')+e.s,{restore});
   $('find').value=e.s;
   $('symbol').textContent=e.s;
-  $('see-energy').search='?src=periodic&q='+e.s;
+  document.querySelector('.more-topic').search=$('periodic-link').search;
   $('name').textContent=named(e);
   const old=$('periodic').querySelector('[aria-pressed=true]');
-  if(old)old.setAttribute('aria-pressed','false');
+  if(old){old.setAttribute('aria-pressed','false');old.tabIndex=-1}
+  $('el-'+e.s).tabIndex=0;
   $('el-'+e.s).setAttribute('aria-pressed','true');
   $('isotopes').replaceChildren();
   for(const a of abundance(e)){
@@ -70,7 +82,6 @@ function select(e,m=most(e)) {
   $('to-query').hidden=!m;
   $('to-query').textContent='查詢 '+e.s+' 的干擾 →';
   $('to-query').search='?q='+e.s;
-  document.querySelector('nav a:not([aria-current])').search='?q='+e.s;
 }
 function ion(formula){
   const atoms=formula.match(/\d+[A-Z][a-z]?/g);
@@ -84,15 +95,25 @@ function ion(formula){
   }
   return result+'⁺';
 }
-const evidence = {mapped:'文獻收錄',supported:'文獻收錄',extra:'文獻收錄'};
-function chargeGroup(f) {
-  const parts=f.match(/\d+/g).map(Number);
-  const tag=candidateTags[f];
-  const sum=parts.join(' + ')+' = '+parts.reduce((a,b)=>a+b,0);
-  const title=sum+'　'+(evidence[tag]||'附錄收錄此組成');
-  return '<button type="button" class="formula" data-formula="'+f+'" aria-pressed="false" title="'+title+'" data-info="'+title+'">'+ion(f)+'</button>';
+function candidateList(formulas) {
+  const display = list => list.map(f=>'<span class="formula">'+ion(f)+'</span>').join('');
+  const software = formulas.filter(f=>candidateTags[f]==='Qtegra');
+  const documented = formulas.filter(f=>candidateTags[f]!=='Qtegra');
+  return display(documented)+(software.length?'<div class="software-group"><b>Qtegra 候選</b>'+display(software)+'</div>':'');
 }
-function results(e,m,initialPage=0) {
+// Lower envelope of the desktop cover height, checked against index.html in layout tests.
+function coverHeight() {
+  const w=document.documentElement.clientWidth;
+  const sizes=[[941,474],[1024,489],[1080,502],[1120,515],[1440,635],[1500,656],[1536,666],[1600,679],[1700,683]];
+  if(w<941)return 474;
+  for(let i=1;i<sizes.length;i++){
+    const [x,y]=sizes[i-1], [next,height]=sizes[i];
+    if(w<=next)return y+(height-y)*(w-x)/(next-x);
+  }
+  return 683;
+}
+let reflowResults;
+function results(e,m,initialPage=0,restore=false) {
   const rows=[];
   const masses=m?[m]:e?abundance(e):[...new Set(elements.flatMap(abundance))].sort((a,b)=>+a-+b);
   for (const a of masses) {
@@ -100,56 +121,92 @@ function results(e,m,initialPage=0) {
     const targets=e?[e]:atoms.length?atoms:[null];
     const poly=(polyatomic[a]||'').split(' ').filter(Boolean);
     for(const el of targets){
-      const same=atoms.filter(other=>other!==el).map(other=>'<span class="isobar">'+iso(other.s,a)+'⁺</span>');
-      const label=el?'<a href="periodic-table.html?q='+a+el.s+'">'+iso(el.s,a)+'⁺</a>':'—';
+      const same=atoms.filter(other=>other!==el).map(other=>'<a class="isobar" href="?q='+a+other.s+'" aria-label="查詢 '+a+other.s+' 的干擾">'+iso(other.s,a)+'⁺</a>');
+      const label=el?'<a href="periodic-table.html?q='+a+el.s+'" aria-label="在元素週期表查看 '+a+el.s+'">'+iso(el.s,a)+'⁺</a>':'—';
       const percent=el?el.a[a]+'%':'—';
-      rows.push({mass:a,weight:poly.length>7?2:1,html:
+      rows.push({mass:a,selection:el?a+el.s:'',html:
         '<tr><td>'+a+'</td><td>'+label+'</td><td>'+percent+'</td><td>'+(same.join(' ')||'—')+
-        '</td><td><div class="ions">'+(poly.map(chargeGroup).join('')||'—')+'</div></td></tr>'});
+        '</td><td><div class="ions">'+(candidateList(poly)||'—')+'</div></td></tr>'});
     }
   }
   const activeKey=(m||'')+(e?.s||'')||'all';
-  const sheets=[[]];
-  for (const row of rows){
-    if(sheets.at(-1).length===3 || sheets.at(-1).reduce((sum,r)=>sum+r.weight,0)+row.weight>4) sheets.push([]);
-    sheets.at(-1).push(row);
+  for(const shortcut of document.querySelectorAll('[data-query]')){
+    shortcut.setAttribute('aria-pressed',String(shortcut.dataset.query===activeKey));
   }
-  const total=sheets.length;
-  let page=Number.isInteger(initialPage)?Math.min(total-1, Math.max(0,initialPage)):0;
-  $('position').replaceChildren(...sheets.map((sheet,i)=>new Option(
-    (i+1)+' / '+total+(total>5?'　質荷比 '+sheet[0].mass+'–'+sheet.at(-1).mass:''),i)));
+  const host=$('result-table'), controls=$('position').parentElement;
+  const main=document.querySelector('main');
+  if (!rows.length) rows.push({mass:'',html:'<tr><td>—</td><td>'+e.s+'</td><td>—</td><td>—</td><td>—</td></tr>'});
+  host.innerHTML='<table><thead><tr><th scope="col">質荷比</th><th scope="col">待測離子</th><th scope="col">天然豐度</th><th scope="col">同重素干擾</th><th scope="col">多原子離子干擾</th></tr></thead><tbody></tbody></table>';
+  const body=host.querySelector('tbody');
+  const height=el=>el.getBoundingClientRect().height;
+  let sheets=[],page=0;
   function paint(){
-    $('guide').search = new URLSearchParams({q:activeKey,page});
-    $('result-table').innerHTML='<table><thead><tr><th scope="col">質荷比</th><th scope="col">待測離子</th><th scope="col">天然豐度</th><th scope="col">同重素干擾</th><th scope="col">多原子離子干擾</th></tr></thead><tbody>'+
-      (rows.length?sheets[page].map(r=>r.html).join(''):'<tr><td>—</td><td>'+e.s+'</td><td>—</td><td>—</td><td>—</td></tr>')+'</tbody></table>';
-    $('position').parentElement.hidden=total===1;
+    toolNav.set(e?activeKey:sheets[page][0].selection,{key:activeKey,page,restore});
+    const guide=new URLSearchParams($('query-link').search);
+    if(['75','75As','As'].includes(activeKey))guide.set('view',1);
+    if(['56','56Fe','Fe'].includes(activeKey))guide.set('view',2);
+    $('guide').search=guide;
+    $('summary').textContent=(activeKey==='all'?'全部':activeKey)+'，第 '+(page+1)+' 頁，共 '+sheets.length+' 頁';
+    body.innerHTML=sheets[page].map(r=>r.html).join('');
     $('position').value=page;
     $('prior').disabled=page===0;
-    $('more').disabled=page+1===total;
-    $('prior').onclick=()=>{if(page>0){page--;paint()}};
-    $('more').onclick=()=>{if(page<total-1){page++;paint()}};
-    $('position').onchange=()=>{page=Number($('position').value);paint()};
-    $('info').replaceChildren();
+    $('more').disabled=page+1===sheets.length;
   }
-  paint();
+  function layout(){
+    const anchor=sheets[page]?.[0];
+    host.style.minHeight='';
+    controls.hidden=true;
+    body.innerHTML=rows.map(r=>r.html).join('');
+    const limit=coverHeight();
+    sheets=[[]];
+    if(height(main)<=limit || rows.length===1){
+      sheets=[rows];
+    }else{
+      controls.hidden=false;
+      const usable=limit-(height(main)-height(body));
+      const heights=Array.from(body.rows,height);
+      let used=0,largest=0;
+      rows.forEach((row,i)=>{
+        if(used && used+heights[i]>usable){
+          sheets.push([]);
+          used=0;
+        }
+        sheets.at(-1).push(row);
+        used+=heights[i];
+        largest=Math.max(used,largest);
+      });
+      host.style.minHeight=(height(host)-height(body)+largest)+'px';
+    }
+    const total=sheets.length;
+    page=anchor?sheets.findIndex(s=>s.includes(anchor)):Math.max(0,Math.min(total-1,Number.isInteger(initialPage)?initialPage:0));
+    $('position').replaceChildren(...sheets.map((sheet,i)=>new Option(
+      (i+1)+' / '+total+(total>5?'　質荷比 '+sheet[0].mass+'–'+sheet.at(-1).mass:''),i)));
+    paint();
+  }
+  $('prior').onclick=()=>{if(page>0){page--;paint()}};
+  $('more').onclick=()=>{if(page+1<sheets.length){page++;paint()}};
+  $('position').onchange=()=>{page=Number($('position').value);paint()};
+  reflowResults=layout;
+  layout();
 }
 if(lookup) {
-  $('all').onclick=()=>searchElements('all');
-  $('result-table').onclick=event=>{
-    const item=event.target.closest('.formula');
-    if(!item)return;
-    for(const old of document.querySelectorAll('.formula[aria-pressed=true]'))old.setAttribute('aria-pressed','false');
-    item.setAttribute('aria-pressed','true');
-    $('info').innerHTML=ion(item.dataset.formula)+'　'+item.dataset.info;
-  };
+  for(const shortcut of document.querySelectorAll('[data-query]')){
+    shortcut.onclick=()=>searchElements(shortcut.dataset.query);
+  }
+  let width=document.documentElement.clientWidth;
+  window.addEventListener('resize',()=>{
+    const next=document.documentElement.clientWidth;
+    if(width===next)return;
+    width=next;
+    if($('error').hidden)reflowResults?.();
+  });
 }
-function searchElements(value,start=0) {
+function searchElements(value,start=0,restore=false) {
   if(lookup && value.trim().toLowerCase()==='all'){
     $('find').value='';
     $('error').hidden=true;
     document.querySelector('.tool .panel').hidden=false;
-    results(null,null,start);
-    document.querySelector('nav a:not([aria-current])').search='';
+    results(null,null,start,restore);
     return;
   }
   const key=value.normalize('NFKC').trim().replace(/\s/g,'').replace(/\+$/,'')
@@ -160,7 +217,7 @@ function searchElements(value,start=0) {
   let el=name?byName(name):null, m=num?String(+num):null;
   if(!name&&!lookup&&m){el=elements[+m-1];m=null}
   if(!parts || (name&&!el) || (!el&&(!lookup||!m||+m<1||+m>294)) || (el&&m&&!el.a[m])){
-    if(lookup)$('info').replaceChildren();
+    if(lookup)document.querySelectorAll('[data-query]').forEach(b=>b.setAttribute('aria-pressed','false'));
     $('error').hidden=false;
     $('error').textContent=lookup?'查無相符的離子':'查無相符的元素';
     document.querySelector('.tool .panel').hidden=true;
@@ -169,13 +226,23 @@ function searchElements(value,start=0) {
   document.querySelector('.tool .panel').hidden=false;
   $('error').hidden=true;
   $('find').value=(m||'')+(el?.s||'');
-  if(lookup) {
-    results(el,m,start);
-    for (const link of document.querySelectorAll('nav a:not([aria-current])')) link.search=el?'?q='+(m||'')+el.s:'';
-  }
-  else select(el,m||most(el));
+  if(lookup)results(el,m,start,restore);
+  else select(el,m,restore);
 }
 if(periodic)grid();
-document.querySelector('form').onsubmit=event=>{event.preventDefault();searchElements($('find').value)};
-$('find').oninput=()=>{if(!$('find').value){$('error').hidden=true;document.querySelector('.tool .panel').hidden=false}else if(elements.some(e=>e.s===$('find').value))searchElements($('find').value)};
-searchElements(params.get('q')||(lookup?'As':'Fe'),Number(params.get('page')));
+document.querySelector('form').onsubmit=event=>{
+  event.preventDefault();
+  searchElements($('find').value.trim()||(lookup?'all':'Fe'));
+};
+$('find').oninput=event=>{
+  if(event.isComposing)return;
+  const term=$('find').value;
+  if(!term){
+    if(lookup)return searchElements('all');
+    $('error').hidden=true;
+    document.querySelector('.panel').hidden=false;
+    if(!$('symbol').textContent)select(byName('Fe'));
+  }else if(elements.some(e=>e.s===term))searchElements(term);
+};
+searchElements(params.get('q')||'Fe',Number(params.get('page')),true);
+if(lookup && !params.has('q'))$('find').value='';

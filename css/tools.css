@@ -57,6 +57,7 @@
  .key {margin-top:5px}
  .tool td,.tool th {padding:9px 12px}
 }
+.tool .more-topic {white-space:nowrap;font-weight:600;color:var(--dark);margin-right:14px}
 #energy-results {display:grid;grid-template-columns:1fr 1fr}
 #energy-results table {table-layout:fixed}
 #energy-results table+table {border-left:3px solid #c7e3e1}
@@ -98,7 +99,23 @@
 .ratios i {display:block;height:100%;border-radius:inherit;background:#00847f}
 #selected {color:var(--text)}
 #interference .tip {display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}
-#all {padding:5px 13px}
+.shortcuts,.actions,.actions a {display:flex;align-items:center}
+.shortcuts {gap:5px;flex-wrap:wrap}
+.shortcuts button {padding:5px clamp(10px,1vw,14px);font-size:15px}
+.shortcuts button:not([aria-pressed=true]) {background:#edf5f7;color:#34536a}
+.actions a+a {margin-left:12px;border-left:1px solid var(--edge);padding-left:16px;gap:5px}
+.actions svg {width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#interference tbody tr:is(:hover,:focus-within) {background:#f4fafb}
+#interference tbody tr:is(:hover,:focus-within) td:nth-child(2) {background:#daf4ee}
+#interference td a.isobar {display:inline-block;color:#55438d;font-size:16px;font-weight:600}
+#interference td a.isobar:hover {background:#e9e2fb;text-decoration:none}
+#interference td a:focus-visible {outline-offset:0}
+#interference #find {width:clamp(255px,23vw,300px)}
+#interference .actions a {white-space:nowrap}
+.tool input::placeholder {color:#567282}
+.tool tbody tr:focus-within {background:#f0fbfa}
+.tool input:focus {border-color:var(--teal)}
+@media(max-width:940px){.actions {flex-wrap:wrap}}
 #position {font:14px "Segoe UI",sans-serif;color:var(--ink);border:1px solid var(--edge);border-radius:12px;padding:4px;background:white}
 #interference th:nth-child(1){width:8%}
 #interference th:nth-child(2){width:11%}
@@ -114,12 +131,9 @@
 #interference td a {white-space:nowrap;font-size:18px;color:var(--dark);font-weight:700}
 .isobar {display:inline-block;white-space:nowrap;border-radius:6px;color:#55438d;background:#f2effa;padding:3px 6px;font-weight:600}
 .ions {display:flex;flex-wrap:wrap;gap:4px 5px;align-items:center}
-.tool button.formula {border-radius:6px;background:#eef4f8;color:#234764;font:500 16px/1.32 "Segoe UI","Microsoft JhengHei",sans-serif;padding:4px 7px;white-space:nowrap}
-.tool button.formula:hover,.tool button.formula:focus-visible {background:#d7e9f6}
-.tool button.formula[aria-pressed=true] {background:#225775;color:white}
+.tool .formula {border-radius:6px;background:#eef4f8;color:#234764;font:500 16px/1.32 "Segoe UI","Microsoft JhengHei",sans-serif;padding:4px 7px;white-space:nowrap}
 #interference .pages {padding:5px}
 #interference .pages button {padding:5px 14px}
-#info {margin:0;color:var(--dark);font-size:15px;font-variant-numeric:tabular-nums}
 #interference footer a {margin-left:auto}
 .tool footer a {flex-shrink:0}
 @media(min-width:941px) and (max-width:1240px) {
@@ -135,3 +149,7 @@
  #interference .tip {flex-wrap:wrap;gap:6px}
  #interference table {table-layout:auto}
 }
+.software-group {display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;border-top:1px solid var(--edge);padding-top:4px;width:100%;color:#594287;font-size:14px}
+.software-group .formula {background:#f4effa;color:#533c80}
+#interference table {table-layout:fixed}
+#interference .pages[hidden] {display:none}

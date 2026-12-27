@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>從訊號到濃度 ｜ ICP-MS Explorer</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/lesson.css">
+  <script defer src="../js/lesson.js"></script>
+</head>
+<body>
+<main class="lesson module detail" id="calibration">
+  <header><a class="back return" href="detector.html">← 返回偵測器</a><a href="../index.html">首頁</a></header>
+  <div class="intro"><h1>從訊號到濃度</h1><p>量測一系列已知濃度的標準溶液，建立檢量線（calibration curve），再用相同條件量測未知樣品。</p></div>
+  <div class="panel work">
+    <div class="viewer">
+      <div class="tabs" role="group" aria-label="從訊號到濃度">
+        <button aria-pressed="true" aria-controls="fig0 note0">檢量線</button>
+        <button aria-pressed="false" aria-controls="fig1 note1">內標準法</button>
+        <button aria-pressed="false" aria-controls="fig2 note2">檢出極限</button>
+      </div>
+      <div class="frame" id="fig0"><svg class="figure" role="img" aria-label="依圖 7.2 示意，橫軸為標準溶液濃度，縱軸為每秒計數。" viewBox="0 0 640 244"><path class="lead" d="M63 27V188H613"/><text x="334" y="237" class="">濃度（µg/L）</text><text transform="translate(21 108) rotate(-90)" class="small">每秒計數</text><path class="jet" d="M64 185L602 31"/><text x="65" y="207" class="small">0</text><text x="44" y="192" class="small">0</text><text x="199" y="207" class="small">0.2</text><text x="44" y="153" class="small">200</text><text x="333" y="207" class="small">0.4</text><text x="44" y="114" class="small">400</text><text x="467" y="207" class="small">0.6</text><text x="44" y="75" class="small">600</text><text x="601" y="207" class="small">0.8</text><text x="44" y="36" class="small">800</text><circle cx="140" cy="168" r="5" class="blue"/><circle cx="220" cy="145" r="5" class="blue"/><circle cx="292" cy="128" r="5" class="blue"/><circle cx="393" cy="89" r="5" class="blue"/><circle cx="574" cy="39" r="5" class="blue"/></svg></div>
+      <div class="frame" id="fig1" hidden><table><tr><th scope="col">內標準元素</th><th scope="col">可用同位素</th></tr><tr><th scope="row">鍺（Ge）</th><td>⁷²Ge、⁷⁴Ge</td></tr><tr><th scope="row">銦（In）</th><td>¹¹³In、¹¹⁵In</td></tr><tr><th scope="row">銠（Rh）</th><td>¹⁰³Rh</td></tr><tr><th scope="row">鈧（Sc）</th><td>⁴⁵Sc</td></tr><tr><th scope="row">釔（Y）</th><td>⁸⁹Y</td></tr></table></div>
+      <div class="frame" id="fig2" hidden><table><tr><th scope="col">鎘的計算例</th><th scope="col">數值</th></tr><tr><th scope="row">背景重複量測次數</th><td>10</td></tr><tr><th scope="row">背景標準差 s</th><td>3 cps</td></tr><tr><th scope="row">檢量線斜率 m</th><td>1,400 cps／(µg/L)</td></tr><tr><th scope="row">t 值（雙尾 95%）</th><td>2.262</td></tr><tr><th scope="row">t × s / m</th><td>約 0.005 µg/L</td></tr></table></div>
+    </div>
+    <div class="discussion" aria-live="polite">
+      <div id="note0"><h2>如何由訊號求濃度？</h2><p>在直線範圍內，訊號 y 和濃度 x 的關係可寫為 y = mx + b。斜率 m 代表濃度每增加一個單位，訊號增加多少。b 是截距。</p><p>量到未知樣品的訊號後，可由 x = (y − b) / m 求得濃度。</p></div>
+      <div id="note1" hidden><h2>訊號漂移時怎麼處理？</h2><p>在標準溶液和樣品中加入相同濃度的內標準（internal standard）。以待測離子訊號除以內標準訊號，再對濃度建立檢量線。</p><p>若兩者受到相似程度的訊號漂移，取比值可減少影響。選用前須確認樣品本底和質譜干擾。</p></div>
+      <div id="note2" hidden><h2>多小的訊號能與背景區分？</h2><p>每秒計數（counts per second, cps）的背景標準差愈小，或檢量線斜率愈大，計算出的檢出極限（detection limit）就愈低。</p><p>自由度為 9 時，2.262 × 3 ÷ 1,400 約為 0.00485 µg/L。不同檢測方法可能採用不同的計算規定。</p></div>
+    </div>
+  </div>
+  <footer><a href="../references.html#calibration">參考資料</a></footer>
+</main>
+</body>
+</html>

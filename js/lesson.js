@@ -3,27 +3,56 @@ const options = [...document.querySelectorAll('.tabs button')];
 const search = new URLSearchParams(location.search);
 const back = document.querySelector('.return');
 const ignitionStep = Number(search.get('step'));
+const ignitionView=options.findIndex(button=>button.getAttribute('aria-controls').includes('ignition'));
 const parentView = Number(search.get('from'));
 if (back && Number.isInteger(parentView) && parentView > 0) back.search = '?view=' + parentView;
-if (back && parentView === 1 && ignitionStep > 0 && ignitionStep < 5) back.search += '&step='+ignitionStep;
+if (back && parentView === 3 && ignitionStep > 0 && ignitionStep < 5) back.search += '&step='+ignitionStep;
+if(document.getElementById('sample-introduction') || document.getElementById('isotopes')) back.search=location.search;
 const related=document.querySelector('.related');
 if(related && parentView>0 && Number.isInteger(parentView))related.search='?from='+parentView;
-if (document.getElementById('overlap')) back.search = location.search;
+if (document.getElementById('overlap')) {
+  const origin=new URLSearchParams(search);
+  origin.delete('view');
+  back.search=origin;
+}
+const strength=document.getElementById('strength');
+function drawPeaks(){
+  const extra=Number(strength.value);
+  const curve=h=>'M13 200H39C72 200 66 '+(200-h)+' 87 '+(200-h)+'S102 200 135 200H165';
+  document.getElementById('peak0').setAttribute('d',curve(67));
+  document.getElementById('peak1').setAttribute('d',curve(extra));
+  document.getElementById('peak2').setAttribute('d',curve(67+extra));
+  document.getElementById('contribution').setAttribute('d',extra?curve(67):'');
+  document.getElementById('peak2').setAttribute('fill',extra?'#fce7d2':'#daf3ec');
+}
+if(strength){
+  strength.addEventListener('input',drawPeaks);
+  drawPeaks();
+}
 function choose(index) {
+  if(strength){
+    const {ion,interferent,mass,query}=options[index].dataset;
+    document.getElementById('ion0').textContent=ion;
+    document.getElementById('ion1').textContent=interferent;
+    document.querySelectorAll('#peaks .mass').forEach(t=>t.textContent='m/z '+mass);
+    document.getElementById('peaks').setAttribute('aria-label',ion+' 和 '+interferent+' 的訊號在 m/z '+mass+' 相加。');
+    const example=document.getElementById('example');
+    example.textContent='查詢 '+ion+' 的干擾';
+    example.search='?q='+query;
+  }
   options.forEach((button, n) => {
     button.setAttribute('aria-pressed', String(n === index));
     for (const id of button.getAttribute('aria-controls').split(' ')) {
       document.getElementById(id).hidden = index !== n;
     }
   });
-  for(const more of document.querySelectorAll('.extend')) {
+  for(const more of document.querySelectorAll('.extend, .more-topic')) {
+    if (more.pathname.endsWith('/ionization-energy.html')) continue;
     const state=new URLSearchParams({from:index});
-    if (document.getElementById('ionization') && parentView>0) state.set('parent',parentView);
-    if (document.getElementById('plasma') && index===1) {
+    if (document.getElementById('plasma') && index===ignitionView) {
       const current = [...document.querySelectorAll('#ignition button')].findIndex(b=>b.getAttribute('aria-pressed')==='true');
       if (current>0) state.set('step',current);
     }
-    if (document.getElementById('ionization') && parentView===1 && ignitionStep>0 && ignitionStep<5) state.set('step',ignitionStep);
     more.search=state;
   }
   const count = document.getElementById('count-control');
@@ -31,36 +60,57 @@ function choose(index) {
     count.hidden = index !== 2;
     document.getElementById('dwell-control').hidden = index !== 3;
     document.querySelector('.caption').textContent = [
-      '正離子由左側進入，電子在管內倍增，最後到達收集極。',
-      '圖中以展開的管壁呈現二次電子逐次倍增的過程。',
+      '', '',
       '無感時間（dead time）是偵測器記錄一次脈衝後，無法分辨下一次脈衝的短暫時間。',
-      '色塊表示停留時間。切換質荷比所需的時間不計入積分時間。'
+      '切換質荷比所需的時間不計入積分時間。',
+      ''
     ][index];
   }
-  if (document.getElementById('quadrupole')) {
-    document.querySelector('.caption').textContent=index===0 ?
-      '四根電極平行排列，相對的兩根為一對。' : '實線表示通過，虛線表示未通過。';
+
+  if (document.getElementById('ion-lens')) {
+    document.querySelector('.caption').textContent=[
+      '圓筒形電極與遮光片的配置。','','','','iCAP RQ 的 RAPID 透鏡以固定電壓運作。',''
+    ][index];
+  }
+  if (document.getElementById('ionization')) {
+    document.querySelector('.caption').textContent=[
+      '','質量數相同時，二價正離子的質荷比為一價正離子的一半。',''
+    ][index];
   }
   if (document.getElementById('spray-chamber')) {
     document.querySelector('.caption').textContent = [
       '氣溶膠從側面進入，較小的霧滴由上方出口離開。',
       '小霧滴隨氬氣改變方向，經中央出口進入炬管。',
       '大霧滴撞上室壁後，聚集成液體，由底部排出。',
-      '綠色為小霧滴的折返路徑，藍色為大霧滴的排出路徑。'
+      '雙通式設計讓氣流通過霧化室兩次。'
     ][index];
   }
   if (document.getElementById('plasma')) {
     document.querySelector('.caption').hidden = !document.getElementById('fig4').hidden;
     document.querySelector('.caption').textContent = [
-      '射頻電流通過感應線圈，將能量傳給氬電漿。',
-      '藍色表示樣品氣溶膠的流向，綠色表示兩道氬氣的流向。',
-      '深綠色表示環狀高能量區，藍色箭頭表示樣品的傳送方向。',
+      'iCAP RQ 電漿的射頻產生器以約 27 MHz 運作。',
+      'iCAP RQ 的標準石英樣品注入管內徑為 2.5 mm。',
+      '中央通道的溫度通常低於外圍的高溫區。',
       'M 表示中性原子，M⁺ 表示一價正離子，e⁻ 表示電子。',
       ''
     ][Number(options[index].getAttribute('aria-controls').match(/\d+/)[0])];
   }
 }
 options.forEach((button,n) => button.addEventListener('click', () => choose(n)));
+for(const group of document.querySelectorAll('.tabs,#ignition')){
+  const buttons=[...group.querySelectorAll('button')];
+  group.addEventListener('keydown',event=>{
+    if(event.altKey || event.ctrlKey || event.metaKey)return;
+    const current=buttons.indexOf(event.target);
+    if(current<0)return;
+    const to={ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:buttons.length-1}[event.key];
+    if(to===undefined)return;
+    event.preventDefault();
+    const next=buttons[(to+buttons.length)%buttons.length];
+    next.focus();
+    next.click();
+  });
+}
 const viewIndex = Number(search.get('view'));
 choose(options[viewIndex] ? viewIndex : 0);
 
@@ -73,10 +123,10 @@ for (const step of ignitionSteps) {
         document.getElementById(id).hidden = button !== step;
       }
     }
-    choose(1);
+    choose(ignitionView);
   });
 }
-if (viewIndex === 1 && ignitionSteps[ignitionStep]) ignitionSteps[ignitionStep].click();
+if (viewIndex === ignitionView && ignitionSteps[ignitionStep]) ignitionSteps[ignitionStep].click();
 
 const events = document.getElementById('events');
 if (events) {
@@ -110,4 +160,14 @@ if (dwell) {
   }
   document.getElementById('dwell-control').oninput = updateDwell;
   updateDwell();
+}
+const ns=document.getElementById('ns');
+if(ns){
+  function updateCorrection(){
+    const seconds=Number(ns.value)*1e-9;
+    document.getElementById('tau').textContent=ns.value+' ns';
+    document.getElementById('corrected').textContent=Math.round(1e6/(1-1e6*seconds)).toLocaleString('en-US')+' cps';
+  }
+  ns.addEventListener('input',updateCorrection);
+  updateCorrection();
 }

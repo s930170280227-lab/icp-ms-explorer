@@ -12,31 +12,59 @@
 <main class="lesson module" id="overlap">
   <header>
     <a class="back return" href="interference.html">← 返回質譜干擾查詢</a>
-    <span>質譜干擾　／　延伸閱讀</span>
+    <a href="../index.html">返回首頁</a>
   </header>
   <div class="intro">
     <h1>質譜干擾判讀 <span lang="en">Mass spectral interferences</span></h1>
-    <p>當兩種離子的整數質荷比（mass-to-charge ratio, m/z）相同，一般四極柱難以將它們分開。此時測得的訊號可能同時來自待測離子與干擾離子。</p>
+    <p>兩種離子的整數質荷比（mass-to-charge ratio, m/z）相同時，一般四極柱難以分開兩者，量到的是兩者的總訊號。</p>
   </div>
   <div class="panel work">
     <div class="viewer">
-      <div class="tabs" role="group" aria-label="選擇圖解"><button aria-pressed="true" aria-controls="fig0 note0">同重素</button><button aria-pressed="false" aria-controls="fig1 note1">多原子離子</button><button aria-pressed="false" aria-controls="fig2 note2">氬氧離子</button></div>
-      <div class="frame" id="fig0"><svg class="figure" role="img" aria-label="同重素干擾" viewBox="0 0 640 238"><rect x="22" y="25" width="187" height="75" rx="16" class="pale"/><rect x="22" y="132" width="187" height="75" rx="16" fill="#fff3d9" stroke="#e1b769"/><text x="116" y="72" class="chem">⁵⁸Ni⁺</text><text x="116" y="179" class="chem">⁵⁸Fe⁺</text><path d="M210 62H253L332 116H391l-10-7m10 7-10 7" class="jet"/><path d="M210 170H253L332 116" class="lost"/><text x="302" y="200" class="gold">質量數同為 58</text><path d="M421 41V183H600" class="lead"/><path d="M510 183V57" class="ray"/><text x="510" y="30" >重疊的訊號</text><text x="510" y="213" >m/z 58</text></svg></div>
-      <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="多原子離子干擾" viewBox="0 0 640 238"><rect x="22" y="25" width="187" height="75" rx="16" class="pale"/><rect x="22" y="132" width="187" height="75" rx="16" fill="#fff3d9" stroke="#e1b769"/><text x="116" y="72" class="chem">⁷⁵As⁺</text><text x="116" y="179" class="chem">⁴⁰Ar³⁵Cl⁺</text><path d="M210 62H253L332 116H391l-10-7m10 7-10 7" class="jet"/><path d="M210 170H253L332 116" class="lost"/><text x="302" y="200" class="gold">40 + 35 = 75</text><path d="M421 41V183H600" class="lead"/><path d="M510 183V57" class="ray"/><text x="510" y="30" >重疊的訊號</text><text x="510" y="213" >m/z 75</text></svg></div>
-      <div class="frame" id="fig2" hidden><svg class="figure" role="img" aria-label="氬與氧形成的離子" viewBox="0 0 640 238"><rect x="22" y="25" width="187" height="75" rx="16" class="pale"/><rect x="22" y="132" width="187" height="75" rx="16" fill="#fff3d9" stroke="#e1b769"/><text x="116" y="72" class="chem">⁵⁶Fe⁺</text><text x="116" y="179" class="chem">⁴⁰Ar¹⁶O⁺</text><path d="M210 62H253L332 116H391l-10-7m10 7-10 7" class="jet"/><path d="M210 170H253L332 116" class="lost"/><text x="302" y="200" class="gold">40 + 16 = 56</text><path d="M421 41V183H600" class="lead"/><path d="M510 183V57" class="ray"/><text x="510" y="30" >重疊的訊號</text><text x="510" y="213" >m/z 56</text></svg></div>
-      <p class="caption">一價離子的質荷比相同時，四極柱會讓兩者一起通過。</p>
+      <div class="tabs" role="group" aria-label="選擇圖解">
+        <button aria-pressed="true" aria-controls="note0" data-ion="⁵⁸Ni⁺" data-interferent="⁵⁸Fe⁺" data-mass="58" data-query="58Ni">同重素</button>
+        <button aria-pressed="false" aria-controls="note1" data-ion="⁷⁵As⁺" data-interferent="⁴⁰Ar³⁵Cl⁺" data-mass="75" data-query="75As">氬氯離子</button>
+        <button aria-pressed="false" aria-controls="note2" data-ion="⁵⁶Fe⁺" data-interferent="⁴⁰Ar¹⁶O⁺" data-mass="56" data-query="56Fe">氬氧離子</button>
+      </div>
+      <div class="frame">
+        <svg class="figure" role="img" id="peaks" viewBox="0 0 640 244" aria-label="待測離子和干擾離子的訊號在同一質荷比相加">
+          <g transform="translate(8 0)">
+            <text x="87" y="25">待測離子</text>
+            <text x="87" y="59" class="chem teal" id="ion0">⁵⁸Ni⁺</text>
+            <path d="M7 76V201H166M87 202v5" class="lead"/>
+            <path id="peak0" fill="#daf3ec" stroke="#087d79" stroke-width="3.5"/>
+            <text x="87" y="232" class="mass">m/z 58</text>
+          </g>
+          <g transform="translate(232 0)">
+            <text x="87" y="25">干擾離子</text>
+            <text x="87" y="59" class="chem gold" id="ion1">⁵⁸Fe⁺</text>
+            <path d="M7 76V201H166M87 202v5" class="lead"/>
+            <path id="peak1" fill="#fce7d2" stroke="#ae5716" stroke-width="3.5"/>
+            <text x="87" y="232" class="mass">m/z 58</text>
+          </g>
+          <g transform="translate(456 0)">
+            <text x="87" y="25">兩者同時存在</text>
+            <text x="87" y="59" class="chem blue" id="ion2">總訊號</text>
+            <path d="M7 76V201H166M87 202v5" class="lead"/>
+            <path id="peak2" fill="#fce7d2" stroke="#245d9f" stroke-width="3.5"/>
+            <path id="contribution" fill="#daf3ec" stroke="#087d79" stroke-dasharray="5 4" stroke-width="2"/>
+            <text x="87" y="232" class="mass">m/z 58</text>
+          </g>
+          <text x="207" y="149" class="chem">+</text><text x="432" y="149" class="chem">=</text>
+        </svg>
+      </div>
+      <label class="strength">干擾訊號 <span>無</span><input type="range" id="strength" min="0" max="50" value="36" aria-label="干擾訊號強度"><span>強</span></label>
     </div>
     <div class="discussion">
       <div aria-live="polite" aria-atomic="true">
-        <div id="note0"><h2>同重素干擾</h2><p>鐵與鎳是不同元素，⁵⁸Fe 和 ⁵⁸Ni 的質量數都是 58。分析 ⁵⁸Ni⁺ 時，樣品中的 ⁵⁸Fe⁺ 也可能對 m/z 58 的訊號有貢獻。</p></div>
-        <div id="note1" hidden><h2>多原子離子干擾</h2><p>以砷為例，⁴⁰Ar 與 ³⁵Cl 形成的 ⁴⁰Ar³⁵Cl⁺，整數質荷比也是 75。若未區分這兩者，把全部訊號歸給 ⁷⁵As⁺，就可能高估砷的含量。</p></div>
-        <div id="note2" hidden><h2>氬與氧形成的離子</h2><p>⁴⁰Ar¹⁶O⁺ 與 ⁵⁶Fe⁺ 的訊號可能重疊。若改用另一個鐵同位素，仍須分別考量該同位素的天然豐度及可能的干擾。</p></div>
+        <div id="note0"><h2>同重素干擾</h2><p>⁵⁸Ni 和 ⁵⁸Fe 是不同元素的同重素。若把 m/z 58 的訊號全歸給鎳，樣品中的 ⁵⁸Fe⁺ 就會使鎳的測值偏高。</p></div>
+        <div id="note1" hidden><h2>多原子離子干擾</h2><p>氬和氯形成的 ⁴⁰Ar³⁵Cl⁺ 也會在 m/z 75 產生訊號，可能使砷的測值偏高。</p></div>
+        <div id="note2" hidden><h2>多原子離子干擾</h2><p>⁴⁰Ar¹⁶O⁺ 會干擾 ⁵⁶Fe⁺ 的量測。若改測其他鐵同位素，須一併考量天然豐度與可能的干擾。</p></div>
       </div>
+      <a id="example" href="interference.html?q=58Ni">查詢 ⁵⁸Ni⁺ 的干擾</a>
     </div>
   </div>
   <footer>
-    <a rel="next" href="../index.html">返回首頁</a>
-    <a href="../references.html#overlap">參考資料</a>
+    <a style="margin-left:auto" href="../references.html#overlap">參考資料</a>
   </footer>
 </main>
 </body>

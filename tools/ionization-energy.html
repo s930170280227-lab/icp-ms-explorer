@@ -6,14 +6,20 @@
   <title>游離能表 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css">
   <link rel="stylesheet" href="../css/tools.css">
+  <script defer src="../data/isotopes.js"></script>
   <script defer src="../data/energies.js"></script>
+  <script defer src="../js/tool-nav.js"></script>
   <script defer src="../js/energy.js"></script>
 </head>
 <body>
 <main class="tool" id="energy">
   <header>
-    <a class="back" id="origin" href="../components/ionization.html">← 返回游離能</a>
-    <nav><a href="periodic-table.html" id="periodic-link">元素週期表</a><a href="../index.html">返回首頁</a></nav>
+    <a class="back" id="origin" href="../index.html">← 返回首頁</a>
+    <nav aria-label="學習工具">
+      <a id="periodic-link" href="periodic-table.html">元素週期表</a>
+      <a id="see-energy" href="ionization-energy.html" aria-current="page">游離能表</a>
+      <a id="query-link" href="interference.html">質譜干擾查詢</a>
+    </nav>
   </header>
   <div class="head">
     <h1>游離能表 <span lang="en">Ionization energies</span></h1>
@@ -29,7 +35,7 @@
     <div id="energy-results"></div>
     <div class="pages"><button id="prior">上一頁</button><select id="position" aria-label="原子序範圍"></select><button id="more">下一頁</button></div>
   </div>
-  <footer><span>[ ] 半經驗值　( ) 理論值　— 不適用</span><a href="../references.html#ionization-energy">參考資料</a></footer>
+  <footer><span>[ ] 依實驗資料估算　( ) 理論計算等非實驗值　氫只有一個電子，沒有第二游離能。</span><a href="../references.html#ionization-energy">參考資料</a></footer>
 </main>
 </body>
 </html>

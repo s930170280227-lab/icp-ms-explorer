@@ -6,11 +6,12 @@
 
 | 要修改的內容 | 對應位置 |
 | --- | --- |
-| 首頁的七個步驟、工具入口 | `index.html` |
+| 首頁的七個部件、三個工具入口 | `index.html` |
 | 全站共用參考資料與圖像出處 | `references.html` |
 | 霧化器剖面與噴嘴 | `components/nebulizer.html`、`css/nebulizer.css`、`js/nebulizer.js` |
 | 各部件、白努利定理、游離能與延伸入口 | `components/`、`css/lesson.css`、`js/lesson.js`、`js/bernoulli.js` |
 | 元素週期表與天然豐度、質譜干擾查詢與判讀 | `tools/`、`css/tools.css`、`js/tools.js` |
+| 三個工具的導覽、保留查詢狀態及換頁快捷鍵 | `js/tool-nav.js` |
 | 游離能表 | `tools/ionization-energy.html`、`data/energies.js`、`js/energy.js` |
 | 部件圖片 | `assets/`，檔名對應部件頁 |
 | 配色、版面、滑鼠與鍵盤回饋 | `css/site.css` |
@@ -20,7 +21,9 @@
 
 以桌機為主。每頁與所有切換狀態不可高於同寬首頁，較長的內容另設可返回的子頁。更新前先檢查操作與尺寸，再將網站檔案提交到 main。GitHub Pages 從根目錄發布。請只在這個儲存庫維護網站，不要上傳外層書籍、草稿或實驗室資料。
 
-四極柱的兩個延伸單元為 `components/cell.html`（反應／碰撞室）與 `components/msms.html`（串聯質譜）。
+延伸單元包括樣品導入方式、霧化與傳送效率、電漿分區與操作條件、質量掃描與解析度、偵測模式與無感時間、從訊號到濃度、同位素與天然豐度。各頁出處列於 `references.html`。
+
+四極柱的延伸單元另有 `components/cell.html`（反應／碰撞室）與 `components/msms.html`（串聯質譜）。
 
 ## 圖片出處
 
