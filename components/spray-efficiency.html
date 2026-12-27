@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>霧滴篩選與傳送效率 ｜ ICP-MS Explorer</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/lesson.css">
+  <script defer src="../js/lesson.js"></script>
+</head>
+<body>
+<main class="lesson module" id="spray-efficiency">
+  <header><a class="back return" href="spray-chamber.html">← 返回霧化室</a><span>樣品導入　02 / 07</span></header>
+  <div class="intro"><h1>霧滴篩選與傳送效率</h1>
+    <p>霧化室讓較小的霧滴隨氬氣進入炬管。傳送效率（transport efficiency）表示導入的樣品或分析物有多少能到達電漿。</p>
+  </div>
+  <div class="panel work">
+    <div class="viewer">
+      <div class="tabs" role="group" aria-label="霧化室原理"><button aria-pressed="true" aria-controls="fig0 note0">傳送效率</button><button aria-pressed="false" aria-controls="fig1 note1">粒徑分布</button><button aria-pressed="false" aria-controls="fig2 note2">霧化室比較</button><button aria-pressed="false" aria-controls="fig3 note3">冷卻</button></div>
+      <div class="frame" id="fig0"><table><thead><tr><th>傳送至電漿的量</th><th>比例</th><th>導入方式</th></tr></thead><tbody>
+<tr><th>樣品量</th><td>約 2%</td><td>傳統液體樣品導入系統</td></tr>
+<tr><th>樣品量</th><td>少於 10%</td><td>霧化器搭配霧化室</td></tr>
+<tr><th>分析物量</th><td>約 1%</td><td>水溶液經氣動霧化</td></tr>
+</tbody></table><p class="caption">樣品比例以原始樣品量為基準，分析物比例以導入的分析物量為基準。</p></div>
+      <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="霧化器出口的霧滴粒徑分布較廣，經霧化室後以直徑約 5 至 6 微米的霧滴居多。兩圖使用不同的橫軸刻度。" viewBox="0 0 640 238"><text class="small" transform="translate(22,110) rotate(-90)">相對豐度</text><g transform="translate(45 0)"><text x="128" y="25">霧化器出口</text><path class="lead" d="M0 39V174H262"/><rect x="2.0" y="46" width="16.6" height="128" fill="#3973ab"/><text x="9.8" y="194" class="small">8</text><rect x="21.6" y="125" width="16.6" height="49" fill="#3973ab"/><rect x="41.2" y="152" width="16.6" height="22" fill="#3973ab"/><text x="49.0" y="194" class="small">20</text><rect x="60.8" y="144" width="16.6" height="30" fill="#3973ab"/><rect x="80.5" y="161" width="16.6" height="13" fill="#3973ab"/><text x="88.3" y="194" class="small">32</text><rect x="100.1" y="166" width="16.6" height="8" fill="#3973ab"/><rect x="119.7" y="169" width="16.6" height="5" fill="#3973ab"/><text x="127.5" y="194" class="small">44</text><rect x="139.3" y="171" width="16.6" height="3" fill="#3973ab"/><rect x="158.9" y="173" width="16.6" height="1" fill="#3973ab"/><text x="166.7" y="194" class="small">56</text><rect x="178.5" y="173" width="16.6" height="1" fill="#3973ab"/><rect x="198.2" y="172" width="16.6" height="2" fill="#3973ab"/><text x="206.0" y="194" class="small">68</text><rect x="217.8" y="168" width="16.6" height="6" fill="#3973ab"/><rect x="237.4" y="168" width="16.6" height="6" fill="#3973ab"/><text x="245.2" y="194" class="small">80</text></g><g transform="translate(353 0)"><text x="128" y="25">霧化室出口</text><path class="lead" d="M0 39V174H262"/><rect x="2.0" y="156" width="22.5" height="18" fill="#06847d"/><text x="12.8" y="194" class="small">2</text><rect x="27.5" y="138" width="22.5" height="36" fill="#06847d"/><text x="38.3" y="194" class="small">3</text><rect x="53.0" y="94" width="22.5" height="80" fill="#06847d"/><text x="63.8" y="194" class="small">4</text><rect x="78.5" y="58" width="22.5" height="116" fill="#06847d"/><text x="89.3" y="194" class="small">5</text><rect x="104.0" y="63" width="22.5" height="111" fill="#06847d"/><text x="114.8" y="194" class="small">6</text><rect x="129.5" y="116" width="22.5" height="58" fill="#06847d"/><text x="140.3" y="194" class="small">7</text><rect x="155.0" y="151" width="22.5" height="23" fill="#06847d"/><text x="165.8" y="194" class="small">8</text><rect x="180.5" y="165" width="22.5" height="9" fill="#06847d"/><text x="191.3" y="194" class="small">9</text><rect x="206.0" y="170" width="22.5" height="4" fill="#06847d"/><text x="216.8" y="194" class="small">10</text><rect x="231.5" y="172" width="22.5" height="2" fill="#06847d"/><text x="242.3" y="194" class="small">11</text></g><text x="320" y="228">霧滴直徑（µm）</text></svg><p class="caption">兩圖的粒徑刻度不同。柱高依原圖的相對高度重繪。</p></div>
+      <div class="frame" id="fig2" hidden><table><thead><tr><th>構造</th><th>Scott 雙通式<br><span lang="en">Double-pass</span></th><th>旋流式<br><span lang="en">Cyclonic</span></th></tr></thead><tbody>
+<tr><th>氣流</th><td>經內管後折返 180°，沿外室流出</td><td>沿切線進入，在室內旋轉</td></tr>
+<tr><th>大霧滴</th><td>沉降後由排液管排出</td><td>撞上室壁，沿壁流下</td></tr>
+<tr><th>小霧滴</th><td>隨氣流經內外管間的環隙離開</td><td>隨氣流從上方出口離開</td></tr></tbody></table></div>
+      <div class="frame" id="fig3" hidden><svg class="figure" role="img" aria-label="降低霧化室溫度可降低溶劑蒸氣壓，減少進入電漿的水蒸氣與氧化物的生成。" viewBox="0 0 640 238"><rect x="143" y="8" width="354" height="46" rx="12" class="pale"/><text x="320" y="38">冷卻霧化室</text><path class="jet" d="M320 55v27l-7-8m7 8 7-8M320 127v25l-7-8m7 8 7-8"/><text x="320" y="111">溶劑蒸氣壓降低</text><rect x="83" y="158" width="474" height="71" rx="12" class="pale"/><text x="320" y="186">進入電漿的水蒸氣減少</text><text x="320" y="214">氧化物離子的生成減少</text></svg></div>
+    </div>
+    <div class="discussion" aria-live="polite">
+      <div id="note0"><h2>有多少樣品到達電漿？</h2><p>傳統導入系統中，通常只有少於 10% 的樣品到達電漿，約 2% 是其中一個例子。實際比例隨樣品性質及導入方式而變。</p><p>約 1% 指水溶液經氣動霧化後，送達電漿的待測元素占原先吸入量的比例。</p></div>
+      <div id="note1" hidden><h2>霧滴的大小如何改變？</h2><p>霧化器產生的霧滴大小不一，圖中可見直徑達 80&nbsp;µm 的霧滴。經霧化室篩選後，粒徑分布變窄，以 5 至 6&nbsp;µm 的霧滴最多。</p><p>大霧滴需要更多能量才能蒸發溶劑，容易使電漿局部不穩定，造成訊號波動。</p></div>
+      <div id="note2" hidden><h2>構造如何影響沖洗時間？</h2><p>更換樣品時，須先沖掉前一個樣品的殘留。旋流式霧化室的內部容積通常較小，約 20 至 40&nbsp;mL，所需的沖洗時間（washout time）也較短。</p><p>以 Scott 雙通式為例，直徑小於約 10&nbsp;µm 的霧滴較容易隨氣流折返，進入炬管。</p></div>
+      <div id="note3" hidden><h2>為什麼要冷卻霧化室？</h2><p>以水溶液為例，降低霧化室的溫度可減少帶入電漿的水蒸氣，有助於降低氧化物離子造成的干擾。</p><p>可以用循環冷卻水或熱電冷卻器（Peltier cooler）控制溫度。維持溫度穩定也有助於減少訊號漂移。</p></div>
+    </div>
+  </div>
+  <footer><a rel="next" href="plasma.html">電漿 →</a><a href="../references.html#spray-efficiency">參考資料</a></footer>
+</main>
+</body>
+</html>

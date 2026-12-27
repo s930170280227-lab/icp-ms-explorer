@@ -14,6 +14,8 @@ if(params.get('src')==='periodic'){
   if([0,1,2].includes(from))origin.search='?view='+from;
   const parent=Number(params.get('parent'));
   if(Number.isInteger(parent)&&parent>0&&parent<5)origin.search+='&from='+parent;
+  const step=Number(params.get('step'));
+  if(parent===1 && Number.isInteger(step) && step>0 && step<5)origin.search+='&step='+step;
 }
 energies.forEach(([symbol],i)=>$('options').append(new Option('原子序 '+(i+1),symbol)));
 for(let i=0;i<pages;i++){

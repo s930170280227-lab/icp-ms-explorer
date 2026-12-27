@@ -51,7 +51,7 @@ function select(e,m=most(e)) {
   $('error').hidden=true;
   $('find').value=e.s;
   $('symbol').textContent=e.s;
-  $('see-energy').search=e.z<=108?'?src=periodic&q='+e.s:'?src=periodic&origin='+e.s;
+  $('see-energy').search='?src=periodic&q='+e.s;
   $('name').textContent=named(e);
   const old=$('periodic').querySelector('[aria-pressed=true]');
   if(old)old.setAttribute('aria-pressed','false');

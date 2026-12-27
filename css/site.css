@@ -42,17 +42,24 @@ svg {width:1.58em;height:1.58em;stroke:var(--teal);stroke-width:2.25;stroke-line
 footer {text-align:right;margin:14px 8px 0;font-size:14px}
 footer a {display:inline-block;color:var(--text);padding:10px 4px}
 footer a:hover,.bibliography a:hover {color:var(--dark);text-decoration:underline;text-underline-offset:4px}
-.sub.bibliography {max-width:1120px;padding:4px 8px}
+.bibliography {width:min(94%,1100px);padding:4px 0;color:var(--text)}
 .bibliography h1 {margin:0 0 8px;font-size:26px}
-.bibliography header,.bibliography .back {padding-left:0}
-.bibliography ul {margin:0;padding:0;list-style:none}
-.bibliography li {font-size:15px;line-height:1.34;padding:2px 0;break-inside:avoid;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
-.bibliography li a {color:var(--teal);font-weight:600;text-wrap:pretty}
-.bibliography li span {font-size:14px;color:var(--text)}
-@media(min-width:820px) {
-  .bibliography ul {columns:2;column-gap:4%}
-  .bibliography li {padding:1px 0}
-  .bibliography li:nth-child(7) {break-before:column}
+.bibliography header,.bibliography .back {padding:5px 0;font-size:14px}
+.sources {display:grid;grid-template-columns:36% 1fr;border:1px solid var(--edge);border-radius:20px;box-shadow:var(--shadow)}
+.sources nav {display:grid;grid-template-columns:1fr 1fr;background:#f1faf9;padding:12px;gap:4px;border-radius:20px 0 0 20px;align-content:start}
+.sources nav a {font-size:clamp(14px,1.3vw,16px);font-weight:600;padding:5px 4px;text-align:center;line-height:1.55;border-radius:10px}
+.sources nav a:hover {background:white;text-decoration:none}
+.sources [aria-current=page],.sources [aria-current=page]:hover {background:var(--teal);color:white}
+.source-detail {padding:16px 23px}
+.sources h2 {display:block;margin:0;color:var(--dark);font-size:21px}
+.sources h2::before,.sources h2::after {display:none}
+.sources ul {padding:0;margin:6px 0 0;list-style:none}
+.sources li {font-size:clamp(14px,1.35vw,16px);line-height:1.55;padding:7px 0;overflow-wrap:anywhere}
+.sources li+li {border-top:1px solid #ddecf0}
+.sources li a {color:var(--teal);font-weight:600}
+@media(max-width:900px){
+  .sources {grid-template-columns:1fr}
+  .sources nav {border-radius:20px 20px 0 0;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
 }
 summary {cursor:pointer;width:fit-content;margin:auto;padding:.4em .9em}
 .sub {max-width:1060px;padding:clamp(10px,3vw,42px) 0}

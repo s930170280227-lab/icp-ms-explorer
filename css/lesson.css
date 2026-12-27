@@ -77,3 +77,20 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 .discussion .extensions a {border:0;white-space:nowrap}
 #tandem .discussion h2 {font-size:18px}
 #cell .figure .chem,#tandem .figure .chem {font-size:24px}
+#spray-efficiency table {border-collapse:collapse;width:100%;font-size:clamp(14px,1.3vw,16px);line-height:1.45;color:var(--text);text-align:left}
+#spray-efficiency :is(td,th) {padding:9px 10px;border-bottom:1px solid var(--edge)}
+#spray-efficiency th {white-space:nowrap;color:var(--dark)}
+#spray-efficiency thead {background:#e5f5f3}
+#spray-efficiency #fig0 td:first-of-type {white-space:nowrap;color:var(--dark);font-weight:bold}
+#spray-efficiency .caption {margin:10px 0 0}
+#spray-efficiency .frame {min-height:clamp(212px,20vw,260px);display:grid;align-content:center}
+#spray-efficiency .frame[hidden] {display:none}
+#spray-efficiency .discussion p {line-height:1.62}
+#ignition {display:flex;justify-content:center;gap:4px;width:100%;flex-wrap:wrap}
+#ignition[hidden] {display:none}
+#ignition button {font-size:clamp(14px,1.25vw,16px);color:var(--dark);line-height:1.6;padding:3px 7px;border-radius:8px}
+#ignition button:hover {background:#e6f7f4}
+#ignition [aria-pressed=true] {background:#d3f2ed;box-shadow:inset 0 -2px var(--teal)}
+#plasma .discussion p {line-height:1.6}
+#spray-chamber .discussion p {line-height:1.6}
+#spray-chamber .tabs button {padding-inline:9px}
