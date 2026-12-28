@@ -39,20 +39,8 @@ const chapters = [
   trigger.textContent = '目錄';
   trigger.setAttribute('aria-haspopup','dialog');
   trigger.setAttribute('aria-label','開啟課程目錄');
-  if (start) {
-    start.append(trigger);
-    // Google Sites scales the embedded viewport down to a few lines on phones.
-    if (window.self !== window.top) {
-      const link = document.createElement('a');
-      link.className = 'open-page';
-      link.href = base.href;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = '另開閱讀';
-      link.setAttribute('aria-label','另開閱讀（在新分頁開啟 ICP-MS Explorer）');
-      start.append(link);
-    }
-  } else back.after(trigger);
+  if (start) start.append(trigger);
+  else back.after(trigger);
 
   function tree(pages) {
     const list = document.createElement('ul');
