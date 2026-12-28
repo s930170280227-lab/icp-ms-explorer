@@ -170,6 +170,8 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 .figure .stop {stroke:#a64e13;stroke-width:4}
 :is(#cell,#tandem,#tof,#mcp) .figure text {font-size:19px}
 #cell .figure .chem,#tandem .figure .chem {font-size:23px}
+#tandem .measurement-model {text-align:center;font-size:14px;font-weight:600;color:var(--dark)}
+#tandem .frame:has(#stages[hidden]) .measurement-model {display:none}
 #tof .figure .arrival {font-size:18px}
 .lesson .intro p {text-wrap:pretty}
 .lesson :is(h1,h2),.lesson :is(h1,h2) span {text-wrap:balance}
@@ -293,7 +295,8 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
   .module:has(.variants) .viewer {padding-block:6px;gap:4px}
   .module:has(.variants) .tabs button {padding-block:6px}
   :is(#cell,#tandem,#tof) .frame {max-width:min(52vw,608px)}
-  :is(#cell,#tandem,#tof) .work {min-height:clamp(307px,calc(19.4vw + 114px),350px)}
+  :is(#cell,#tof) .work {min-height:clamp(307px,calc(19.4vw + 114px),350px)}
+  #tandem .work {min-height:clamp(310px,calc(19.4vw + 127px),354px)}
   #interface .work {min-height:clamp(286px,calc(17.6vw + 116px),355px)}
   #plasma .work {min-height:clamp(286px,calc(19vw + 106px),361px)}
   #detector .work,#mass-scan .work {min-height:clamp(288px,calc(17.6vw + 100px),339px)}
