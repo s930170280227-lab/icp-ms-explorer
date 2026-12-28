@@ -20,7 +20,7 @@
   <div class="panel work">
     <div class="viewer">
       <div class="tabs" role="group" aria-label="串聯質譜圖解">
-        <button aria-pressed="true" aria-controls="fig0 note0 cap0">儀器配置</button>
+        <button aria-pressed="true" aria-controls="fig0 note0">儀器配置</button>
         <button aria-pressed="false" aria-controls="fig1 note1 cap1" data-topic="量測方式">相同質荷比</button>
         <button aria-pressed="false" aria-controls="fig2 note2 cap2" data-topic="量測方式">質量轉移</button>
       </div>
@@ -94,7 +94,6 @@
           </g>
         </svg>
       </div>
-      <p class="caption" id="cap0">單四極柱只在反應室後篩選，圖中兩款機型在室前、室後各篩選一次。</p>
       <p class="caption" id="cap1" hidden>依 iCAP TQe 的編號，Q1 和 Q3 都選擇 m/z&nbsp;51。</p>
       <p class="caption" id="cap2" hidden>依 iCAP TQe 的編號，Q1 選擇 m/z&nbsp;51，Q3 選擇 m/z&nbsp;67。</p>
     </div>
@@ -102,8 +101,9 @@
       <div aria-live="polite" aria-atomic="true">
         <div id="note0">
           <h2>為什麼 Q2 的位置不同？</h2>
+          <p>單四極柱只在反應室後篩選離子。串聯質譜多了室前篩選，能減少其他離子參與反應。</p>
           <p><b>Thermo Scientific iCAP TQe</b> 採用三重四極柱設計。Q1 和 Q3 依質荷比（m/z）篩選離子，中間的 Q2 是反應／碰撞室。</p>
-          <p><b>Agilent 8900</b> 的反應／碰撞室使用八極桿。原廠將室前、室後的四極柱分別稱為 Q1、Q2，所以這裡的 Q2 負責第二次質量篩選。</p>
+          <p><b>Agilent 8900</b> 的反應／碰撞室使用八極桿。室前的四極柱稱為 Q1，室後負責第二次篩選的四極柱稱為 Q2。</p>
         </div>
         <div id="note1" hidden>
           <h2>相同質荷比 <span lang="en">On-mass</span></h2>
