@@ -6,7 +6,7 @@ const theory = document.querySelector('.theory');
 const params = new URLSearchParams(location.search);
 const captions = {
   cut: byId('caption').textContent,
-  photo: '水樣由左側毛細管進入，氬氣由下方接頭進入。',
+  photo: '樣品溶液由左側毛細管進入，氬氣由下方接頭進入。',
   tip: '中央為樣品毛細管，氬氣流經毛細管外圍的環形間隙。'
 };
 function remember() {
@@ -27,9 +27,9 @@ function update() {
   byId('instrument').dataset.state = state;
   const result = {
     mist: ['形成氣溶膠', '霧滴仍是液體，隨氬氣進入霧化室。'],
-    air: ['只有氬氣通過', '停止供應水樣後，待毛細管內的水樣用盡，便不再產生霧滴。'],
-    drip: ['水樣滴落', '若持續供應水樣而未通入氬氣，水樣會在管口聚成液滴。'],
-    off: ['停止霧化', '水樣與氬氣均已停止供應。']
+    air: ['只有氬氣通過', '停止導入樣品後，毛細管內剩餘的樣品溶液流完，就不再產生霧滴。'],
+    drip: ['樣品溶液滴落', '若持續導入樣品而未通入氬氣，樣品溶液會在管口聚成液滴。'],
+    off: ['停止霧化', '已停止導入樣品和通入氬氣。']
   }[state];
   byId('state').textContent = result[0];
   byId('result').textContent = result[1];

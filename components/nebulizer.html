@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>同心式霧化器 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css?v=keys1">
-  <link rel="stylesheet" href="../css/nebulizer.css?v=tabs3">
-  <link rel="stylesheet" href="../css/motion.css?v=tabs3">
+  <link rel="stylesheet" href="../css/nebulizer.css?v=controls4">
+  <link rel="stylesheet" href="../css/motion.css?v=controls4">
   <script defer src="../js/motion.js?v=tabs3"></script>
-  <script src="../js/nebulizer.js?v=motion1" defer></script>
+  <script src="../js/nebulizer.js?v=controls4" defer></script>
 </head>
 <body>
 <main class="lesson">
@@ -29,11 +29,11 @@
         <button data-view="tip" aria-pressed="false">噴嘴</button>
       </div>
       <div class="stage">
-        <svg hidden id="photo" class="drawing" viewBox="0 0 640 268" role="img" aria-label="霧化器實物。水樣從左側細管進入，氬氣從下方接頭進入，右端為噴嘴。">
+        <svg hidden id="photo" class="drawing" viewBox="0 0 640 268" role="img" aria-label="霧化器實物。樣品溶液從左側細管進入，氬氣從下方接頭進入，右端為噴嘴。">
           <image href="../assets/nebulizer.png" x="28" y="-47" width="500" height="357"/>
           <path class="leaders" d="M66 103V57H85M295 222H323"/>
           <g class="labels">
-            <text x="92" y="64" fill="#2462ae">水樣入口</text>
+            <text x="92" y="64" fill="#2462ae">樣品入口</text>
             <text x="335" y="230" fill="#087d79">氬氣入口</text>
           </g>
         </svg>
@@ -47,7 +47,7 @@
             <marker id="waterArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3" orient="auto"><path fill="#2462ae" d="M0 0 10 5 0 10Z"/></marker>
           </defs>
         </svg>
-        <svg id="cut" class="drawing" viewBox="0 0 640 268" role="img" aria-label="同心式霧化器剖面。水樣由左往右經過中央毛細管。氬氣從下方側管流入外圈，在尖端與水樣相遇。">
+        <svg id="cut" class="drawing" viewBox="0 0 640 268" role="img" aria-label="同心式霧化器剖面。樣品溶液由左往右流經中央毛細管。氬氣從下方側管流入外圈，在尖端與樣品溶液相遇。">
           <g class="glass">
             <path d="M121 110V57H302C373 57 424 82 506 91V98C424 91 373 70 302 70H135V110Z"/>
             <path d="M121 130V183H197V232H210V170H135V130Z"/>
@@ -71,13 +71,13 @@
           <path class="drip" fill="#459bd7" d="M502 120Q502 129 495 142A10 10 0 1 0 514 142Q506 126 502 120"/>
           <g class="leaders"><path d="M60 120V72M223 213H270M351 106V35H312"/><path class="mist" d="M560 145V194"/></g>
           <g class="labels">
-            <text x="19" y="62" fill="#2462ae">水樣</text>
+            <text x="19" y="62" fill="#2462ae">樣品</text>
             <text x="280" y="220" fill="#087d79">氬氣 Ar</text>
             <text x="189" y="39">中央毛細管</text>
             <text x="522" y="221" class="mist">氣溶膠</text>
           </g>
         </svg>
-        <svg hidden id="tip" class="drawing" viewBox="0 0 640 268" role="img" aria-label="噴嘴縱剖面與正面。水樣走中央通道，氣體走外圍的環形空隙。">
+        <svg hidden id="tip" class="drawing" viewBox="0 0 640 268" role="img" aria-label="噴嘴縱剖面與正面。樣品溶液流經中央通道，氬氣流經外圍的環形空隙。">
           <g class="glass">
             <path d="M10 18Q130 18 265 78V98Q130 56 10 56ZM10 250Q130 250 265 190V170Q130 212 10 212Z"/>
             <path d="M10 105H259V119H10ZM10 149H259V163H10Z"/>
@@ -97,10 +97,10 @@
           </g>
           <g class="labels">
             <path class="leaders" fill="none" d="M161 129V32H315M176 185 292 231H322M577 149 603 212H568L556 222"/>
-            <text x="320" y="44" fill="#2462ae">水樣</text>
+            <text x="320" y="44" fill="#2462ae">樣品</text>
             <text x="329" y="239" fill="#087d79">氬氣</text>
             <text x="534" y="37" text-anchor="middle">正面</text>
-            <text x="534" y="142" class="water" fill="#2462ae" text-anchor="middle">水</text>
+            <text x="534" y="140" class="water" fill="#2462ae" text-anchor="middle" style="font-size:17px">樣品</text>
             <text x="534" y="243" fill="#087d79" text-anchor="middle">氬氣通道</text>
           </g>
         </svg>
@@ -113,7 +113,7 @@
     <div class="controls">
       <h2>觀察霧化</h2>
       <div class="switches">
-        <label><input id="water" type="checkbox" role="switch" checked><span>供應水樣</span></label>
+        <label><input id="water" type="checkbox" role="switch" checked><span>導入樣品</span></label>
         <label><input id="gas" type="checkbox" role="switch" checked><span>通入氬氣</span></label>
       </div>
       <div class="feedback" role="status" aria-atomic="true">
