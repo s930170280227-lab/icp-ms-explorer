@@ -7,8 +7,10 @@
   <link rel="stylesheet" href="../css/site.css?v=keys1">
   <link rel="stylesheet" href="../css/lesson.css?v=controls4">
   <link rel="stylesheet" href="../css/motion.css?v=controls4">
+  <link rel="stylesheet" href="../css/range.css?v=fine1">
   <script defer src="../js/motion.js?v=tabs3"></script>
   <script defer src="../js/lesson.js?v=topics1"></script>
+  <script defer src="../js/range.js?v=fine1"></script>
 </head>
 <body>
 <main class="lesson module detail" id="signal">
@@ -75,7 +77,8 @@
         <h2>一秒能記到幾次？</h2>
         <p>每個尖峰代表一次計數。先把量測時間從毫秒換成秒，再用脈衝數除以秒數，就能算出每秒計數（cps）。</p>
         <div id="count-control" class="counter">
-          <label for="events">脈衝數</label><input id="events" type="range" min="0" max="50" value="5"><output id="events-value" for="events"></output>
+          <label for="events">脈衝數</label><output id="events-value" for="events"></output>
+          <input id="events" type="range" min="0" max="50" value="5">
           <label for="duration">量測時間</label><input type="number" id="duration" value="0.1" min="0.000001" step="any" inputmode="decimal"><span>毫秒</span>
         </div>
         <output id="rate" class="calc" for="events duration"></output>

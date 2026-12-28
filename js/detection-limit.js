@@ -36,8 +36,6 @@
   function readout(input, label) {
     set(input.id + '-out', label);
     input.setAttribute('aria-valuetext', label);
-    const portion = (input.value - input.min) / (input.max - input.min);
-    input.style.setProperty('--fill', portion * 100 + '%');
   }
 
   function updateBlank(s) {

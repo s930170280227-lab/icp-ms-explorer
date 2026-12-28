@@ -7,8 +7,10 @@
   <link rel="stylesheet" href="../css/site.css?v=keys1">
   <link rel="stylesheet" href="../css/lesson.css?v=controls4">
   <link rel="stylesheet" href="../css/motion.css?v=controls4">
+  <link rel="stylesheet" href="../css/range.css?v=fine1">
   <script defer src="../js/motion.js?v=tabs3"></script>
   <script defer src="../js/lesson.js?v=topics1"></script>
+  <script defer src="../js/range.js?v=fine1"></script>
 </head>
 <body>
 <main class="lesson module" id="overlap">
@@ -55,7 +57,11 @@
           <text x="207" y="149" class="chem">+</text><text x="432" y="149" class="chem">=</text>
         </svg>
       </div>
-      <label class="strength">干擾訊號 <span>無</span><input type="range" id="strength" min="0" max="50" value="36" aria-label="干擾訊號強度"><span>強</span></label>
+      <div class="strength">
+        <label for="strength">干擾訊號</label><span>無</span>
+        <input type="range" id="strength" min="0" max="50" value="36" aria-label="干擾訊號強度">
+        <span>強</span>
+      </div>
     </div>
     <div class="discussion">
       <div aria-live="polite" aria-atomic="true">

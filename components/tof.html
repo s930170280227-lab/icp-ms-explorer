@@ -7,9 +7,11 @@
   <link rel="stylesheet" href="../css/site.css?v=keys1">
   <link rel="stylesheet" href="../css/lesson.css?v=controls4">
   <link rel="stylesheet" href="../css/motion.css?v=controls4">
+  <link rel="stylesheet" href="../css/range.css?v=fine1">
   <script defer src="../js/motion.js?v=tabs3"></script>
   <script defer src="../js/lesson.js?v=topics1"></script>
   <script defer src="../js/tof.js?v=mz-23"></script>
+  <script defer src="../js/range.js?v=fine1"></script>
 </head>
 <body>
 <main class="lesson module detail" id="tof">
@@ -106,7 +108,10 @@
         <h2>哪一組離子先到？</h2>
         <p>同一批離子經相同電位差加速後，進入無電場的飛行管。質荷比越小，離子速度越快，越早抵達偵測器。</p>
         <p>一次脈衝就能量到多個質荷比的離子。</p>
-        <div class="counter"><label for="flight-time">相對時間</label><input id="flight-time" type="range" min="0" max="100" value="56"><output id="arrivals" for="flight-time"></output></div>
+        <div class="counter">
+          <label for="flight-time">相對時間</label><output id="arrivals" for="flight-time"></output>
+          <input id="flight-time" type="range" min="0" max="100" value="56">
+        </div>
       </div>
       <div id="acceleration" hidden>
         <h2>正交加速 <span lang="en">Orthogonal acceleration</span></h2>

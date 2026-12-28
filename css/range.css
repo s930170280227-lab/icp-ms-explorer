@@ -1,24 +1,83 @@
-/* Keep a large pointer target even where the visible track is thin. */
-.lesson input[type=range] {
-  --slider:var(--teal);
-  --track:linear-gradient(to right,var(--slider) var(--fill),#d5e5ea var(--fill));
-  appearance:none;display:block;cursor:pointer;margin:0;width:100%;height:36px;
-  background:transparent;accent-color:var(--slider);touch-action:pan-y
+/* The native range keeps keyboard, drag and touch behaviour. */
+.fine-range {
+  --key:36px;
+  --space:10px;
+  display:flex;align-items:center;gap:var(--space);min-width:0;width:100%;
+  grid-column:1/-1
 }
-.lesson input[type=range]::-webkit-slider-runnable-track {
-  height:7px;border-radius:7px;background:var(--track)
+.fine-range button {
+  display:grid;place-items:center;flex:none;width:var(--key);height:var(--key);
+  margin:0;padding:0;border:1px solid #bdd7d7;border-radius:50%;
+  color:var(--dark);cursor:pointer;
+  background:linear-gradient(170deg,white,#eff7f8);
+  box-shadow:inset 0 1px 1px white,0 2px 0 #bed4d7,0 4px 7px #18465417;
+  touch-action:manipulation;transition:transform .14s,box-shadow .14s
 }
-.lesson input[type=range]::-moz-range-track {
-  height:7px;border-radius:7px;background:var(--track)
+.fine-range button::before,.fine-range button:last-child::after {
+  content:"";grid-area:1/1;width:12px;height:2px;border-radius:1px;background:currentColor
 }
-.lesson input[type=range]::-webkit-slider-thumb {
-  appearance:none;width:22px;height:22px;margin-top:-7.5px;border-radius:50%;
-  border:3px solid white;background:var(--slider);box-shadow:0 0 0 1px var(--slider),0 2px 5px #10394744
+.fine-range button:last-child::after {transform:rotate(90deg)}
+.fine-range button:disabled {opacity:.4;cursor:default}
+.fine-range button:enabled:active {transform:translateY(1px);box-shadow:inset 0 2px 4px #153c5038}
+.lesson .fine-range input[type=range],.fine-range #area,#tof .fine-range input {
+  --rail:linear-gradient(to right,var(--teal),#18aa97 var(--fill),#d9e7e8 var(--fill));
+  --recess:inset 0 1px 3px #17385338,0 1px 0 white;
+  --grip:linear-gradient(white,white) center/2px 12px no-repeat,
+    linear-gradient(#cffff8,#cffff8) left 14px center/2px 12px no-repeat,
+    linear-gradient(#cffff8,#cffff8) right 14px center/2px 12px no-repeat,
+    linear-gradient(174deg,#179d90,var(--teal) 53%,#066964);
+  --depth:inset 0 1px 2px #d2fff999,0 2px 0 #035e5b,0 4px 7px #1b4b5442;
+  appearance:none;flex:1;display:block;cursor:var(--handle-cursor,grab);min-width:0;width:100%;height:42px;
+  margin:0;padding:0;border:none;background:transparent;touch-action:pan-y
 }
-.lesson input[type=range]::-moz-range-thumb {
-  box-sizing:border-box;width:22px;height:22px;border-radius:50%;
-  border:3px solid white;background:var(--slider);box-shadow:0 0 0 1px var(--slider),0 2px 5px #10394744
+.fine-range input::-webkit-slider-runnable-track {
+  height:8px;border-radius:8px;background:var(--rail);box-shadow:var(--recess)
 }
-.lesson input[type=range]:active {cursor:grabbing}
-.lesson input[type=range]:focus-visible {outline:2px solid var(--slider);outline-offset:2px}
-@media(pointer:coarse){.lesson input[type=range] {height:44px}}
+.fine-range input::-moz-range-track {
+  height:8px;border-radius:8px;background:var(--rail);box-shadow:var(--recess)
+}
+.fine-range input::-webkit-slider-thumb {
+  appearance:none;width:40px;height:26px;margin-top:-9px;border:none;border-radius:10px;
+  background:var(--grip);box-shadow:var(--depth);transform:scale(var(--scale,1));transition:transform .16s
+}
+.fine-range input::-moz-range-thumb {
+  width:40px;height:26px;border:none;border-radius:10px;
+  background:var(--grip);box-shadow:var(--depth);transform:scale(var(--scale,1));transition:transform .16s
+}
+.fine-range :focus-visible {outline:2px solid var(--teal);outline-offset:2px}
+.fine-range input:focus-visible {outline-offset:-2px}
+@media(hover:hover) {
+  .fine-range button:enabled:hover:not(:active) {background:#e1f8f4;transform:translateY(-1px)}
+  .fine-range input:hover {--scale:1.065}
+}
+.fine-range input:active {--handle-cursor:grabbing;--scale:.96}
+@media(pointer:coarse) {
+  .fine-range {--key:44px}
+  .lesson .fine-range input[type=range],.fine-range #area,#tof .fine-range input {height:44px}
+}
+@media(forced-colors:active) {
+  .lesson .fine-range input[type=range] {appearance:auto}
+  .fine-range input::-webkit-slider-thumb {appearance:auto;margin:0}
+}
+
+/* Keep a full travel distance in the narrower discussion columns. */
+.lesson .counter:has(.fine-range) {row-gap:3px}
+@media(min-width:941px) and (max-width:1100px) {
+  #signal #count-control {margin-top:7px}
+  #signal #rate,#signal #note0 p {margin-block:5px 0}
+}
+.counter output {grid-column:2/-1;text-align:right;justify-self:end;font-variant-numeric:tabular-nums}
+.counter label {font-weight:600}
+.counter output,.rate-demo #tau,.venturi #percent {
+  background:#d9f2ee;border-radius:7px;padding:1px 8px;color:var(--dark);font-weight:600
+}
+.rate-demo .fine-range {margin:2px 0 6px}
+.strength {width:min(100%,500px);white-space:nowrap}
+.strength .fine-range {flex:1}
+.fine-range + .ends {margin-inline:46px}
+@media(pointer:coarse){.fine-range + .ends {margin-inline:54px}}
+@media(max-width:480px){
+  .strength {display:grid;grid-template-columns:auto 1fr auto;gap:3px 8px}
+  .strength label {grid-column:1/-1}
+  .strength .fine-range {grid-column:2}
+}

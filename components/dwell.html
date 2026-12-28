@@ -7,8 +7,10 @@
   <link rel="stylesheet" href="../css/site.css?v=keys1">
   <link rel="stylesheet" href="../css/lesson.css?v=controls4">
   <link rel="stylesheet" href="../css/motion.css?v=controls4">
+  <link rel="stylesheet" href="../css/range.css?v=fine1">
   <script defer src="../js/motion.js?v=tabs3"></script>
   <script defer src="../js/lesson.js?v=topics1"></script>
+  <script defer src="../js/range.js?v=fine1"></script>
 </head>
 <body>
 <main class="lesson module detail" id="dwell-time">
@@ -36,8 +38,10 @@
         <p>每個質荷比只量測一點時，將停留時間乘以掃描次數，就得到該點的總積分時間（total integration time）。</p>
       </div>
       <div id="dwell-control" class="counter">
-        <label for="dwell">停留時間</label><input id="dwell" type="range" min="10" max="100" step="10" value="50"><output id="dwell-value" for="dwell"></output>
-        <label for="sweeps">掃描次數</label><input id="sweeps" type="range" min="1" max="40" value="20"><output id="sweeps-value" for="sweeps"></output>
+        <label for="dwell">停留時間</label><output id="dwell-value" for="dwell"></output>
+        <input id="dwell" type="range" min="10" max="100" step="10" value="50">
+        <label for="sweeps">掃描次數</label><output id="sweeps-value" for="sweeps"></output>
+        <input id="sweeps" type="range" min="1" max="40" value="20">
       </div>
     </div>
   </div>
