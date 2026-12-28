@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>串聯質譜 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css?v=keys1">
-  <link rel="stylesheet" href="../css/lesson.css?v=tandem2">
+  <link rel="stylesheet" href="../css/lesson.css?v=tandem3">
   <link rel="stylesheet" href="../css/motion.css?v=glide2">
   <script defer src="../js/motion.js?v=glide2"></script>
   <script defer src="../js/lesson.js?v=topics1"></script>
@@ -25,7 +25,6 @@
         <button aria-pressed="false" aria-controls="fig2 note2" data-topic="量測方式">質量轉移</button>
       </div>
       <div class="frame">
-        <p class="measurement-model">以 iCAP TQe 為例</p>
         <svg class="figure" viewBox="0 0 660 246" role="group" aria-label="兩款串聯質譜儀的配置與釩的量測方式">
           <defs><marker id="ion-tip-1" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M1 1L13 7L1 13Z" fill="var(--teal)" stroke="none"/></marker></defs>
           <g id="fig0" role="img" aria-label="iCAP TQe 依序為 Q1、Q2 反應／碰撞室、Q3。Agilent 8900 依序為 Q1、八極桿反應／碰撞室、Q2。兩者都在第二次篩選後偵測離子。">
@@ -115,11 +114,13 @@
         </div>
         <div id="note1" hidden>
           <h2>相同質荷比 <span lang="en">On-mass</span></h2>
+          <h3 class="measurement-model">以 iCAP TQe 為例</h3>
           <p>測量釩時，Q1 選擇 m/z&nbsp;51。釩離子 ⁵¹V⁺ 和干擾離子 ³⁵Cl¹⁶O⁺ 都能通過。</p>
           <p>在 Q2 中通入氨氣和氦氣。ClO⁺ 與 NH₃ 發生電荷轉移，生成中性分子 ClO 和離子 NH₃⁺。Q3 仍選擇 m/z&nbsp;51，讓 ⁵¹V⁺ 通過。</p>
         </div>
         <div id="note2" hidden>
           <h2>質量轉移 <span lang="en">Mass-shift</span></h2>
+          <h3 class="measurement-model">以 iCAP TQe 為例</h3>
           <p>Q1 選擇 m/z&nbsp;51，先排除原有的 ⁶⁷Zn⁺。在 Q2 中，⁵¹V⁺ 與氧氣（O₂）反應，形成 ⁵¹V¹⁶O⁺。</p>
           <p>Q3 改選 m/z&nbsp;67（51 + 16），讓氧化釩離子通過。仍在 m/z&nbsp;51 的 ³⁵Cl¹⁶O⁺ 無法通過。</p>
         </div>
