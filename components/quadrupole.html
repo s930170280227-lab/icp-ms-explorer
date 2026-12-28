@@ -18,7 +18,7 @@
   </header>
   <div class="intro">
     <h1>四極柱質量分析器 <span lang="en">Quadrupole mass analyzer</span></h1>
-    <p>四極柱依<a class="mz-link" href="mz.html?origin=quadrupole">質荷比（mass-to-charge ratio, m/z）</a>篩選離子。改變四根電極上的電壓，就能選擇哪些離子可以穩定通過，抵達偵測器。</p>
+    <p>四極柱依<a class="mz-link" href="mz.html?origin=quadrupole">質荷比（mass-to-charge ratio, m/z）</a>篩選離子。調整四根電極的電壓，就能讓特定質荷比的離子穩定通過，抵達偵測器。</p>
   </div>
   <div class="panel work">
     <div class="viewer">
@@ -35,9 +35,9 @@
     </div>
     <div class="discussion">
       <div aria-live="polite" aria-atomic="true">
-        <div id="note0"><h2>兩對電極</h2><p>相對的兩根電極接在一起。每對電極同時施加直流（direct current, DC）電壓與射頻（radio frequency, RF）交流電壓。兩對電極的電壓大小相同、極性相反，形成隨時間變化的電場。</p><p>iCAP RQ 四極柱的射頻為 2&nbsp;MHz，質量範圍為 2 至 290&nbsp;u。</p></div>
-        <div id="note1" hidden><h2>兩對電極如何供電？</h2><p>若 A 組電位為 U + V cos(ωt)，B 組的電位就是它的相反數。兩組射頻電壓的相位相差 180°。</p><p>U 是直流電壓，V 是射頻電壓振幅，ω 是角頻率，t 是時間。掃描時可固定 U/V，按比例改變 U 和 V，依序選出不同質荷比的離子。</p></div>
-        <div id="note2" hidden><h2>量測砷時，哪些離子會通過？</h2><p>離子在互相垂直的 x、y 方向上都能穩定振盪，才能通過四極柱。設定在 m/z&nbsp;75 時，⁷⁵As⁺ 能通過，範圍外的離子會偏離軸線。</p><p>⁴⁰Ar³⁵Cl⁺ 的質荷比接近 75，也能通過四極柱，可能使砷的測值偏高。</p></div>
+        <div id="note0"><h2>兩對電極</h2><p>四根電極兩兩相對，每對相互連接。兩對電極都加上直流（direct current, DC）電壓與射頻（radio frequency, RF）交流電壓。兩對電極的電壓大小相同、極性相反，形成隨時間變化的電場。</p><p>iCAP RQ 四極柱的射頻為 2&nbsp;MHz，質量範圍為 2 至 290&nbsp;u。</p></div>
+        <div id="note1" hidden><h2>兩對電極如何供電？</h2><p>若 A 組電位為 U + V cos(ωt)，B 組電位就是 −[U + V cos(ωt)]。兩組射頻電壓的相位相差 180°。</p><p>U 是直流電壓，V 是射頻電壓振幅，ω 是角頻率，t 是時間。掃描時可固定 U/V，按比例改變 U 和 V，依序選出不同質荷比的離子。</p></div>
+        <div id="note2" hidden><h2>量測砷時，哪些離子會通過？</h2><p>離子必須在互相垂直的 x、y 方向都能穩定振盪，才能通過四極柱。設定在 m/z&nbsp;75 時，⁷⁵As⁺ 能通過，範圍外的離子會偏離軸線。</p><p>⁴⁰Ar³⁵Cl⁺ 的質荷比接近 75，也能通過四極柱，可能使砷的測值偏高。</p></div>
       </div>
     </div>
   </div>

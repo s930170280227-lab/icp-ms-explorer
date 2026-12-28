@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>質量掃描與解析度 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css?v=keys1">
-  <link rel="stylesheet" href="../css/lesson.css?v=abundance2">
+  <link rel="stylesheet" href="../css/lesson.css?v=abundance3">
   <link rel="stylesheet" href="../css/motion.css?v=glide2">
   <script defer src="../js/motion.js?v=glide2"></script>
   <script defer src="../js/lesson.js?v=topics1"></script>
@@ -96,7 +96,7 @@
       </div>
     </div>
     <div class="discussion" aria-live="polite">
-      <div id="note0"><h2>掃描與跳峰</h2><p>要觀察整段質譜，可連續掃描一段質量範圍。若只量測幾種離子，跳峰（peak hopping）能直接切換到指定的質荷比。</p><p>單離子監測（single-ion monitoring）則將四極柱固定在一個質荷比，記錄該離子的訊號變化。</p></div>
+      <div id="note0"><h2>掃描與跳峰</h2><p>連續掃描可觀察整段質譜。若只量測幾種離子，可用跳峰（peak hopping）直接切換到指定的質荷比。</p><p>單離子監測（single-ion monitoring）則將四極柱固定在一個質荷比，記錄該離子的訊號變化。</p></div>
       <div id="note1" hidden><h2>讀取鉈與鉛的質譜</h2><p>質譜圖（mass spectrum）的橫軸是質荷比，縱軸是離子訊號。鉈的兩個峰在 m/z&nbsp;203 和 205，鉛的峰分布在 204、206、207 和 208。</p><p>m/z&nbsp;204 也可能有 ²⁰⁴Hg⁺，須另行判斷。</p></div>
       <div id="note2" hidden>
         <h2>10% 峰谷法 <span lang="en">10% valley definition</span></h2>
@@ -104,18 +104,21 @@
         <p>以一價離子為例，取左峰的質量 m₁ 作為參考，解析力（resolving power）為 <b>R&nbsp;=&nbsp;m₁&nbsp;/&nbsp;Δm</b>。比較時須註明 m/z 和量測方法。</p>
       </div>
       <div id="note3" hidden><h2>低解析度 <span lang="en">Low resolution</span></h2><p>一般四極柱能分開 m/z&nbsp;55、56 和 57 的峰。⁵⁶Fe⁺ 和 ⁴⁰Ar¹⁶O⁺ 卻都落在 56 附近，兩者的 m/z 只相差約 0.02236。</p><p>兩種離子的訊號重疊成一個峰，無法從峰高判斷有多少訊號來自鐵。</p></div>
-      <div id="note4" hidden><h2>高解析度 <span lang="en">High resolution</span></h2><p>雙聚焦扇形磁場質譜儀可分開左側的 ⁵⁶Fe⁺ 與右側的 ⁴⁰Ar¹⁶O⁺。</p><p>兩峰相距約 0.02236，所需的解析力約為 55.93439 ÷ 0.02236 ≈ <b>2,500</b>。縮小狹縫能提高解析度，但通過的離子也會減少。</p></div>
+      <div id="note4" hidden><h2>高解析度 <span lang="en">High resolution</span></h2><p>雙聚焦扇形磁場質譜儀可分開左側的 ⁵⁶Fe⁺ 與右側的 ⁴⁰Ar¹⁶O⁺。</p><p>兩峰相距約 0.02236。分開兩峰所需的解析力為 R = 55.93439 ÷ 0.02236 ≈ <b>2,500</b>。縮小狹縫能提高解析度，但通過的離子也會減少。</p></div>
       <div id="note5" hidden>
         <h2>豐度靈敏度 <span lang="en">Abundance sensitivity</span></h2>
         <p>²³⁸U⁺ 的峰尾會使 m/z&nbsp;237 的訊號偏高。峰尾占主峰的比例越小，干擾越低。</p>
-        <div class="abundance-spec" role="img" aria-label="iCAP RQ 的規格為質荷比 237 的鈾峰尾訊號除以質荷比 238 的主峰訊號，小於百萬分之零點五。">
-          <span><span>m/z 237 峰尾訊號</span><span>m/z 238 主峰訊號</span></span>
-          <span><small>iCAP RQ 規格</small>&lt; 0.5 ppm</span>
+        <div class="abundance-case">
+          <h3>以 iCAP RQ 為例</h3>
+          <div class="abundance-spec" role="img" aria-label="質荷比 237 的鈾峰尾訊號除以質荷比 238 的主峰訊號，須小於百萬分之零點五。">
+            <span><span>m/z 237 峰尾訊號</span><span>m/z 238 主峰訊號</span></span>
+            <span>&lt; 0.5 ppm</span>
+          </div>
+          <dl class="abundance-example">
+            <dt>m/z 238 主峰</dt><dd>假設為 1,000 萬 cps</dd>
+            <dt>m/z 237 峰尾</dt><dd>須低於 5 cps</dd>
+          </dl>
         </div>
-        <dl class="abundance-example">
-          <dt>m/z 238 主峰</dt><dd>假設為 1,000 萬 cps</dd>
-          <dt>m/z 237 峰尾</dt><dd>須低於 5 cps</dd>
-        </dl>
       </div>
     </div>
   </div>

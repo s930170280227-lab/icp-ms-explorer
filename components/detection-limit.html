@@ -19,7 +19,7 @@
   <header><a class="back" id="to-parent" href="calibration.html">← 返回「從訊號到濃度」</a><a href="../index.html">首頁</a></header>
   <div class="intro">
     <h1>偵測極限 <span lang="en">Limit of detection, LOD</span></h1>
-    <p><b>偵測極限（LOD）</b>是指在指定的信心水準下，能與空白區分的最低待測物濃度或質量。</p>
+    <p>在指定的信心水準下，能與空白區分的最低待測物濃度或質量，稱為<b>偵測極限（LOD）</b>。</p>
   </div>
   <div class="panel work">
     <div class="viewer">
@@ -77,11 +77,11 @@
     <div class="discussion">
       <div id="blank-note">
         <h2>背景訊號會上下波動</h2>
-        <p>量測不含待測物的空白溶液（blank），每秒計數仍會波動。<b>平均值</b>代表背景高低，<b>標準差</b>（standard deviation, s）代表波動大小。</p>
+        <p>空白溶液（blank）不含待測物，但量測時每秒的計數仍會波動。<b>平均值</b>代表背景高低，<b>標準差</b>（standard deviation, s）代表波動大小。</p>
         <label for="noise">空白標準差 s <output id="noise-out" for="noise"></output></label>
         <input id="noise" type="range" min="1" max="6" step="0.5" value="3">
         <div class="ends"><span>1 cps</span><span>6 cps</span></div>
-        <p>扣除空白平均值後，曲線中心在零。標準差越大，分布越寬，越難分辨微弱訊號。</p>
+        <p>扣除空白平均值後，分布曲線以零為中心。標準差越大，分布越寬，越難分辨微弱訊號。</p>
       </div>
       <div id="curve-note" hidden>
         <h2>訊號要比背景高多少？</h2>

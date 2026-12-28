@@ -27,9 +27,9 @@ function update() {
   byId('instrument').dataset.state = state;
   const result = {
     mist: ['形成氣溶膠', '霧滴仍是液體，隨氬氣進入霧化室。'],
-    air: ['只有氬氣通過', '停止導入樣品後，毛細管內剩餘的樣品溶液流完，就不再產生霧滴。'],
-    drip: ['樣品溶液滴落', '若持續導入樣品而未通入氬氣，樣品溶液會在管口聚成液滴。'],
-    off: ['停止霧化', '已停止導入樣品和通入氬氣。']
+    air: ['只有氬氣通過', '停止送液後，毛細管內的殘液流完，霧滴就會消失。'],
+    drip: ['樣品溶液滴落', '只送入樣品、不通氬氣時，溶液會在管口聚成液滴。'],
+    off: ['停止霧化', '樣品和氬氣都已停止供應。']
   }[state];
   byId('state').textContent = result[0];
   byId('result').textContent = result[1];

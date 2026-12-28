@@ -113,17 +113,19 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 #mz .work {min-height:clamp(280px,calc(26vw + 4px),336px)}
 #calibration .discussion p,#mass-scan .discussion p {line-height:1.53}
 #calibration .discussion,#mass-scan .discussion {padding-block:12px}
+.abundance-case {
+  margin-top:6px;padding:5px 12px 6px;border-radius:10px;background:white;border:1px solid var(--edge);line-height:1.45
+}
+.abundance-case h3 {margin:0 0 4px;font-size:1em;text-align:center;color:var(--dark)}
 .abundance-spec {
-  display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;
-  padding:7px 4px;border-radius:10px;background:white;border:1px solid var(--edge);
-  font-weight:600;line-height:1.55;text-align:center;font-variant-numeric:tabular-nums
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  font-weight:600;line-height:1.4;text-align:center;font-variant-numeric:tabular-nums
 }
 .abundance-spec span span {display:block;padding:1px 5px;color:var(--dark)}
 .abundance-spec span span:first-child {color:#944f02;border-bottom:1px solid var(--text)}
-.abundance-spec small {display:block;font-weight:500;color:var(--text)}
 .abundance-example {
-  display:grid;grid-template-columns:auto auto;justify-content:center;gap:4px 18px;
-  margin:12px 0 0;color:var(--text);font-variant-numeric:tabular-nums
+  display:grid;grid-template-columns:auto auto;justify-content:center;gap:2px 18px;
+  margin:6px 0 0;padding-top:5px;border-top:1px solid var(--edge);color:var(--text);font-variant-numeric:tabular-nums
 }
 .abundance-example dd {margin:0;font-weight:600;color:var(--dark)}
 .abundance-example dd:last-child {color:#944f02}

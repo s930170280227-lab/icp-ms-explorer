@@ -275,8 +275,8 @@ if(ns){
     document.getElementById('registered').toggleAttribute('hidden',early);
     document.getElementById('missed').toggleAttribute('hidden',!early);
     const outcome = early
-      ? '第二個離子落在橘色區段內，儀器只記到第一個脈衝。'
-      : '第二個離子到達時，系統已恢復。下排出現兩個分開的脈衝，兩次都記到了。';
+      ? '第二個離子在無感時間內到達，儀器只記錄到第一個脈衝。'
+      : '第二個離子到達時，儀器已恢復計數，兩個脈衝都能記錄下來。';
     document.getElementById('arrival-chart').setAttribute('aria-label',outcome);
     document.getElementById('outcome').textContent=outcome;
   }

@@ -15,7 +15,7 @@
   <header><a class="back return" href="quadrupole.html">← 返回四極柱</a><a href="../index.html">首頁</a></header>
   <div class="intro">
     <h1>串聯質譜 <span lang="en">Tandem mass spectrometry</span></h1>
-    <p>在 <span class="keep">ICP-MS/MS</span> 中，離子經過兩次質量篩選。第一次決定哪些離子能進入反應室，第二次決定哪些離子能進入偵測器。</p>
+    <p>在 <span class="keep">ICP-MS/MS</span> 中，離子在反應室前後各經過一次質量篩選。第一次選出要送入反應室的離子，第二次選出要偵測的離子。</p>
   </div>
   <div class="panel work">
     <div class="viewer">
@@ -99,14 +99,14 @@
       <div aria-live="polite" aria-atomic="true">
         <div id="note0">
           <h2>為什麼 Q2 的位置不同？</h2>
-          <p>單四極柱只在反應室後篩選離子。串聯質譜多了室前篩選，能減少其他離子參與反應。</p>
+          <p>單四極柱只在反應室後篩選離子。串聯質譜能在離子進入反應室前先排除部分干擾離子。</p>
           <p><b>Thermo Scientific iCAP TQe</b> 採用三重四極柱設計。Q1 和 Q3 依質荷比（m/z）篩選離子，中間的 Q2 是反應／碰撞室。</p>
-          <p><b>Agilent 8900</b> 的反應／碰撞室使用八極桿。室前的四極柱稱為 Q1，室後負責第二次篩選的四極柱稱為 Q2。</p>
+          <p><b>Agilent 8900</b> 的反應／碰撞室使用八極桿。反應室前後的兩支四極柱分別稱為 Q1 和 Q2。</p>
         </div>
         <div id="note1" hidden>
           <h2>相同質荷比 <span lang="en">On-mass</span></h2>
           <p>測量釩時，Q1 選擇 m/z&nbsp;51。釩離子 ⁵¹V⁺ 和干擾離子 ³⁵Cl¹⁶O⁺ 都能通過。</p>
-          <p>在 Q2 中通入氨氣與氦氣的混合氣體。ClO⁺ 與氨氣發生電荷轉移，形成中性分子 ClO 和離子 NH₃⁺。Q3 仍選擇 m/z&nbsp;51，讓 ⁵¹V⁺ 通過。</p>
+          <p>在 Q2 中通入氨氣和氦氣。ClO⁺ 與 NH₃ 發生電荷轉移，生成中性分子 ClO 和離子 NH₃⁺。Q3 仍選擇 m/z&nbsp;51，讓 ⁵¹V⁺ 通過。</p>
         </div>
         <div id="note2" hidden>
           <h2>質量轉移 <span lang="en">Mass-shift</span></h2>

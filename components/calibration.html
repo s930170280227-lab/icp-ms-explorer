@@ -13,7 +13,7 @@
 <body>
 <main class="lesson module detail" id="calibration">
   <header><a class="back return" href="detector.html">← 返回偵測器</a><a href="../index.html">首頁</a></header>
-  <div class="intro"><h1>從訊號到濃度</h1><p>定量分析（quantitative analysis）利用已知濃度或組成的標準品，由樣品訊號、訊號比或同位素比值求出濃度。</p></div>
+  <div class="intro"><h1>從訊號到濃度</h1><p>定量分析（quantitative analysis）以濃度或組成已知的標準品為基準，從訊號、訊號比或同位素比值求出樣品濃度。</p></div>
   <div class="panel work">
     <div class="viewer">
       <div class="tabs" role="group" aria-label="從訊號到濃度">
@@ -121,25 +121,25 @@
       <div id="note0">
         <h2>外標法 <span lang="en">External standard calibration</span></h2>
         <p>先量測空白溶液，再量測濃度為 2、5 和 10&nbsp;ppb 的標準溶液。以濃度為橫軸、離子訊號為縱軸，建立檢量線（calibration curve）。</p>
-        <p>量測樣品後，由訊號查出濃度。圖中約 <b>55,000&nbsp;cps</b> 對應 <b>5&nbsp;ppb</b>。</p>
+        <p>將樣品訊號代入檢量線，就能求出濃度。圖中的 <b>55,000&nbsp;cps</b> 對應 <b>5&nbsp;ppb</b>。</p>
         <p>標準溶液與樣品的基質（matrix）若差異太大，相同濃度可能產生不同的訊號。</p>
       </div>
       <div id="note1" hidden>
         <h2>內標法 <span lang="en">Internal standard method</span></h2>
-        <p>在空白溶液、標準溶液和樣品中加入內標元素，使其最終濃度相同。用標準溶液的訊號比建立檢量線，再由樣品的訊號比求出濃度。</p>
-        <p><b>內標元素</b>在原樣品中的含量應低到可忽略。宜選擇與待測離子質荷比相近且不受質譜干擾的內標離子。</p>
+        <p>在空白溶液、標準溶液和樣品中加入內標，使最終內標濃度相同。用標準溶液的訊號比建立檢量線，再用樣品的訊號比求出濃度。</p>
+        <p><b>內標元素</b>在原樣品中的含量應低到可忽略。內標離子的質荷比宜接近待測離子，且須避開質譜干擾。</p>
         <p>例如測定<b>鎘（¹¹⁴Cd⁺）</b>時，可用<b>銦（¹¹⁵In⁺）</b>作為內標。兩者的訊號若按相同比例變化，鎘與銦的訊號比就不變。</p>
       </div>
       <div id="addition-note" hidden>
         <h2>標準添加法 <span lang="en">Standard additions</span></h2>
-        <p>取三份等量樣品，一份不加標準液，另兩份加標準液。定容至相同體積後，添加濃度為 0、2 和 5&nbsp;ppb。以添加濃度為橫軸、扣除空白後的淨訊號為縱軸作圖。</p>
+        <p>取三份等量樣品，只在後兩份加入標準液。定容至相同體積後，添加濃度分別為 0、2 和 5&nbsp;ppb。以添加濃度為橫軸、扣除空白後的淨訊號為縱軸作圖。</p>
         <p>直線向左延伸，橫軸截距約為 <b>−2&nbsp;ppb</b>。定容後樣品的濃度約為 <b>2&nbsp;ppb</b>，乘以稀釋倍數即可求得原樣品濃度。</p>
         <p>在線性範圍內，這種方法能減少基質造成的偏差，但無法消除質譜峰重疊的干擾。</p>
       </div>
       <div id="isotope-note" hidden>
         <h2>同位素稀釋法 <span lang="en">Isotope dilution</span></h2>
         <p>在 250&nbsp;mg 的果樹葉樣品中加入 4&nbsp;µg 的純 ⁶⁵Cu。達到同位素平衡後，⁶⁵Cu 占銅原子總數的比例由 <b>30.91%</b> 升至 <b>71.4%</b>。</p>
-        <p>由混合後的 <span class="keep">⁶⁵Cu／⁶³Cu</span> 比值推算原有的銅原子數，再按樣品銅的平均原子質量換算，原樣品的銅含量約為 <b>11.1&nbsp;µg/g</b>。</p>
+        <p>混合後的 <span class="keep">⁶⁵Cu／⁶³Cu</span> 比值可用來推算樣品原有的銅原子數。按銅的平均原子質量換算，原樣品的銅含量約為 <b>11.1&nbsp;µg/g</b>。</p>
         <p>量測時須排除質譜干擾，並校正質量歧視（mass discrimination）。</p>
       </div>
     </div>
