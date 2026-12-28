@@ -24,6 +24,7 @@
 .result span {display:block;font-size:14px;font-weight:500}
 #curve-note .result {background:#ffeed9;color:#8c4909}
 #curve-note #verdict {color:#255b92;font-weight:600}
+#detection-limit .tabs {display:grid;grid-template-columns:repeat(3,1fr)}
 #detection-limit .tabs button {padding-inline:clamp(12px,2.1vw,28px)}
 #detection-limit .discussion label {margin-top:9px}
 @media(min-width:821px) and (max-width:1100px){

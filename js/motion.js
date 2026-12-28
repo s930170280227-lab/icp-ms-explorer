@@ -35,7 +35,6 @@ const siteMotion = (() => {
     if (reduced.matches || !previous || previous === current || matchMedia('(forced-colors: active)').matches) return;
     const group = current.parentElement;
     const from = previous.getBoundingClientRect();
-    const to = current.getBoundingClientRect();
     // Reverse from the visible position, even halfway through the previous move.
     const transform = getComputedStyle(previous, '::before').transform;
     if (previous.classList.contains('glide') && transform !== 'none') {
@@ -44,21 +43,25 @@ const siteMotion = (() => {
       from.width *= matrix.a;
     }
     clearHighlight(group);
+    const to = current.getBoundingClientRect();
     if (!from.width || !to.width) return;
     const sameRow = Math.abs(from.top - to.top) < 2;
-    const adjacent = previous.nextElementSibling === current || current.nextElementSibling === previous;
-    if (!sameRow || !adjacent) {
+    if (!sameRow) {
       value(current);
       return;
     }
-    const right = from.left < to.left;
-    const covered = Math.max(0, Math.min(from.right,to.right) - Math.max(from.left,to.left)) / to.width;
+    // Track every label on the row, including those crossed by a longer slide.
+    const left = Math.min(from.left,to.left), right = Math.max(from.right,to.right);
+    const row = [...group.children].map(item => [item,item.getBoundingClientRect()])
+      .filter(([,rect]) => rect.right > left && rect.left < right && Math.abs(rect.top-to.top)<2);
     group.style.setProperty('--start-x', (from.left - to.left) + 'px');
     group.style.setProperty('--start-scale', from.width / to.width);
-    group.style.setProperty('--toward', right ? 'right' : 'left');
-    group.style.setProperty('--ink-start', (right ? 1-covered : covered) * 100 + '%');
-    group.style.setProperty('--ink-end', right ? '0%' : '100%');
-    previous.classList.add('depart');
+    group.style.setProperty('--start-right', (from.right - to.left) + 'px');
+    group.style.setProperty('--end-right', to.width + 'px');
+    for (const [item,rect] of row) {
+      item.style.setProperty('--label-x', (rect.left-to.left) + 'px');
+      item.classList.add('sliding');
+    }
     current.classList.add('glide');
     const slide = current.getAnimations({subtree:true}).find(a => a.animationName === 'glide');
     if (!slide) return clearHighlight(group);
@@ -71,8 +74,11 @@ const siteMotion = (() => {
   function clearHighlight(group) {
     slides.delete(group);
     group.querySelector('.glide')?.classList.remove('glide');
-    group.querySelector('.depart')?.classList.remove('depart');
-    for (const prop of ['--start-x','--start-scale','--toward','--ink-start','--ink-end']) group.style.removeProperty(prop);
+    for (const item of group.querySelectorAll('.sliding')) {
+      item.classList.remove('sliding');
+      item.style.removeProperty('--label-x');
+    }
+    for (const prop of ['--start-x','--start-scale','--start-right','--end-right']) group.style.removeProperty(prop);
   }
 
   // A new choice wins even if the browser is still taking the old snapshot.
