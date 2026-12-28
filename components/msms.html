@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>串聯質譜 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css?v=keys1">
-  <link rel="stylesheet" href="../css/lesson.css?v=glide2">
+  <link rel="stylesheet" href="../css/lesson.css?v=tandem1">
   <link rel="stylesheet" href="../css/motion.css?v=glide2">
   <script defer src="../js/motion.js?v=glide2"></script>
   <script defer src="../js/lesson.js?v=topics1"></script>
@@ -15,7 +15,7 @@
   <header><a class="back return" href="quadrupole.html">← 返回四極柱</a><a href="../index.html">首頁</a></header>
   <div class="intro">
     <h1>串聯質譜 <span lang="en">Tandem mass spectrometry</span></h1>
-    <p>在 <span class="keep">ICP-MS/MS</span> 中，離子在反應室前後各經過一次質量篩選。第一次選出要送入反應室的離子，第二次選出要偵測的離子。</p>
+    <p><span class="keep">ICP-MS/MS</span> 依質荷比（m/z）篩選離子。第一次篩選決定哪些離子進入反應室，第二次篩選決定偵測哪些離子。</p>
   </div>
   <div class="panel work">
     <div class="viewer">
@@ -99,9 +99,18 @@
       <div aria-live="polite" aria-atomic="true">
         <div id="note0">
           <h2>為什麼 Q2 的位置不同？</h2>
-          <p>單四極柱只在反應室後篩選離子。串聯質譜能在離子進入反應室前先排除部分干擾離子。</p>
-          <p><b>Thermo Scientific iCAP TQe</b> 採用三重四極柱設計。Q1 和 Q3 依質荷比（m/z）篩選離子，中間的 Q2 是反應／碰撞室。</p>
-          <p><b>Agilent 8900</b> 的反應／碰撞室使用八極桿。反應室前後的兩支四極柱分別稱為 Q1 和 Q2。</p>
+          <p>單四極柱只在反應室後篩選離子。串聯質譜還能在反應前排除部分干擾離子。</p>
+          <p>Q 後的數字代表第幾支四極柱。反應室若採用四極柱，也會列入編號。</p>
+          <div class="model-comparison">
+            <div class="model-example">
+              <h3>以 <span title="Thermo Scientific iCAP TQe">iCAP TQe</span> 為例</h3>
+              <p>採用三重四極柱<br><b>Q2 是反應／碰撞室</b></p>
+            </div>
+            <div class="model-example">
+              <h3>以 Agilent 8900 為例</h3>
+              <p>反應室採用八極桿<br><b>Q2 負責第二次篩選</b></p>
+            </div>
+          </div>
         </div>
         <div id="note1" hidden>
           <h2>相同質荷比 <span lang="en">On-mass</span></h2>
