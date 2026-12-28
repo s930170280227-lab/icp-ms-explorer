@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../css/motion.css?v=glide2">
   <link rel="stylesheet" href="../css/range.css?v=fine1">
   <script defer src="../js/motion.js?v=glide2"></script>
-  <script defer src="../js/lesson.js?v=topics1"></script>
+  <script defer src="../js/lesson.js?v=signal2"></script>
   <script defer src="../js/range.js?v=fine1"></script>
 </head>
 <body>
@@ -32,7 +32,7 @@
           <path class="lead" d="M32 42V163H614"/>
           <path id="pulses" class="jet"/>
           <text x="70" y="28">訊號</text><text x="35" y="195">0</text>
-          <text id="end" x="566" y="195"></text><text x="320" y="195">量測時間</text>
+          <text id="end" x="614" y="195" style="text-anchor:end"></text><text x="320" y="195">量測時間</text>
         </svg>
       </div>
       <div class="frame" id="fig4" hidden>
@@ -75,7 +75,7 @@
     <div class="discussion">
       <div id="note0">
         <h2>一秒能記到幾次？</h2>
-        <p>每個尖峰代表一次計數。先把量測時間從毫秒換成秒，再用脈衝數除以秒數，就能算出每秒計數（cps）。</p>
+        <p>每個尖峰代表一次計數。把毫秒換成秒，再用脈衝數除以秒數，就得到每秒計數（cps）。</p>
         <div id="count-control" class="counter">
           <label for="events">脈衝數</label><output id="events-value" for="events"></output>
           <input id="events" type="range" min="0" max="50" value="5">

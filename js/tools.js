@@ -242,18 +242,20 @@ function searchElements(value,start=0,restore=false,focus='') {
     results(null,null,start,restore);
     return;
   }
-  const key=value.normalize('NFKC').trim().replace(/\s/g,'').replace(/\+$/,'')
-    .replace(/^([A-Za-z]{1,2})-(\d{1,3})$/,'$1$2');
-  const parts=key.match(/^(?:(\d{1,3})([A-Za-z\u4e00-\u9fff]{0,2})|([A-Za-z\u4e00-\u9fff]{1,2})(\d{0,3}))$/);
-  const name=parts&&(parts[2]||parts[3]||'');
-  const num=parts&&(parts[1]||parts[4]);
-  let el=name?byName(name):null, m=num?String(+num):null;
-  if(!name&&!lookup&&m){el=elements[+m-1];m=null}
-  if(!parts || (name&&!el) || (!el&&(!lookup||!m||+m<1||+m>294)) || (el&&m&&!el.a[m])){
+  const parsed=parseElementQuery(value);
+  let el=parsed?.element, m=parsed?.mass;
+  if(!el&&!lookup&&m){el=elements[+m-1];m=null}
+  if(!el && (!lookup||!m||+m<1||+m>294)){
     $('find').value=value;
     $('error').hidden=false;
     $('error').textContent=lookup?'查無相符的離子':'查無相符的元素';
     document.querySelector('.tool .panel').hidden=true;
+    toolNav.set('');
+    if(lookup){
+      $('summary').textContent='';
+      $('guide').search='';
+      $('double-guide').search='?view=3';
+    }
     return;
   }
   document.querySelector('.tool .panel').hidden=false;
@@ -274,7 +276,7 @@ $('find').oninput=event=>{
     if(lookup)return searchElements('all');
     $('error').hidden=true;
     document.querySelector('.panel').hidden=false;
-    if(!$('symbol').textContent)select(byName('Fe'));
+    select(byName($('symbol').textContent)||byName('Fe'));
   }else if(elements.some(e=>e.s===term))searchElements(term);
 };
 searchElements(params.get('q')||(lookup?'all':'Fe'),Number(params.get('page')),true,params.get('focus'));

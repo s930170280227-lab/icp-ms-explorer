@@ -82,16 +82,14 @@
           <path stroke="#40968e" stroke-dasharray="5 5" d="M390 39V190"/>
           <circle cx="390" cy="39" r="6" fill="#087d79" stroke="white"/>
           <text x="475" y="40" class="teal">²³⁸U⁺ 主峰</text>
-          <path stroke="#b66516" stroke-dasharray="5 5" d="M152 140L223 181M286 140L249 181"/>
+          <path stroke="#b66516" stroke-dasharray="5 5" d="M162 140L223 181M282 140L249 181"/>
           <rect x="217" y="179" width="38" height="16" rx="5" fill="#fff3df" stroke="#ba6716"/>
           <circle cx="236" cy="188" r="4" fill="#a44f0a"/>
-          <rect x="93" y="14" width="208" height="126" rx="13" fill="#fffbf4" stroke="#e7bd87"/>
-          <text x="197" y="43" class="gold">峰尾放大示意</text>
-          <path fill="#fae6c9" d="M110 121Q176 120 208 105T283 60V122H110Z"/>
-          <path stroke="#b75b0b" stroke-width="3" d="M110 121Q176 120 208 105T283 60"/>
-          <path stroke="#ce975b" d="M110 122H284M208 105V122"/>
-          <circle cx="208" cy="105" r="6" fill="#a44f0a" stroke="white"/>
-          <text x="168" y="83" class="gold">m/z 237</text>
+          <rect x="121" y="44" width="180" height="96" rx="13" fill="#fffbf4" stroke="#e7bd87"/>
+          <path fill="#fae6c9" d="M137 124Q181 124 211 108T285 60V124Z"/>
+          <path stroke="#b75b0b" stroke-width="3" d="M137 124Q181 124 211 108T285 60"/>
+          <path stroke="#ce975b" d="M137 124H285M211 108V124"/>
+          <circle cx="211" cy="108" r="6" fill="#a44f0a" stroke="white"/>
           <text x="236" y="218" class="gold">237</text><text x="390" y="218" class="teal">238</text>
           <text x="544" y="218">239</text><text x="610" y="218">m/z</text>
         </svg>
@@ -103,18 +101,18 @@
       <div id="note2" hidden>
         <h2>10% 峰谷法 <span lang="en">10% valley definition</span></h2>
         <p>等高峰間的谷底為峰高的 <b>10%</b>。兩峰高度接近時，以較低峰的 10% 為準。峰頂間距為 <b>Δm&nbsp;=&nbsp;m₂&nbsp;−&nbsp;m₁</b>。</p>
-        <p>以一價離子為例，解析力（resolving power）為 <b>R&nbsp;=&nbsp;m&nbsp;/&nbsp;Δm</b>，其中 m 是兩峰的平均質量。比較解析力時，須註明 m/z 和量測方法。</p>
+        <p>以一價離子為例，取左峰的質量 m₁ 作為參考，解析力（resolving power）為 <b>R&nbsp;=&nbsp;m₁&nbsp;/&nbsp;Δm</b>。比較時須註明 m/z 和量測方法。</p>
       </div>
       <div id="note3" hidden><h2>低解析度 <span lang="en">Low resolution</span></h2><p>一般四極柱能分開 m/z&nbsp;55、56 和 57 的峰。⁵⁶Fe⁺ 和 ⁴⁰Ar¹⁶O⁺ 卻都落在 56 附近，兩者的 m/z 只相差約 0.02236。</p><p>兩種離子的訊號重疊成一個峰，無法從峰高判斷有多少訊號來自鐵。</p></div>
-      <div id="note4" hidden><h2>高解析度 <span lang="en">High resolution</span></h2><p>雙聚焦扇形磁場質譜儀可分開左側的 ⁵⁶Fe⁺ 與右側的 ⁴⁰Ar¹⁶O⁺。</p><p>由峰距估算，解析力約為 55.95 ÷ 0.02236 ≈ <b>2,500</b>。縮小狹縫能提高解析度，但通過的離子也會減少。</p></div>
+      <div id="note4" hidden><h2>高解析度 <span lang="en">High resolution</span></h2><p>雙聚焦扇形磁場質譜儀可分開左側的 ⁵⁶Fe⁺ 與右側的 ⁴⁰Ar¹⁶O⁺。</p><p>兩峰相距約 0.02236，所需的解析力約為 55.93439 ÷ 0.02236 ≈ <b>2,500</b>。縮小狹縫能提高解析度，但通過的離子也會減少。</p></div>
       <div id="note5" hidden>
         <h2>豐度靈敏度 <span lang="en">Abundance sensitivity</span></h2>
-        <p>²³⁸U⁺ 的主峰在 m/z&nbsp;238，但峰尾會延伸到 m/z&nbsp;237，可能蓋過那裡的弱訊號。</p>
+        <p>²³⁸U⁺ 的峰尾可能蓋過 m/z&nbsp;237 的弱訊號。峰尾占主峰的比例越小，干擾就越低。</p>
         <div class="abundance-spec" role="img" aria-label="iCAP RQ 的規格為質荷比 237 的鈾峰尾訊號除以質荷比 238 的主峰訊號，小於百萬分之零點五。">
           <span><span>m/z 237 峰尾訊號</span><span>m/z 238 主峰訊號</span></span>
           <span>&lt; 0.5 ppm</span>
         </div>
-        <p>依 iCAP RQ 規格，主峰若為 1,000 萬 cps，峰尾須低於 5&nbsp;cps。比值越小，干擾越低。比較規格前須確認分子與分母。</p>
+        <p>依 iCAP RQ 規格換算，若主峰為 1,000 萬 cps，m/z&nbsp;237 的峰尾訊號就不到 <b>5&nbsp;cps</b>。</p>
       </div>
     </div>
   </div>

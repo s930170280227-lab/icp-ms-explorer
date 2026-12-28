@@ -66,10 +66,10 @@ function search(term,restore=false){
     const n=Number(params.get('range'));
     return show(restore && Number.isInteger(n)?n:0,-1,'',restore);
   }
-  const parts=key.match(/^(\d{1,3})([a-z]{1,2})$/i);
-  const mass=parts?.[1]||'';
-  const el=/^\d+$/.test(key)?elements[Number(key)-1]:byName(parts?.[2]||key);
-  if(!el || el.z>energies.length || (mass&&!el.a[mass])){
+  const parsed=parseElementQuery(term);
+  const mass=parsed?.element ? parsed.mass||'' : '';
+  const el=parsed?.element || elements[Number(parsed?.mass)-1];
+  if(!el || el.z>energies.length){
     $('find').value=term;
     $('error').hidden=false;
     document.querySelector('.panel').hidden=true;

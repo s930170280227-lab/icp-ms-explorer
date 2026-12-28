@@ -5,6 +5,22 @@ const common = {
 };
 const byName = key => elements.find(e=>e.s.toLowerCase()===key.toLowerCase() || common[e.s]===key);
 
+// Parse isotope notation consistently. Each tool decides what a bare number means.
+function parseElementQuery(value) {
+  const raw = value.trim().replace(/\s/g,'');
+  // A superscript after the symbol is a charge, not a mass number.
+  if (/[A-Za-z][²³⁴⁵⁶⁷⁸⁹][⁺+]$/.test(raw)) return null;
+  const key = raw.normalize('NFKC').replace(/\+$/,'').replace(/^([A-Za-z]{1,2})-(\d{1,3})$/,'$1$2');
+  const parts = key.match(/^(?:(\d{1,3})([A-Za-z\u4e00-\u9fff]{0,2})|([A-Za-z\u4e00-\u9fff]{1,2})(\d{0,3}))$/);
+  if (!parts) return null;
+  const name = parts[2] || parts[3];
+  const number = parts[1] || parts[4];
+  const element = name ? byName(name) : null;
+  const mass = number ? String(Number(number)) : null;
+  if (name && (!element || (mass && !element.a[mass]))) return null;
+  return {element,mass};
+}
+
 // A bare number in the interference tool denotes m/z, never an atomic number.
 // Carry that search and its page separately from the element shared by the tools.
 const toolNav = (() => {

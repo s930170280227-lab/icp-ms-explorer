@@ -214,6 +214,14 @@ if (viewIndex === ignitionView && ignitionSteps[ignitionStep]) ignitionSteps[ign
 
 const events = document.getElementById('events');
 if (events) {
+  function formatReading(value) {
+    if (value === 0 || (value >= 0.0001 && value < 1e7)) {
+      return value.toLocaleString('en-US',{maximumSignificantDigits:7});
+    }
+    const [mantissa, power] = value.toExponential(4).split('e');
+    const superscript = power.replace('+','').replace('-', '⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+    return Number(mantissa)+'×10'+superscript;
+  }
   function calculate() {
     const n = Number(events.value);
     document.getElementById('events-value').value = n;
@@ -224,15 +232,17 @@ if (events) {
     const d = Array.from({length:n},(_,i) => 'H' + (32 + (i+.5)*578/n) + 'v-78h5v78').join('');
     document.getElementById('pulses').setAttribute('d','M32 158'+d+'H610');
     if (!ms || !input.validity.valid) {
-      result.value = '請輸入大於零的量測時間';
+      result.value = '量測時間至少為 '+input.min+' 毫秒';
       end.textContent = '';
       return;
     }
     const rate = n * 1000 / ms;
-    const sign = Number.isInteger(rate) ? ' = ' : ' ≈ ';
-    const number = v => v.toLocaleString('en-US',{maximumSignificantDigits:8});
-    result.value = n + ' 次 ÷ ' + number(ms/1000) + ' 秒' + sign + number(rate) + ' cps';
-    end.textContent = (String(ms).length > 6 ? ms.toExponential(1) : ms) + ' ms';
+    const seconds = ms / 1000;
+    const exact = n === 0 || (Number.isInteger(rate) && Number(rate.toPrecision(5)) === rate &&
+      Number(seconds.toPrecision(5)) === seconds);
+    const sign = exact ? ' = ' : ' ≈ ';
+    result.value = n + ' 次 ÷ ' + formatReading(seconds) + ' 秒' + sign + formatReading(rate) + ' cps';
+    end.textContent = formatReading(ms) + ' ms';
   }
   document.getElementById('count-control').oninput = calculate;
   calculate();
