@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>質量掃描與解析度 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css?v=keys1">
-  <link rel="stylesheet" href="../css/lesson.css?v=abundance1">
+  <link rel="stylesheet" href="../css/lesson.css?v=abundance2">
   <link rel="stylesheet" href="../css/motion.css?v=glide2">
   <script defer src="../js/motion.js?v=glide2"></script>
   <script defer src="../js/lesson.js?v=topics1"></script>
@@ -107,12 +107,15 @@
       <div id="note4" hidden><h2>高解析度 <span lang="en">High resolution</span></h2><p>雙聚焦扇形磁場質譜儀可分開左側的 ⁵⁶Fe⁺ 與右側的 ⁴⁰Ar¹⁶O⁺。</p><p>兩峰相距約 0.02236，所需的解析力約為 55.93439 ÷ 0.02236 ≈ <b>2,500</b>。縮小狹縫能提高解析度，但通過的離子也會減少。</p></div>
       <div id="note5" hidden>
         <h2>豐度靈敏度 <span lang="en">Abundance sensitivity</span></h2>
-        <p>²³⁸U⁺ 的峰尾可能蓋過 m/z&nbsp;237 的弱訊號。峰尾占主峰的比例越小，干擾就越低。</p>
+        <p>²³⁸U⁺ 的峰尾會使 m/z&nbsp;237 的訊號偏高。峰尾占主峰的比例越小，干擾越低。</p>
         <div class="abundance-spec" role="img" aria-label="iCAP RQ 的規格為質荷比 237 的鈾峰尾訊號除以質荷比 238 的主峰訊號，小於百萬分之零點五。">
           <span><span>m/z 237 峰尾訊號</span><span>m/z 238 主峰訊號</span></span>
-          <span>&lt; 0.5 ppm</span>
+          <span><small>iCAP RQ 規格</small>&lt; 0.5 ppm</span>
         </div>
-        <p>依 iCAP RQ 規格換算，若主峰為 1,000 萬 cps，m/z&nbsp;237 的峰尾訊號就不到 <b>5&nbsp;cps</b>。</p>
+        <dl class="abundance-example">
+          <dt>m/z 238 主峰</dt><dd>假設為 1,000 萬 cps</dd>
+          <dt>m/z 237 峰尾</dt><dd>須低於 5 cps</dd>
+        </dl>
       </div>
     </div>
   </div>
