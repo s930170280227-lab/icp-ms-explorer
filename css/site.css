@@ -183,6 +183,22 @@ main .start button.catalog-open {font-size:clamp(14px,1.2vw,17px);padding-inline
   background:currentColor;box-shadow:0 5px,0 -5px
 }
 main :is(.start,header) button.catalog-open:hover {background:#e2f5f0}
+.start .open-page {display:none}
+@media (max-width:940px) and (max-height:450px) {
+  .start:has(.open-page) {flex-wrap:wrap;gap:6px}
+  .start:has(.open-page) button.catalog-open {padding-inline:7px;white-space:nowrap}
+  .start .open-page {
+    display:inline-flex;align-items:center;gap:3px;padding:6px;
+    color:white;background:var(--dark);border-radius:10px;font-size:14px;font-weight:600;line-height:20px;
+    white-space:nowrap
+  }
+  .start .open-page::after {content:"↗"}
+}
+@media (max-width:340px) and (max-height:450px) {
+  .start:has(.open-page) {gap:4px}
+  .start:has(.open-page) :is(.concept,button.catalog-open,.open-page) {padding-inline:4px}
+  .start:has(.open-page) :is(.concept,.catalog-open)::before {display:none}
+}
 .catalog {
   width:min(96%,870px);max-width:96%;max-height:94dvh;padding:0;
   border:1px solid var(--edge);border-radius:18px;color:var(--ink);overscroll-behavior:contain;
