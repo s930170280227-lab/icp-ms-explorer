@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>串聯質譜 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css?v=keys1">
-  <link rel="stylesheet" href="../css/lesson.css?v=tandem3">
+  <link rel="stylesheet" href="../css/lesson.css?v=example2">
   <link rel="stylesheet" href="../css/motion.css?v=glide2">
   <script defer src="../js/motion.js?v=glide2"></script>
   <script defer src="../js/lesson.js?v=topics1"></script>
@@ -15,7 +15,7 @@
   <header><a class="back return" href="quadrupole.html">← 返回四極柱</a><a href="../index.html">首頁</a></header>
   <div class="intro">
     <h1>串聯質譜 <span lang="en">Tandem mass spectrometry</span></h1>
-    <p>單四極柱只在反應室後依質荷比（m/z）篩選離子。串聯質譜（<span class="keep">ICP-MS/MS</span>）在反應室前多一次篩選，可先排除部分干擾離子。</p>
+    <p>單四極柱只在反應室後篩選離子。串聯質譜（<span class="keep">ICP-MS/MS</span>）篩選兩次，反應前先排除部分干擾離子，反應後再選出要偵測的離子。</p>
   </div>
   <div class="panel work">
     <div class="viewer">
@@ -100,13 +100,13 @@
         <div id="note0">
           <h2>為什麼 Q2 的位置不同？</h2>
           <p>Q 後的數字表示四極柱的排列順序。反應室若採用四極柱，也會列入編號。</p>
-          <p>兩款機型都用 Q1 選出進入反應室的離子，再由最後一支四極柱選出要偵測的離子。</p>
+          <p>兩款機型都依質荷比（m/z）篩選離子。Q1 決定哪些離子進入反應室，最後一支四極柱決定哪些離子進入偵測器。</p>
           <div class="model-comparison">
-            <div class="model-example">
+            <div>
               <h3>以 <span title="Thermo Scientific iCAP TQe">iCAP TQe</span> 為例</h3>
               <p>採用三重四極柱<br><b>Q2 是反應／碰撞室</b></p>
             </div>
-            <div class="model-example">
+            <div>
               <h3>以 Agilent 8900 為例</h3>
               <p>反應室採用八極桿<br><b>Q2 負責第二次篩選</b></p>
             </div>

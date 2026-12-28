@@ -113,13 +113,16 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 #mz .work {min-height:clamp(280px,calc(26vw + 4px),336px)}
 #calibration .discussion p,#mass-scan .discussion p {line-height:1.53}
 #calibration .discussion,#mass-scan .discussion {padding-block:12px}
-.model-example {
-  margin-top:6px;padding:5px 12px 6px;border-radius:10px;background:white;border:1px solid var(--edge);line-height:1.45
+.model-example {margin-top:12px;line-height:1.45}
+.model-example h3,.measurement-model {
+  display:flex;align-items:center;gap:10px;margin:0;
+  font-size:1em;font-weight:600;color:var(--dark)
 }
-.model-example h3 {margin:0 0 4px;font-size:1em;text-align:center;color:var(--dark)}
+.model-example h3::after,.measurement-model::after {content:"";flex:1;border-top:1px solid var(--edge)}
+.measurement-model {margin-top:12px}
 .model-example > dl:not(.abundance-example) {
-  display:grid;grid-template-columns:auto auto;justify-content:center;align-items:baseline;
-  gap:3px 16px;margin:0;padding-top:4px;border-top:1px solid var(--edge);
+  display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:baseline;
+  gap:4px 16px;margin:7px 0 0;
   color:var(--text);font-variant-numeric:tabular-nums
 }
 .model-example dd {margin:0;font-weight:600;color:var(--dark)}
@@ -127,11 +130,14 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 .model-comparison {
   display:grid;grid-template-columns:repeat(auto-fit,minmax(min(144px,100%),1fr));gap:8px;margin-top:10px
 }
-.model-comparison .model-example {margin:0;padding:7px 4px;text-align:center;container-type:inline-size}
-.model-comparison h3 {font-size:clamp(14px,10cqi,1em)}
-.model-comparison .model-example p {margin:0;padding-top:5px;border-top:1px solid var(--edge)}
+.model-comparison > div {
+  padding:7px 4px;text-align:center;container-type:inline-size;
+  border-radius:10px;background:white;border:1px solid var(--edge);line-height:1.45
+}
+.model-comparison h3 {margin:0 0 4px;font-size:clamp(14px,10cqi,1em);color:var(--dark)}
+.model-comparison p {margin:0;padding-top:5px;border-top:1px solid var(--edge)}
 .abundance-spec {
-  display:flex;align-items:center;justify-content:center;gap:14px;
+  display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px;
   font-weight:600;line-height:1.4;text-align:center;font-variant-numeric:tabular-nums
 }
 .abundance-spec span span {display:block;padding:1px 5px;color:var(--dark)}
@@ -170,11 +176,6 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 .figure .stop {stroke:#a64e13;stroke-width:4}
 :is(#cell,#tandem,#tof,#mcp) .figure text {font-size:19px}
 #cell .figure .chem,#tandem .figure .chem {font-size:23px}
-#tandem .measurement-model {
-  display:flex;align-items:center;gap:10px;margin:12px 0 0;
-  font-size:1em;font-weight:600;color:var(--dark)
-}
-#tandem .measurement-model::after {content:"";flex:1;border-top:1px solid var(--edge)}
 #tof .figure .arrival {font-size:18px}
 .lesson .intro p {text-wrap:pretty}
 .lesson :is(h1,h2),.lesson :is(h1,h2) span {text-wrap:balance}
