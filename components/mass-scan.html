@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>質量掃描與解析度 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css?v=keys1">
-  <link rel="stylesheet" href="../css/lesson.css?v=glide2">
+  <link rel="stylesheet" href="../css/lesson.css?v=abundance1">
   <link rel="stylesheet" href="../css/motion.css?v=glide2">
   <script defer src="../js/motion.js?v=glide2"></script>
   <script defer src="../js/lesson.js?v=topics1"></script>
@@ -27,7 +27,7 @@
         <button aria-pressed="false" aria-controls="fig5 note5">豐度靈敏度</button>
       </div>
       <div class="frame" id="fig0"><table><tr><th scope="col">量測方式</th><th scope="col">量測位置</th><th scope="col">常見用途</th></tr><tr><th scope="row">單離子監測</th><td>固定一個 m/z</td><td>追蹤特定離子</td></tr><tr><th scope="row">掃描</th><td>依序掃過質量範圍</td><td>觀察質譜圖</td></tr><tr><th scope="row">跳峰</th><td>依序切換指定的 m/z</td><td>多元素定量、同位素比值</td></tr></table></div>
-      <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="鉈和鉛的質譜示意，203 與 205 以鉈為主，206、207、208 為鉛，204 標為鉛。" viewBox="0 0 640 244"><path class="lead" d="M63 27V188H613"/><text x="334" y="237" class="">m/z</text><text transform="translate(21 108) rotate(-90)" class="small">離子訊號</text><path class="ray" d="M70 188C95 188 88 121 112 121S132 188 154 188"/><text x="112" y="111" class="">Tl</text><text x="112" y="209" class="small">203</text><path class="jet" d="M160 188C185 188 178 181 202 181S222 188 244 188"/><text x="202" y="171" class="">Pb</text><text x="202" y="209" class="small">204</text><path class="ray" d="M250 188C275 188 268 45 292 45S312 188 334 188"/><text x="292" y="35" class="">Tl</text><text x="292" y="209" class="small">205</text><path class="jet" d="M340 188C365 188 358 132 382 132S402 188 424 188"/><text x="382" y="122" class="">Pb</text><text x="382" y="209" class="small">206</text><path class="jet" d="M430 188C455 188 448 139 472 139S492 188 514 188"/><text x="472" y="129" class="">Pb</text><text x="472" y="209" class="small">207</text><path class="jet" d="M520 188C545 188 538 82 562 82S582 188 604 188"/><text x="562" y="72" class="">Pb</text><text x="562" y="209" class="small">208</text></svg></div>
+      <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="一價正離子的質譜示意。m/z 203 和 205 標為鉈離子 Tl⁺，204、206、207 和 208 標為鉛離子 Pb⁺。" viewBox="0 0 640 244"><path class="lead" d="M63 27V188H613"/><text x="334" y="237" class="">m/z</text><text transform="translate(21 108) rotate(-90)" class="small">離子訊號</text><path class="ray" d="M70 188C95 188 88 121 112 121S132 188 154 188"/><text x="112" y="111">Tl⁺</text><text x="112" y="209" class="small">203</text><path class="jet" d="M160 188C185 188 178 181 202 181S222 188 244 188"/><text x="202" y="171">Pb⁺</text><text x="202" y="209" class="small">204</text><path class="ray" d="M250 188C275 188 268 45 292 45S312 188 334 188"/><text x="292" y="35">Tl⁺</text><text x="292" y="209" class="small">205</text><path class="jet" d="M340 188C365 188 358 132 382 132S402 188 424 188"/><text x="382" y="122">Pb⁺</text><text x="382" y="209" class="small">206</text><path class="jet" d="M430 188C455 188 448 139 472 139S492 188 514 188"/><text x="472" y="129">Pb⁺</text><text x="472" y="209" class="small">207</text><path class="jet" d="M520 188C545 188 538 82 562 82S582 188 604 188"/><text x="562" y="72">Pb⁺</text><text x="562" y="209" class="small">208</text></svg></div>
       <div class="frame" id="fig2" hidden>
         <svg class="figure" role="img" aria-label="兩個等高峰的峰頂相距 Δm。以基線為零，兩峰之間的谷底高度為峰高的 10%。" viewBox="0 0 640 244">
           <!-- Baseline y=200, peak tops y=50. The valley at y=185 is 15/150 of peak height. -->
@@ -74,18 +74,26 @@
         </svg>
       </div>
       <div class="frame" id="fig5" hidden>
-        <svg class="figure" viewBox="0 0 640 244" role="img" aria-label="質荷比 238 的鈾主峰，左側峰尾延伸到 237。為便於觀察，峰尾高度已誇大。">
-          <path class="lead" d="M64 24V190H605"/>
-          <text transform="translate(28 108) rotate(-90)" class="small">離子訊號</text>
-          <path fill="#d1eeeb" stroke="#087d79" stroke-width="3" d="M72 189Q170 189 215 176C336 141 320 26 362 26S387 184 580 189"/>
-          <path class="axis" d="M362 27V190M509 166V190"/>
-          <path class="lost" d="M215 163V190"/>
-          <circle cx="215" cy="176" r="5" fill="#ae5716"/>
-          <text x="423" y="37" class="teal">²³⁸U⁺</text>
-          <text x="190" y="101" class="gold">峰尾訊號</text>
-          <text x="190" y="129" class="small">（放大示意）</text>
-          <path class="lead" d="M197 137L215 159"/>
-          <text x="215" y="218">237</text><text x="362" y="218">238</text><text x="509" y="218">239</text><text x="587" y="218">m/z</text>
+        <svg class="figure" viewBox="0 0 640 244" role="img" aria-label="鈾離子在質荷比 238 形成主峰。左側放大圖顯示同一個峰延伸到質荷比 237 的微弱訊號。">
+          <path class="lead" d="M62 20V190H614"/>
+          <text transform="translate(26 105) rotate(-90)" class="small">離子訊號</text>
+          <path fill="#d1eeeb" d="M236 189C354 189 339 39 390 39S426 189 544 189Z"/>
+          <path class="jet" d="M68 189H236C354 189 339 39 390 39S426 189 544 189H608"/>
+          <path stroke="#40968e" stroke-dasharray="5 5" d="M390 39V190"/>
+          <circle cx="390" cy="39" r="6" fill="#087d79" stroke="white"/>
+          <text x="475" y="40" class="teal">²³⁸U⁺ 主峰</text>
+          <path stroke="#b66516" stroke-dasharray="5 5" d="M152 140L223 181M286 140L249 181"/>
+          <rect x="217" y="179" width="38" height="16" rx="5" fill="#fff3df" stroke="#ba6716"/>
+          <circle cx="236" cy="188" r="4" fill="#a44f0a"/>
+          <rect x="93" y="14" width="208" height="126" rx="13" fill="#fffbf4" stroke="#e7bd87"/>
+          <text x="197" y="43" class="gold">峰尾放大示意</text>
+          <path fill="#fae6c9" d="M110 121Q176 120 208 105T283 60V122H110Z"/>
+          <path stroke="#b75b0b" stroke-width="3" d="M110 121Q176 120 208 105T283 60"/>
+          <path stroke="#ce975b" d="M110 122H284M208 105V122"/>
+          <circle cx="208" cy="105" r="6" fill="#a44f0a" stroke="white"/>
+          <text x="168" y="83" class="gold">m/z 237</text>
+          <text x="236" y="218" class="gold">237</text><text x="390" y="218" class="teal">238</text>
+          <text x="544" y="218">239</text><text x="610" y="218">m/z</text>
         </svg>
       </div>
     </div>
@@ -101,8 +109,12 @@
       <div id="note4" hidden><h2>高解析度 <span lang="en">High resolution</span></h2><p>雙聚焦扇形磁場質譜儀可分開左側的 ⁵⁶Fe⁺ 與右側的 ⁴⁰Ar¹⁶O⁺。</p><p>由峰距估算，解析力約為 55.95 ÷ 0.02236 ≈ <b>2,500</b>。縮小狹縫能提高解析度，但通過的離子也會減少。</p></div>
       <div id="note5" hidden>
         <h2>豐度靈敏度 <span lang="en">Abundance sensitivity</span></h2>
-        <p>強峰的峰尾可能蓋過相鄰的弱峰。以 ²³⁸U⁺ 為例，量測 m/z&nbsp;237 時，也可能量到鈾的峰尾。</p>
-        <p>iCAP RQ 的規格以左側峰尾訊號除以主峰訊號，比值小於 0.5&nbsp;ppm。比值越小，峰尾干擾越小。比較不同規格時，要先確認比值的分子與分母。</p>
+        <p>²³⁸U⁺ 的主峰在 m/z&nbsp;238，但峰尾會延伸到 m/z&nbsp;237，可能蓋過那裡的弱訊號。</p>
+        <div class="abundance-spec" role="img" aria-label="iCAP RQ 的規格為質荷比 237 的鈾峰尾訊號除以質荷比 238 的主峰訊號，小於百萬分之零點五。">
+          <span><span>m/z 237 峰尾訊號</span><span>m/z 238 主峰訊號</span></span>
+          <span>&lt; 0.5 ppm</span>
+        </div>
+        <p>依 iCAP RQ 規格，主峰若為 1,000 萬 cps，峰尾須低於 5&nbsp;cps。比值越小，干擾越低。比較規格前須確認分子與分母。</p>
       </div>
     </div>
   </div>

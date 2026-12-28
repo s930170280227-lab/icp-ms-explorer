@@ -113,6 +113,13 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 #mz .work {min-height:clamp(280px,calc(26vw + 4px),336px)}
 #calibration .discussion p,#mass-scan .discussion p {line-height:1.53}
 #calibration .discussion,#mass-scan .discussion {padding-block:12px}
+.abundance-spec {
+  display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;
+  padding:7px 4px;border-radius:10px;background:white;border:1px solid var(--edge);
+  font-weight:600;line-height:1.55;text-align:center;font-variant-numeric:tabular-nums
+}
+.abundance-spec span span {display:block;padding:1px 5px;color:var(--dark)}
+.abundance-spec span span:first-child {color:#944f02;border-bottom:1px solid var(--text)}
 #dwell-time .counter {gap:10px}
 #dwell-time .frame {max-width:100%}
 #dwell-time .figure text {font-size:19px}

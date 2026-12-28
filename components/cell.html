@@ -20,8 +20,8 @@
   <div class="panel work">
     <div class="viewer">
       <div class="tabs" role="group" aria-label="反應／碰撞室圖解">
-        <button aria-pressed="true" aria-controls="fig0 note0 cap0">儀器構造</button>
-        <button aria-pressed="false" aria-controls="fig1 note1 cap1" data-topic="操作模式">無氣體</button>
+        <button aria-pressed="true" aria-controls="fig0 note0">儀器構造</button>
+        <button aria-pressed="false" aria-controls="fig1 note1" data-topic="操作模式">無氣體</button>
         <button aria-pressed="false" aria-controls="fig2 note2 cap2" data-topic="操作模式">氦氣碰撞</button>
         <button aria-pressed="false" aria-controls="fig3 note3 cap3" data-topic="操作模式">氧氣反應</button>
       </div>
@@ -97,8 +97,6 @@
           </g>
         </svg>
       </div>
-      <p class="caption" id="cap0">離子透鏡將正離子引入反應／碰撞室。</p>
-      <p class="caption" id="cap1" hidden>兩種離子在 m/z&nbsp;75 形成一個重疊的峰。</p>
       <p class="caption" id="cap2" hidden>動能歧視（kinetic energy discrimination, KED）</p>
       <p class="caption" id="cap3" hidden>As⁺ + O₂ → AsO⁺ + O</p>
     </div>
@@ -106,12 +104,12 @@
       <div aria-live="polite" aria-atomic="true">
         <div id="note0">
           <h2>離子如何通過反應／碰撞室？</h2>
-          <p>在單四極柱儀器中，室內的離子導引器（ion guide）將離子束導向四極柱，再由四極柱依質荷比（mass-to-charge ratio, m/z）篩選。</p>
+          <p>在單四極柱儀器中，離子透鏡將正離子引入反應／碰撞室。室內的離子導引器（ion guide）再將離子送往四極柱，依質荷比（mass-to-charge ratio, m/z）篩選。</p>
           <p>以砷為例，可用氦氣碰撞減少氬氯離子的干擾，也可讓砷離子與氧氣反應，改測氧化砷離子。</p>
         </div>
         <div id="note1" hidden>
           <h2>為什麼砷的測值會偏高？</h2>
-          <p>未通入氣體時，⁷⁵As⁺ 和 ⁴⁰Ar³⁵Cl⁺ 都能通過設定在 m/z&nbsp;75 的四極柱。</p>
+          <p>未通入氣體時，⁷⁵As⁺ 和 ⁴⁰Ar³⁵Cl⁺ 都能通過設定在 m/z&nbsp;75 的四極柱，兩者的訊號重疊成一個峰。</p>
           <p>若將偵測器量到的總訊號全部歸給砷，就會高估砷的含量。</p>
         </div>
         <div id="note2" hidden>
