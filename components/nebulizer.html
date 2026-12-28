@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>同心式霧化器 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css?v=keys1">
-  <link rel="stylesheet" href="../css/nebulizer.css?v=controls4">
+  <link rel="stylesheet" href="../css/nebulizer.css?v=example1">
   <link rel="stylesheet" href="../css/motion.css?v=glide2">
   <script defer src="../js/motion.js?v=glide2"></script>
   <script src="../js/nebulizer.js?v=controls5" defer></script>
@@ -108,11 +108,10 @@
           <span>噴嘴</span>
         </button>
       </div>
-      <p id="caption">iCAP RQ 標準配備的同心式玻璃霧化器，標稱送液流量為 400&nbsp;µL/min。</p>
+      <p id="caption"></p>
     </div>
     <div class="controls">
-      <h2>觀察霧化</h2>
-      <div class="switches">
+      <div class="switches" role="group" aria-label="觀察霧化">
         <label><input id="water" type="checkbox" role="switch" checked><span>導入樣品</span></label>
         <label><input id="gas" type="checkbox" role="switch" checked><span>通入氬氣</span></label>
       </div>
@@ -120,6 +119,7 @@
         <b id="state">形成氣溶膠</b>
         <p id="result">霧滴仍是液體，隨氬氣進入霧化室。</p>
       </div>
+      <div class="model-example"><h3>以 iCAP RQ 為例</h3><dl><dt>標配</dt><dd>同心式玻璃霧化器</dd><dt>標稱送液流量</dt><dd>400&nbsp;µL/min</dd></dl></div>
     </div>
   </div>
   <footer>

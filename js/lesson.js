@@ -164,8 +164,8 @@ function choose(index) {
   if (document.getElementById('plasma')) {
     document.querySelector('.caption').hidden = !document.getElementById('fig4').hidden;
     document.querySelector('.caption').textContent = [
-      '線圈圈數為示意。iCAP RQ 的射頻頻率約為 27 MHz。',
-      'iCAP RQ 的標準石英樣品注入管內徑為 2.5 mm。',
+      '線圈圈數僅供示意。',
+      '',
       '中央通道的溫度通常低於外圍的高溫區。',
       'M 表示中性原子，M⁺ 表示一價正離子，e⁻ 表示電子。',
       ''

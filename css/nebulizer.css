@@ -1,4 +1,4 @@
-@import url("lesson.css?v=controls4");
+@import url("lesson.css?v=example1");
 .stage {position:relative;width:100%;max-width:clamp(440px,43vw,595px);aspect-ratio:640/268;margin:4px 0}
 #nozzle {position:absolute;left:78.6%;top:44.8%;width:14%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid #bd7721;border-radius:50%;background:#ffcf5009;box-shadow:0 0 0 3px #ffca642e}
 #photo:not([hidden])~#nozzle {top:38.4%}
@@ -23,10 +23,11 @@
 @keyframes flow {to{stroke-dashoffset:-34}}
 @keyframes mist {0%{transform:translateX(-4px);opacity:.3}45%{opacity:1}100%{transform:translateX(10px);opacity:.12}}
 @media (prefers-reduced-motion:reduce){.motion,.spray circle{animation:none}}
-#caption {font-size:14px;text-align:center;line-height:1.5}
+#caption {font-size:14px;text-align:center;line-height:1.5;min-height:1.5em}
 .controls {padding:14px 22px;display:flex;flex-direction:column;justify-content:space-evenly;gap:6px;background:#f6fbfa;border-left:1px solid var(--edge)}
 .controls label,.venturi label,.lesson footer {display:flex;align-items:center;justify-content:space-between}
-.controls label {cursor:pointer;min-height:52px;font-weight:600;touch-action:manipulation}
+.controls label {cursor:pointer;min-height:48px;font-weight:600;touch-action:manipulation}
+.controls .model-example {margin-top:2px}
 .controls label+label {border-top:1px solid #d9eae8}
 .controls label span:before {content:"";display:inline-block;vertical-align:middle;margin-right:9px;width:17px;border-top:3px solid #2462ae}
 .controls label+label span:before {border-top:3px dashed var(--teal)}
