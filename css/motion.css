@@ -39,8 +39,6 @@
 :is(.sequence,#ignition) > button[aria-pressed=true] {color:var(--dark)}
 :is(.sequence,#ignition) > button[aria-pressed=true]:not(.sliding) {background:var(--face)}
 :is(.sequence,#ignition) > button:focus-visible {outline:2px solid var(--teal);outline-offset:-1px}
-@property --ink-left {syntax:"<length>";inherits:false;initial-value:0px}
-@property --ink-right {syntax:"<length>";inherits:false;initial-value:0px}
 @media (prefers-reduced-motion: no-preference) {
   :root {
     --settle: cubic-bezier(.22,.7,.28,1);
@@ -61,7 +59,6 @@
   }
 
   /* The highlight takes the previous button's position and width. */
-  /* Restore solid text immediately after the moving highlight clears. */
   .tabs button, .tool nav a, .sequence button, #ignition button {
     transition:background-color var(--adjust);
   }
@@ -75,20 +72,18 @@
     box-shadow:none;
     border-color:transparent;
   }
-  /* Keep each letter legible as the dark edge passes beneath it. */
-  @supports (background-clip:text) {
-    :is(.tabs,.tool nav) > :is(button,a).sliding {
-      --left:calc(var(--ink-left) - var(--label-x));
-      --right:calc(var(--ink-right) - var(--label-x));
-      color:transparent;
-      background:linear-gradient(90deg,var(--text) var(--left),white var(--left) var(--right),var(--text) var(--right));
-      background-clip:text;
-      animation:ink var(--slide-time) both;
-    }
+  /* The real label stays opaque. Clip only its white copy to the moving face. */
+  :is(.tabs,.tool nav) > :is(button,a).sliding {color:var(--text)}
+  :is(.tabs,.tool nav) > .sliding::after {
+    content:attr(data-ink);
+    content:attr(data-ink) / "";
+    position:absolute;inset:0;display:grid;place-items:center;padding:inherit;
+    color:white;pointer-events:none;
+    animation:ink var(--slide-time) both
   }
   @keyframes ink {
-    from {--ink-left:var(--start-x);--ink-right:var(--start-right)}
-    to {--ink-left:0px;--ink-right:var(--end-right)}
+    from {clip-path:inset(0 calc(100% + var(--label-x) - var(--start-right)) 0 calc(var(--start-x) - var(--label-x)))}
+    to {clip-path:inset(0 calc(100% + var(--label-x) - var(--end-right)) 0 calc(0px - var(--label-x)))}
   }
   .glide::before {
     content:"";

@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ICP-MS 能做什麼？ ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css?v=keys1">
-  <link rel="stylesheet" href="../css/lesson.css?v=controls4">
-  <link rel="stylesheet" href="../css/intro.css?v=controls4">
-  <link rel="stylesheet" href="../css/motion.css?v=levels1">
-  <script defer src="../js/motion.js?v=tabs3"></script>
+  <link rel="stylesheet" href="../css/lesson.css?v=glide2">
+  <link rel="stylesheet" href="../css/intro.css?v=glide2">
+  <link rel="stylesheet" href="../css/motion.css?v=glide2">
+  <script defer src="../js/motion.js?v=glide2"></script>
   <script defer src="../js/lesson.js?v=topics1"></script>
   <script defer src="../js/intro.js?v=motion1"></script>
 </head>
@@ -26,6 +26,12 @@
         <button aria-pressed="false" aria-controls="scale sensitivity">能測多低</button>
       </div>
       <div id="journey" class="frame">
+        <div class="sequence" role="group" aria-label="選擇從樣品導入到偵測的步驟">
+          <button aria-pressed="true">1 樣品導入</button>
+          <button aria-pressed="false">2 游離</button>
+          <button aria-pressed="false">3 篩選</button>
+          <button aria-pressed="false">4 偵測</button>
+        </div>
         <svg class="figure" viewBox="0 0 600 204" role="img" aria-label="含鈰溶液經霧化器和霧化室，形成送往電漿的小霧滴。">
           <g>
             <path fill="#c8eeeb" d="M34 87Q56 79 77 87T120 87V139Q120 146 112 146H42Q34 146 34 139Z"/>
@@ -81,14 +87,13 @@
             </g>
           </g>
         </svg>
-        <div class="sequence" role="group" aria-label="選擇從樣品導入到偵測的步驟">
-          <button aria-pressed="true">1 樣品導入</button>
-          <button aria-pressed="false">2 游離</button>
-          <button aria-pressed="false">3 篩選</button>
-          <button aria-pressed="false">4 偵測</button>
-        </div>
       </div>
       <div id="scale" class="frame" hidden>
+        <div class="sequence" role="group" aria-label="比較水中待測物的濃度">
+          <button aria-pressed="false" data-unit="ppm" data-mass="1 毫克（mg）" data-comparison="濃度是 1 ppb 的 1,000 倍">1 ppm</button>
+          <button aria-pressed="false" data-unit="ppb" data-mass="1 微克（µg）" data-comparison="濃度是 1 ppm 的千分之一">1 ppb</button>
+          <button aria-pressed="true" data-unit="ppt" data-mass="1 奈克（ng）" data-comparison="濃度是 1 ppb 的千分之一">1 ppt</button>
+        </div>
         <div class="solution">
           <svg viewBox="0 0 148 154" aria-hidden="true">
             <defs>
@@ -108,11 +113,6 @@
             <strong id="mass">1 奈克（ng）</strong>
             <p id="comparison">濃度是 1&nbsp;ppb 的千分之一</p>
           </div>
-        </div>
-        <div class="sequence" role="group" aria-label="比較水中待測物的濃度">
-          <button aria-pressed="false" data-unit="ppm" data-mass="1 毫克（mg）" data-comparison="濃度是 1 ppb 的 1,000 倍">1 ppm</button>
-          <button aria-pressed="false" data-unit="ppb" data-mass="1 微克（µg）" data-comparison="濃度是 1 ppm 的千分之一">1 ppb</button>
-          <button aria-pressed="true" data-unit="ppt" data-mass="1 奈克（ng）" data-comparison="濃度是 1 ppb 的千分之一">1 ppt</button>
         </div>
       </div>
     </div>

@@ -59,6 +59,7 @@ const siteMotion = (() => {
     group.style.setProperty('--start-right', (from.right - to.left) + 'px');
     group.style.setProperty('--end-right', to.width + 'px');
     for (const [item,rect] of row) {
+      if (group.matches('.tabs,.tool nav')) item.dataset.ink = item.textContent.trim();
       item.style.setProperty('--label-x', (rect.left-to.left) + 'px');
       item.classList.add('sliding');
     }
@@ -76,6 +77,7 @@ const siteMotion = (() => {
     group.querySelector('.glide')?.classList.remove('glide');
     for (const item of group.querySelectorAll('.sliding')) {
       item.classList.remove('sliding');
+      delete item.dataset.ink;
       item.style.removeProperty('--label-x');
     }
     for (const prop of ['--start-x','--start-scale','--start-right','--end-right']) group.style.removeProperty(prop);
@@ -94,7 +96,8 @@ const siteMotion = (() => {
     finishSwap();
     const group = button.parentElement;
     const old = group.querySelector('[aria-pressed=true]');
-    if (reduced.matches || !old || old === button || document.readyState !== 'complete') {
+    if (reduced.matches || !old || old === button ||
+        (document.readyState !== 'complete' && !navigator.userActivation?.hasBeenActive)) {
       update();
       return;
     }

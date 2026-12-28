@@ -11,7 +11,7 @@ const chapters = [
     ['ion-lens','離子透鏡', [['space-charge','空間電荷效應']]]
   ]],
   ['質量篩選與偵測', [
-    ['quadrupole','四極柱', [['mass-scan','質量掃描與解析度'],['cell','反應／碰撞室'],['msms','串聯質譜'],['tof','飛行時間式'],['sector','扇形磁場式']]],
+    ['quadrupole','四極柱', [['mass-scan','質量掃描與解析度'],['tof','飛行時間式'],['sector','扇形磁場式'],['cell','反應／碰撞室'],['msms','串聯質譜']]],
     ['detector','偵測器', [
       ['mcp','微通道板偵測器'],
       ['signal','偵測模式與無感時間', [['dwell','停留時間']]],

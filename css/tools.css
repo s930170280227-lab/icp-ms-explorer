@@ -2,6 +2,7 @@
 .tool [hidden] {display:none}
 .tool header,.head,.tool footer,.pages,.element,form,.tool nav {display:flex;align-items:center}
 .tool header,.head,.tool footer {justify-content:space-between;padding:0;margin:0}
+.tool footer:has(.more-topic) {justify-content:flex-end;gap:20px;flex-wrap:wrap}
 .tool .back {padding:8px 0;font-size:15px}
 .tool nav {gap:6px}
 .tool nav a,.tool button {font:600 15px/1.4 "Segoe UI","Microsoft JhengHei",sans-serif;border:0;border-radius:20px;padding:8px 16px;cursor:pointer;background:var(--ice);color:var(--dark)}

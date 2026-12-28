@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>串聯質譜 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css?v=keys1">
-  <link rel="stylesheet" href="../css/lesson.css?v=levels1">
-  <link rel="stylesheet" href="../css/motion.css?v=levels1">
-  <script defer src="../js/motion.js?v=tabs3"></script>
+  <link rel="stylesheet" href="../css/lesson.css?v=glide2">
+  <link rel="stylesheet" href="../css/motion.css?v=glide2">
+  <script defer src="../js/motion.js?v=glide2"></script>
   <script defer src="../js/lesson.js?v=topics1"></script>
 </head>
 <body>
@@ -15,7 +15,7 @@
   <header><a class="back return" href="quadrupole.html">← 返回四極柱</a><a href="../index.html">首頁</a></header>
   <div class="intro">
     <h1>串聯質譜 <span lang="en">Tandem mass spectrometry</span></h1>
-    <p>感應耦合電漿串聯質譜法（inductively coupled plasma tandem mass spectrometry, <span class="keep">ICP-MS/MS</span>）可用兩支四極柱依序篩選離子。</p>
+    <p>在 <span class="keep">ICP-MS/MS</span> 中，離子經過兩次質量篩選。第一次決定哪些離子能進入反應室，第二次決定哪些離子能進入偵測器。</p>
   </div>
   <div class="panel work">
     <div class="viewer">
@@ -27,14 +27,12 @@
       <div class="frame">
         <svg class="figure" viewBox="0 0 660 246" role="group" aria-label="單四極柱與串聯質譜的離子路徑">
           <defs><marker id="ion-tip-1" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M1 1L13 7L1 13Z" fill="var(--teal)" stroke="none"/></marker></defs>
-          <g id="fig0" role="img" aria-label="單四極柱在反應／碰撞室之後篩選離子。串聯質譜在反應／碰撞室前後各有一支四極柱。">
-            <text x="56" y="68">單四極柱</text>
-            <text x="56" y="191">串聯質譜</text>
-            <path class="jet" d="M116 61H236" marker-end="url(#ion-tip-1)"/>
-            <rect class="pale" x="116" y="153" width="90" height="62" rx="11"/>
-            <text x="161" y="192" class="chem teal">Q1</text>
-            <path class="jet" d="M214 184H236" marker-end="url(#ion-tip-1)"/>
-            <g transform="translate(0 0)">
+          <g id="fig0" role="img" aria-label="單四極柱只在室後篩選。iCAP TQe 依序為 Q1、Q2 反應／碰撞室、Q3。Agilent 8900 依序為 Q1、八極桿反應／碰撞室、Q2。">
+            <text x="67" y="47">單四極柱</text>
+            <text x="67" y="130">iCAP TQe</text>
+            <text x="67" y="213">Agilent 8900</text>
+            <path class="jet" d="M142 40H236" marker-end="url(#ion-tip-1)"/>
+            <g transform="translate(0 -21)">
               <rect x="247" y="30" width="166" height="62" rx="11" class="chamber"/>
               <text x="330" y="68">反應／碰撞室</text>
               <rect class="pale" x="454" y="30" width="90" height="62" rx="11"/>
@@ -43,22 +41,39 @@
               <path class="jet" d="M552 61H574" marker-end="url(#ion-tip-1)"/>
               <text x="613" y="68">偵測器</text>
             </g>
-            <g transform="translate(0 123)">
+            <g transform="translate(0 62)">
+              <rect class="pale" x="142" y="30" width="72" height="62" rx="11"/>
+              <text x="178" y="68" class="chem teal">Q1</text>
+              <path class="jet" d="M220 61H236" marker-end="url(#ion-tip-1)"/>
               <rect x="247" y="30" width="166" height="62" rx="11" class="chamber"/>
-              <text x="330" y="68">反應／碰撞室</text>
+              <text x="330" y="56" class="teal">Q2</text>
+              <text x="330" y="81">反應／碰撞室</text>
+              <rect class="pale" x="454" y="30" width="90" height="62" rx="11"/>
+              <text x="499" y="68" class="chem teal">Q3</text>
+              <path class="jet" d="M421 61H444" marker-end="url(#ion-tip-1)"/>
+              <path class="jet" d="M552 61H574" marker-end="url(#ion-tip-1)"/>
+              <text x="613" y="68">偵測器</text>
+            </g>
+            <g transform="translate(0 145)">
+              <rect class="pale" x="142" y="30" width="72" height="62" rx="11"/>
+              <text x="178" y="68" class="chem teal">Q1</text>
+              <path class="jet" d="M220 61H236" marker-end="url(#ion-tip-1)"/>
+              <rect x="247" y="30" width="166" height="62" rx="11" class="chamber"/>
+              <text x="330" y="56">八極桿</text>
+              <text x="330" y="81">反應／碰撞室</text>
               <rect class="pale" x="454" y="30" width="90" height="62" rx="11"/>
               <text x="499" y="68" class="chem teal">Q2</text>
               <path class="jet" d="M421 61H444" marker-end="url(#ion-tip-1)"/>
               <path class="jet" d="M552 61H574" marker-end="url(#ion-tip-1)"/>
               <text x="613" y="68">偵測器</text>
             </g>
-            <path class="axis" d="M14 122H646"/>
+            <path class="axis" d="M14 81H646M14 164H646"/>
           </g>
           <g id="stages" hidden>
             <text x="54" y="27">入射離子</text>
             <text x="161" y="27">Q1</text>
-            <text x="320" y="27">反應／碰撞室</text>
-            <text x="488" y="27">Q2</text>
+            <text x="320" y="27">Q2 反應／碰撞室</text>
+            <text x="488" y="27">Q3</text>
             <text x="610" y="27">偵測器</text>
             <rect x="121" y="44" width="80" height="184" rx="12" class="pale"/>
             <rect x="230" y="44" width="180" height="184" rx="14" class="chamber"/>
@@ -71,15 +86,15 @@
             <path class="jet" d="M389 122H558" marker-end="url(#ion-tip-1)"/>
             <path class="lost" d="M104 194H230"/>
           </g>
-          <g id="fig1" hidden role="img" aria-label="兩支四極柱都選擇質荷比 51。氯氧離子與氨氣反應成為中性分子，釩離子通過。">
-            <text x="320" y="72" class="gas">氨氣　NH₃</text>
+          <g id="fig1" hidden role="img" aria-label="Q1 與 Q3 都選擇質荷比 51。氯氧離子在 Q2 與氨氣反應成為中性分子，釩離子通過。">
+            <text x="320" y="72" class="gas">NH₃／He</text>
             <text class="chem teal" x="320" y="130">⁵¹V⁺</text>
             <text class="gold" x="320" y="184">ClO⁺ + NH₃</text>
             <text class="gold" x="320" y="211">→ ClO + NH₃⁺</text>
             <text class="chem" x="488" y="166">m/z 51</text>
             <text class="chem teal" x="610" y="130">⁵¹V⁺</text>
           </g>
-          <g id="fig2" hidden role="img" aria-label="第一支四極柱先選質荷比 51，釩離子與氧氣反應形成氧化釩離子，第二支四極柱選質荷比 67。">
+          <g id="fig2" hidden role="img" aria-label="Q1 先選質荷比 51，釩離子在 Q2 與氧氣反應形成氧化釩離子，Q3 選質荷比 67。">
             <text x="320" y="72" class="gas">氧氣　O₂</text>
             <text class="chem teal" x="320" y="130">V⁺ → VO⁺</text>
             <text class="chem gold" x="320" y="202">³⁵Cl¹⁶O⁺</text>
@@ -90,26 +105,26 @@
           </g>
         </svg>
       </div>
-      <p class="caption" id="cap0">單四極柱儀器只在反應／碰撞室後進行質量篩選。</p>
-      <p class="caption" id="cap1" hidden>Q1 和 Q2 都選擇 m/z&nbsp;51。</p>
-      <p class="caption" id="cap2" hidden>Q1 選擇 m/z&nbsp;51，Q2 選擇 m/z&nbsp;67。</p>
+      <p class="caption" id="cap0">青綠色方框表示質量篩選器。兩種串聯機型都在反應室前後各篩選一次。</p>
+      <p class="caption" id="cap1" hidden>依 iCAP TQe 的編號，Q1 和 Q3 都選擇 m/z&nbsp;51。</p>
+      <p class="caption" id="cap2" hidden>依 iCAP TQe 的編號，Q1 選擇 m/z&nbsp;51，Q3 選擇 m/z&nbsp;67。</p>
     </div>
     <div class="discussion">
       <div aria-live="polite" aria-atomic="true">
         <div id="note0">
-          <h2>兩支四極柱各有什麼作用？</h2>
-          <p>第一支四極柱（first quadrupole, Q1）先選出進入反應／碰撞室的離子，減少其他離子參與反應的機會。</p>
-          <p>第二支四極柱（second quadrupole, Q2）再選出送往偵測器的離子。兩支四極柱可選擇相同或不同的質荷比（mass-to-charge ratio, m/z）。</p>
+          <h2>為什麼 Q2 的位置不同？</h2>
+          <p><b>Thermo Scientific iCAP TQe</b> 採用三重四極柱設計。Q1 和 Q3 依質荷比（m/z）篩選離子，中間的 Q2 是反應／碰撞室。</p>
+          <p><b>Agilent 8900</b> 的反應／碰撞室使用八極桿。原廠將室前、室後的四極柱分別稱為 Q1、Q2，所以這裡的 Q2 負責第二次質量篩選。</p>
         </div>
         <div id="note1" hidden>
           <h2>相同質荷比 <span lang="en">On-mass</span></h2>
-          <p>Q1 設定在 m/z&nbsp;51 時，⁵¹V⁺ 和 ³⁵Cl¹⁶O⁺ 都能通過。</p>
-          <p>氯氧離子與氨氣（ammonia, NH₃）發生電荷轉移，形成中性的 ClO。在此條件下，釩離子保留原有的質荷比，通過 Q2。</p>
+          <p>測量釩時，Q1 選擇 m/z&nbsp;51。釩離子 ⁵¹V⁺ 和干擾離子 ³⁵Cl¹⁶O⁺ 都能通過。</p>
+          <p>在 Q2 中通入氨氣與氦氣的混合氣體。ClO⁺ 與氨氣發生電荷轉移，形成中性的 ClO。Q3 仍選擇 m/z&nbsp;51，讓 ⁵¹V⁺ 通過。</p>
         </div>
         <div id="note2" hidden>
           <h2>質量轉移 <span lang="en">Mass-shift</span></h2>
-          <p>Q1 先排除樣品中原有的 ⁶⁷Zn⁺。⁵¹V⁺ 與氧氣（oxygen, O₂）反應，形成 ⁵¹V¹⁶O⁺。</p>
-          <p>Q2 選擇 m/z&nbsp;67（51 + 16），讓氧化釩離子通過。³⁵Cl¹⁶O⁺ 仍在 m/z&nbsp;51，無法通過 Q2。</p>
+          <p>Q1 選擇 m/z&nbsp;51，先排除原有的 ⁶⁷Zn⁺。在 Q2 中，⁵¹V⁺ 與氧氣（O₂）反應，形成 ⁵¹V¹⁶O⁺。</p>
+          <p>Q3 改選 m/z&nbsp;67（51 + 16），讓氧化釩離子通過。仍在 m/z&nbsp;51 的 ³⁵Cl¹⁶O⁺ 無法通過。</p>
         </div>
       </div>
     </div>

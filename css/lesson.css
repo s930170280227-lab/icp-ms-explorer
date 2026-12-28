@@ -47,8 +47,8 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 .module footer {display:flex;align-items:center;gap:26px;margin:4px 0 0}
 .module footer > a:last-child {margin-left:auto}
 .lesson footer .topics + a {margin-left:0}
-.lesson footer:has(.topics) {column-gap:20px;justify-content:flex-start}
-.lesson footer .topics {margin-left:auto}
+.lesson footer:has(.topics) {column-gap:20px;justify-content:flex-end}
+.lesson footer .topics {margin-left:auto;justify-content:flex-end}
 .module .calc {display:block;font:bold 18px/1.55 "Segoe UI",sans-serif;color:var(--dark);margin:8px 0}
 .counter {display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;color:var(--text);font-size:14px}
 .counter input {accent-color:var(--teal);min-width:0;width:100%;height:22px}
@@ -214,7 +214,7 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 .strength span {color:var(--text);font-size:14px;font-weight:400}
 .strength input {width:clamp(170px,20vw,250px);margin:0;accent-color:#ae5716;cursor:pointer}
 :is(#cell,#tandem) .frame {max-width:100%}
-:is(#cell,#tandem) .viewer {justify-content:space-between;gap:5px;padding-block:7px}
+:is(#cell,#tandem) .viewer {justify-content:flex-start;gap:5px;padding-block:7px}
 :is(#cell,#tandem) .discussion {justify-content:center}
 :is(#cell,#tandem) .discussion p {line-height:1.55}
 :is(#cell,#tandem) .figure .gas {fill:#28638b;font-size:21px}
@@ -286,7 +286,7 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 @media(max-width:580px){
   .module .viewer:has(.variants) > .tabs {flex-wrap:nowrap}
   .module .viewer:has(.variants) > .tabs button {flex:1 1 auto;white-space:nowrap;min-height:40px}
-  .lesson footer .topics {order:1;width:100%;margin:0;justify-content:flex-start}
+  .lesson footer .topics {order:1;width:100%;margin:0}
   .lesson footer .topics + a {margin-left:auto}
-  .lesson footer .topics .extensions {flex-wrap:wrap}
+  .lesson footer .topics .extensions {flex-wrap:wrap;justify-content:flex-end}
 }
