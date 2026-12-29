@@ -226,7 +226,7 @@
   #interference td {padding:5px 8px;height:auto}
   #interference td.ion-cell {grid-column:1/-1;text-align:left;border-left:0;padding:8px 10px}
   #interference td::before {display:block;color:var(--text);font-size:13px;font-weight:600;margin-bottom:2px}
-  #interference td:first-child::before {content:"質荷比"}
+  #interference td:first-child::before {content:"原子序"}
   #interference td:nth-child(2)::before {content:"待測離子"}
   #interference td:nth-child(3)::before {content:"天然豐度"}
   #interference :is(.formula,.isobar) {font-size:15px}
@@ -237,6 +237,13 @@
   #interference #position {min-width:0}
   #interference form {width:100%}
   #interference #find {flex:1;width:0}
+}
+@media(max-width:760px) and (max-height:300px) {
+  #interference th:last-child {padding-block:4px}
+  #interference td {padding-block:3px}
+  #interference td::before {margin-bottom:0}
+  #interference td.ion-cell {padding-block:5px}
+  #interference :is(.formula,.isobar) {padding-block:2px}
 }
 
 @media(max-width:700px) {

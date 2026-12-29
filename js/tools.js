@@ -171,20 +171,22 @@ const doubleIons = {
 };
 function results(e,m,initialPage=0,restore=false,focus='') {
   const rows=[];
-  const masses=m?[m]:e?abundance(e):[...new Set(elements.flatMap(abundance))].sort((a,b)=>+a-+b);
-  for (const a of masses) {
-    const atoms=elements.filter(el=>el.a[a]);
-    const targets=e?[e]:atoms.length?atoms:[null];
-    const poly=(polyatomic[a]||'').split(' ').filter(Boolean);
-    for(const el of targets){
+  // Browse by atomic number. A numeric query still selects an m/z.
+  const targets = e ? [e] : m ? elements.filter(el=>el.a[m]) : elements;
+  // Some masses have molecular ions but no listed isotope.
+  for(const el of targets.length ? targets : [null]){
+    for(const a of m?[m]:abundance(el)){
+      const atoms=elements.filter(other=>other.a[a]);
+      const poly=(polyatomic[a]||'').split(' ').filter(Boolean);
       const same=atoms.filter(other=>other!==el).map(other=>'<a class="isobar" href="'+groupURL(other.s,a)+'" aria-label="查詢 '+a+other.s+' 的干擾">'+iso(other.s,a)+'⁺</a>');
       const label=el?'<a href="periodic-table.html?q='+a+el.s+'" aria-label="在元素週期表查看 '+a+el.s+'">'+iso(el.s,a)+'⁺</a>':'—';
       const percent=el?el.a[a]+'%':'—';
       const selection=el?a+el.s:'';
       const ions=same.join('')+candidateList(poly,selection);
       const mark=e && !m && focus===a?' class="target"':'';
-      rows.push({mass:a,selection,isBr:el?.s==='Br',html:
-        '<tr'+mark+'><td>'+a+'</td><td>'+label+'</td><td>'+percent+
+      const z=el?.z??'—';
+      rows.push({z,mass:a,selection,isBr:el?.s==='Br',html:
+        '<tr'+mark+'><td>'+z+'</td><td>'+label+'</td><td>'+percent+
         '</td><td class="ion-cell"><div class="ions">'+(ions||'—')+'</div></td></tr>'});
     }
   }
@@ -192,10 +194,10 @@ function results(e,m,initialPage=0,restore=false,focus='') {
   const target=e && !m && focus ? rows.find(r=>r.mass===focus) : null;
   const host=$('result-table'), controls=$('position').parentElement;
   const main=document.querySelector('main');
-  if (!rows.length) rows.push({mass:'',html:'<tr><td>—</td><td>'+e.s+'</td><td>—</td><td class="ion-cell">—</td></tr>'});
+  if (!rows.length) rows.push({z:e.z,mass:'',html:'<tr><td>'+e.z+'</td><td>'+e.s+'</td><td>—</td><td class="ion-cell">—</td></tr>'});
   const hasBr = row=>row.isBr;
   host.innerHTML='<table>'+(rows.some(hasBr)?bromineNote:'')+
-    '<thead><tr><th scope="col">質荷比</th><th scope="col">待測離子</th><th scope="col">天然豐度</th><th scope="col">'+ionKey+'</th></tr></thead><tbody></tbody></table>';
+    '<thead><tr><th scope="col">原子序</th><th scope="col">待測離子</th><th scope="col">天然豐度</th><th scope="col">'+ionKey+'</th></tr></thead><tbody></tbody></table>';
   const caption=host.querySelector('caption');
   const body=host.querySelector('tbody');
   const height=el=>el.getBoundingClientRect().height;
@@ -255,8 +257,11 @@ function results(e,m,initialPage=0,restore=false,focus='') {
     }
     const total=sheets.length;
     page=anchor?sheets.findIndex(s=>s.includes(anchor)):Math.max(0,Math.min(total-1,Number.isInteger(initialPage)?initialPage:0));
-    $('position').replaceChildren(...sheets.map((sheet,i)=>new Option(
-      (i+1)+' / '+total+(total>5?'　質荷比 '+sheet[0].mass+'–'+sheet.at(-1).mass:''),i)));
+    $('position').replaceChildren(...sheets.map((sheet,i)=>{
+      const start=sheet[0].z,end=sheet.at(-1).z;
+      const range=start===end?start:start+'–'+end;
+      return new Option((i+1)+' / '+total+(total>5?'　原子序 '+range:''),i);
+    }));
     paint();
   }
   function turn(next){
@@ -264,6 +269,7 @@ function results(e,m,initialPage=0,restore=false,focus='') {
     const previous=page;
     page=next;
     paint();
+    showQueryResult();
     siteMotion.reveal(host,page-previous);
   }
   $('prior').onclick=()=>turn(page-1);
@@ -273,13 +279,25 @@ function results(e,m,initialPage=0,restore=false,focus='') {
   layout();
   if(!restore)siteMotion.reveal(host);
 }
+// A short embedded view can fit the search controls or the first result.
+// Scroll only after an explicit action, never while someone is typing.
+const shortView=matchMedia('(max-width:760px) and (max-height:300px)');
+function showQueryResult(){
+  if(!lookup || !shortView.matches)return;
+  const result=$('error').hidden ? $('result-table') : $('error');
+  window.scrollBy(0,result.getBoundingClientRect().top-2);
+}
 if(lookup) {
-  $('all').onclick=()=>searchElements('all');
-  let width=document.documentElement.clientWidth;
+  $('all').onclick=()=>{
+    searchElements('all');
+    showQueryResult();
+  };
+  let width=document.documentElement.clientWidth,compact=shortView.matches;
   window.addEventListener('resize',()=>{
     const next=document.documentElement.clientWidth;
-    if(width===next)return;
+    if(width===next && compact===shortView.matches)return;
     width=next;
+    compact=shortView.matches;
     if($('error').hidden)reflowResults?.();
   });
 }
@@ -316,6 +334,7 @@ if(periodic)grid();
 document.querySelector('form').onsubmit=event=>{
   event.preventDefault();
   searchElements($('find').value.trim()||(lookup?'all':'Fe'));
+  showQueryResult();
 };
 $('find').oninput=event=>{
   if(event.isComposing)return;
