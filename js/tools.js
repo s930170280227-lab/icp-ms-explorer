@@ -124,9 +124,9 @@ const ionKey = '<span class="ion-key"><span>同重素干擾</span><span>多原�
 function doubleLabels(list) {
   return list.map(label=>'<span class="formula double-ion">'+label+'</span>').join('');
 }
-// EB-004018 p. 23 lists Br as an element without assigning isotope pairs.
+// EB-004018 p. 23 also lists Dy-157 for Br without an isotope assignment.
 const bromineNote = '<caption><div class="br-group"><b>溴（未分同位素）</b>'+
-  doubleLabels(['¹⁵⁸Gd²⁺','¹⁵⁷Dy²⁺','¹⁵⁸Dy²⁺','¹⁶²Er²⁺'])+'</div></caption>';
+  doubleLabels(['¹⁵⁷Dy²⁺'])+'</div></caption>';
 function candidateList(formulas, target) {
   const display = list => list.map(f=>'<span class="formula">'+ion(f)+'</span>').join('');
   const software = formulas.filter(f=>candidateTags[f]==='Qtegra');
@@ -148,29 +148,80 @@ function coverHeight() {
   return 683;
 }
 let reflowResults;
-// Thermo Fisher EB-004018 pp. 9–10, 14, 19, 25, 36, plus sources below.
-// Keep the analyte and the notation in each source. No inferred mass pairs.
+// Lomax-Vogt et al. (2021), doi:10.1016/j.sab.2021.106098, Ion DB.
+// Row numbers refer to measured doubly charged ions at the analyte's nominal m/z.
+// Retain the separate vendor observations for B, Na, Ca and Nb (references.html).
 const doubleIons = {
   '11B':['²⁴Mg²⁺（峰尾）'],
-  '23Na':['⁴⁶Ti²⁺','⁴⁵Sc²⁺（鄰峰）'], // An ICP-MS Expedition Through the Elements, Part 1
-  '24Mg':['⁴⁸Ca²⁺','⁴⁸Ti²⁺'], // An ICP MS Expedition, Part 2
-  '43Ca':['Sr²⁺'], // Agilent 5994-1155EN p. 3, no Sr mass specified
-  '44Ca':['⁸⁸Sr²⁺','⁸⁹Y²⁺（鄰峰）'],
-  '45Sc':['⁹⁰Zr²⁺'],
-  '48Ti':['⁹⁶Mo²⁺'], // BR000688 p. 15
-  '66Zn':['¹³²Ba²⁺'], // Agilent 5994-1435EN fig. 1, PerkinElmer NexION 1000
-  '69Ga':['¹³⁸Ba²⁺'],
-  // PN-43300 table 1, SN000214 and PP-90458 p. 27
-  '74Se':['Sm²⁺'],
-  '75As':['¹⁵⁰Nd²⁺','¹⁵⁰Sm²⁺'],
-  '76Se':['Sm²⁺'],
-  // Agilent Handbook of ICP-QQQ Applications, 5th ed., p. 172, table 1
-  '77Se':['¹⁵⁴Sm²⁺','¹⁵⁴Gd²⁺'],
-  '78Se':['¹⁵⁶Gd²⁺','¹⁵⁶Dy²⁺'],
-  '80Se':['¹⁶⁰Gd²⁺','¹⁶⁰Dy²⁺'],
-  '82Se':['¹⁶⁴Dy²⁺','¹⁶⁴Er²⁺'],
-  '93Nb':['W²⁺、Re²⁺、Os²⁺（罕見）'],
-  '103Rh':['²⁰⁶Pb²⁺']
+  '23Na':['⁴⁶Ca²⁺','⁴⁶Ti²⁺','⁴⁵Sc²⁺（鄰峰）'], // 5, 9
+  '24Mg':['⁴⁸Ca²⁺','⁴⁸Ti²⁺'], // 12, 19
+  '25Mg':['⁵⁰Ti²⁺','⁵⁰V²⁺','⁵⁰Cr²⁺'], // 30, 31, 33
+  '26Mg':['⁵²Cr²⁺'], // 45
+  '27Al':['⁵⁴Cr²⁺'], // 59
+  '42Ca':['⁸⁴Sr²⁺'], // 153
+  '43Ca':['⁸⁶Sr²⁺'], // 164
+  '44Ca':['⁸⁸Sr²⁺','⁸⁹Y²⁺（鄰峰）'], // 183
+  '46Ca':['⁹²Mo²⁺','⁹²Zr²⁺'], // 245, 252
+  '48Ca':['⁹⁶Mo²⁺','⁹⁶Zr²⁺'], // 306, 314
+  '45Sc':['⁹⁰Zr²⁺'], // 206
+  '46Ti':['⁹²Mo²⁺','⁹²Zr²⁺'], // 223, 232
+  '47Ti':['⁹⁴Mo²⁺','⁹⁴Zr²⁺'], // 268, 275
+  '48Ti':['⁹⁶Mo²⁺','⁹⁶Zr²⁺'], // 291, 299
+  '49Ti':['⁹⁸Mo²⁺'], // 329
+  '50Ti':['¹⁰⁰Mo²⁺'], // 363
+  '50V':['¹⁰⁰Mo²⁺'], // 349
+  '50Cr':['¹⁰⁰Mo²⁺'], // 377
+  '56Fe':['¹¹²Sn²⁺'], // 573
+  '57Fe':['¹¹⁴Sn²⁺'], // 588
+  '58Fe':['¹¹⁶Sn²⁺'], // 623
+  '59Co':['¹¹⁸Sn²⁺'], // 680
+  '58Ni':['¹¹⁶Sn²⁺'], // 643
+  '60Ni':['¹²⁰Sn²⁺'], // 702
+  '61Ni':['¹²²Sn²⁺'], // 727
+  '62Ni':['¹²⁴Sn²⁺'], // 751
+  '65Cu':['¹³⁰Ba²⁺'], // 882
+  '66Zn':['¹³²Ba²⁺'], // 916
+  '67Zn':['¹³⁴Ba²⁺'], // 956
+  '68Zn':['¹³⁶Ba²⁺','¹³⁶Ce²⁺'], // 992, 995
+  '70Zn':['¹⁴⁰Ce²⁺'], // 1070
+  '69Ga':['¹³⁸Ba²⁺','¹³⁸Ce²⁺'], // 1036, 1037
+  '71Ga':['¹⁴²Ce²⁺','¹⁴²Nd²⁺'], // 1111, 1122
+  '70Ge':['¹⁴⁰Ce²⁺'], // 1081
+  '72Ge':['¹⁴⁴Nd²⁺','¹⁴⁴Sm²⁺'], // 1142, 1146
+  '73Ge':['¹⁴⁶Nd²⁺'], // 1164
+  '74Ge':['¹⁴⁸Nd²⁺','¹⁴⁸Sm²⁺'], // 1187, 1191
+  '76Ge':['¹⁵²Gd²⁺','¹⁵²Sm²⁺'], // 1247, 1250
+  '75As':['¹⁵⁰Nd²⁺','¹⁵⁰Sm²⁺'], // 1214, 1218
+  '74Se':['¹⁴⁸Nd²⁺','¹⁴⁸Sm²⁺'], // 1196, 1198
+  '76Se':['¹⁵²Gd²⁺','¹⁵²Sm²⁺'], // 1238, 1241
+  '77Se':['¹⁵⁴Gd²⁺','¹⁵⁴Sm²⁺'], // 1272, 1281
+  '78Se':['¹⁵⁶Dy²⁺','¹⁵⁶Gd²⁺'], // 1295, 1296
+  '80Se':['¹⁶⁰Dy²⁺','¹⁶⁰Gd²⁺'], // 1330, 1332
+  '82Se':['¹⁶⁴Dy²⁺','¹⁶⁴Er²⁺'], // 1370, 1371
+  '79Br':['¹⁵⁸Dy²⁺','¹⁵⁸Gd²⁺'], // 1314, 1315
+  '81Br':['¹⁶²Dy²⁺','¹⁶²Er²⁺'], // 1349, 1351
+  '83Kr':['¹⁶⁶Er²⁺'], // 1382
+  '85Rb':['¹⁷⁰Er²⁺','¹⁷⁰Yb²⁺'], // 1416, 1420
+  '87Rb':['¹⁷⁴Yb²⁺','¹⁷⁴Hf²⁺'], // 1469, 1471
+  '84Sr':['¹⁶⁸Er²⁺','¹⁶⁸Yb²⁺'], // 1401, 1405
+  '86Sr':['¹⁷²Yb²⁺'], // 1437
+  '87Sr':['¹⁷⁴Yb²⁺','¹⁷⁴Hf²⁺'], // 1458, 1470
+  '88Sr':['¹⁷⁶Hf²⁺','¹⁷⁶Lu²⁺','¹⁷⁶Yb²⁺'], // 1494, 1495, 1499
+  '89Y':['¹⁷⁸Hf²⁺'], // 1519
+  '90Zr':['¹⁸⁰Hf²⁺','¹⁸⁰Ta²⁺'], // 1535, 1537
+  '91Zr':['¹⁸²W²⁺'], // 1558
+  '92Zr':['¹⁸⁴W²⁺'], // 1587
+  '93Nb':['¹⁸⁶W²⁺（罕見）','Re²⁺、Os²⁺（罕見）'], // 1617
+  '92Mo':['¹⁸⁴W²⁺'], // 1576
+  '102Ru':['²⁰⁴Pb²⁺'], // 1862
+  '104Ru':['²⁰⁸Pb²⁺'], // 1911
+  '103Rh':['²⁰⁶Pb²⁺'], // 1880
+  '102Pd':['²⁰⁴Pb²⁺'], // 1849
+  '104Pd':['²⁰⁸Pb²⁺'], // 1900
+  '116Cd':['²³²Th²⁺'], // 2272
+  '116Sn':['²³²Th²⁺'], // 2280
+  '117Sn':['²³⁴U²⁺'], // 2302
+  '119Sn':['²³⁸U²⁺'], // 2331
 };
 function results(e,m,initialPage=0,restore=false,focus='') {
   const rows=[];
@@ -215,6 +266,10 @@ function results(e,m,initialPage=0,restore=false,focus='') {
     if(['75','75As','As'].includes(activeKey))guide.set('view',1);
     if(['56','56Fe','Fe'].includes(activeKey))guide.set('view',2);
     $('guide').search=guide;
+    const resolution=new URLSearchParams($('query-link').search);
+    resolution.set('origin','interference');
+    resolution.set('view','6');
+    $('resolution').search=resolution;
     $('summary').textContent=(activeKey==='all'?'全部':activeKey)+'，第 '+(page+1)+' 頁，共 '+sheets.length+' 頁';
     if(caption)caption.hidden=!sheets[page].some(hasBr);
     body.innerHTML=sheets[page].map(r=>r.html).join('');
@@ -324,6 +379,7 @@ function searchElements(value,start=0,restore=false,focus='') {
     if(lookup){
       $('summary').textContent='';
       $('guide').search='';
+      $('resolution').search='?view=6&origin=interference';
     }
     return;
   }

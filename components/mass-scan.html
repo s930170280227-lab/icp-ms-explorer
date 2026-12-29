@@ -5,10 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>質量掃描與解析度 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css?v=studio1">
-  <link rel="stylesheet" href="../css/lesson.css?v=studio1">
+  <link rel="stylesheet" href="../css/lesson.css?v=peaks1">
+  <link rel="stylesheet" href="../css/range.css?v=studio1">
   <link rel="stylesheet" href="../css/motion.css?v=studio1">
   <script defer src="../js/motion.js?v=glide2"></script>
   <script defer src="../js/lesson.js?v=topics1"></script>
+  <script defer src="../js/range.js?v=fine1"></script>
+  <script defer src="../js/mass-scan.js?v=peaks1"></script>
 </head>
 <body>
 <main class="lesson module detail" id="mass-scan">
@@ -25,6 +28,8 @@
         <button aria-pressed="false" aria-controls="fig3 note3" data-topic="解析度">低解析度</button>
         <button aria-pressed="false" aria-controls="fig4 note4" data-topic="解析度">高解析度</button>
         <button aria-pressed="false" aria-controls="fig5 note5">豐度靈敏度</button>
+        <button aria-pressed="false" aria-controls="fig6 note6" data-topic="常見干擾">鄰峰干擾</button>
+        <button aria-pressed="false" aria-controls="fig7 note7" data-topic="常見干擾">直接重疊</button>
       </div>
       <div class="frame" id="fig0"><table><tr><th scope="col">量測方式</th><th scope="col">量測位置</th><th scope="col">常見用途</th></tr><tr><th class="keep" scope="row">單離子監測</th><td>固定一個 m/z</td><td>追蹤特定離子</td></tr><tr><th scope="row">掃描</th><td>依序掃過質量範圍</td><td>觀察質譜圖</td></tr><tr><th scope="row">跳峰</th><td>依序切換指定的 m/z</td><td>多元素定量、同位素比值</td></tr></table></div>
       <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="一價正離子的質譜示意。m/z 203 和 205 標為鉈離子 Tl⁺，204、206、207 和 208 標為鉛離子 Pb⁺。" viewBox="0 0 640 244"><path class="lead" d="M63 27V188H613"/><text x="334" y="237" class="">m/z</text><text transform="translate(21 108) rotate(-90)" class="small">離子訊號</text><path class="ray" d="M70 188C95 188 88 121 112 121S132 188 154 188"/><text x="112" y="111">Tl⁺</text><text x="112" y="209" class="small">203</text><path class="jet" d="M160 188C185 188 178 181 202 181S222 188 244 188"/><text x="202" y="171">Pb⁺</text><text x="202" y="209" class="small">204</text><path class="ray" d="M250 188C275 188 268 45 292 45S312 188 334 188"/><text x="292" y="35">Tl⁺</text><text x="292" y="209" class="small">205</text><path class="jet" d="M340 188C365 188 358 132 382 132S402 188 424 188"/><text x="382" y="122">Pb⁺</text><text x="382" y="209" class="small">206</text><path class="jet" d="M430 188C455 188 448 139 472 139S492 188 514 188"/><text x="472" y="129">Pb⁺</text><text x="472" y="209" class="small">207</text><path class="jet" d="M520 188C545 188 538 82 562 82S582 188 604 188"/><text x="562" y="72">Pb⁺</text><text x="562" y="209" class="small">208</text></svg></div>
@@ -94,6 +99,39 @@
           <text x="544" y="218">239</text><text x="610" y="218">m/z</text>
         </svg>
       </div>
+      <div class="frame" id="fig6" hidden>
+        <svg class="figure" viewBox="0 0 640 244" role="img" aria-label="砷峰位於 m/z 75，左側為 74.5 的釤峰，右側為 75.5 的銪峰。峰越寬，兩側峰尾在 75 的訊號越強。">
+          <path class="lead" d="M60 18V192H620"/>
+          <text transform="translate(24 105) rotate(-90)" class="small">離子訊號</text>
+          <path class="axis" d="M340 44V192"/>
+          <path id="as-area" fill="#07867b22"/>
+          <path id="sm-area" fill="#de851820"/>
+          <path id="eu-area" fill="#de851820"/>
+          <path id="as-peak" stroke="#007970" stroke-width="3"/>
+          <g stroke="#b95b07" stroke-width="3">
+            <path id="sm-peak"/><path id="eu-peak"/>
+          </g>
+          <text x="208" y="37" class="chem gold">¹⁴⁹Sm²⁺</text>
+          <text x="340" y="37" class="chem teal">⁷⁵As⁺</text>
+          <text x="472" y="37" class="chem gold">¹⁵¹Eu²⁺</text>
+          <text x="208" y="225">74.5</text><text x="340" y="225" class="teal">75</text>
+          <text x="472" y="225">75.5</text><text x="597" y="225">m/z</text>
+        </svg>
+      </div>
+      <div class="frame" id="fig7" hidden>
+        <svg class="figure" viewBox="0 0 640 244" role="img" aria-label="一般四極柱在 m/z 75 量到砷、二價釹和二價釤的合併訊號。綠色是砷的貢獻，橘色是兩種二價離子的貢獻。">
+          <path class="lead" d="M60 18V192H620"/>
+          <text transform="translate(24 105) rotate(-90)" class="small">離子訊號</text>
+          <path d="M100 192C296 192 264 36 340 36S384 192 580 192" fill="#ffdfb3" stroke="#b95b07" stroke-width="3"/>
+          <path d="M100 192C296 192 264 124 340 124S384 192 580 192" fill="#b6e9df" stroke="#007970" stroke-width="3"/>
+          <path d="M340 88H427L453 60" stroke="#b95b07"/>
+          <text x="520" y="39" class="chem gold">¹⁵⁰Nd²⁺</text>
+          <text x="520" y="87" class="chem gold">¹⁵⁰Sm²⁺</text>
+          <text x="340" y="166" class="chem teal">⁷⁵As⁺</text>
+          <text x="208" y="225">74.5</text><text x="340" y="225" class="teal">75</text>
+          <text x="472" y="225">75.5</text><text x="597" y="225">m/z</text>
+        </svg>
+      </div>
     </div>
     <div class="discussion" aria-live="polite">
       <div id="note0"><h2>掃描與跳峰</h2><p>連續掃描可觀察整段質譜。若只量測幾種離子，可用跳峰（peak hopping）直接切換到指定的質荷比。</p><p>單離子監測（single-ion monitoring）則將四極柱固定在一個質荷比，記錄該離子的訊號變化。</p></div>
@@ -120,6 +158,18 @@
             <dt>m/z 237 峰尾</dt><dd>須低於 5 cps</dd>
           </dl>
         </div>
+      </div>
+      <div id="note6" hidden>
+        <h2>鄰峰干擾</h2>
+        <p><b>⁷⁵As⁺</b> 位於 m/z&nbsp;75。兩側的 ¹⁴⁹Sm²⁺ 和 ¹⁵¹Eu²⁺ 與砷峰各相距 0.5。</p>
+        <p>解析度越低，峰越寬。兩側的峰尾可能使砷的測值偏高。</p>
+        <label for="peak-width">半峰全寬（m/z）<output id="peak-value" for="peak-width">0.60</output></label>
+        <input id="peak-width" type="range" min="0.20" max="0.80" step="0.05" value="0.60">
+      </div>
+      <div id="note7" hidden>
+        <h2>直接重疊</h2>
+        <p><b>⁷⁵As⁺</b>、¹⁵⁰Nd²⁺ 和 ¹⁵⁰Sm²⁺ 都落在 m/z&nbsp;75 附近。</p>
+        <p>一般四極柱無法分開這三個峰。若把全部訊號都算成砷，測值就會偏高。</p>
       </div>
     </div>
   </div>

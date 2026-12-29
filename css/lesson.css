@@ -115,6 +115,11 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 #mz .work {min-height:clamp(280px,calc(26vw + 4px),336px)}
 #calibration .discussion p,#mass-scan .discussion p {line-height:1.53}
 #calibration .discussion,#mass-scan .discussion {padding-block:12px}
+#mass-scan #note6 label {display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--dark);font-weight:600}
+#peak-value {font-variant-numeric:tabular-nums}
+@media(max-width:375px){
+  #mass-scan .viewer > .tabs {display:grid;grid-template-columns:1fr 1fr}
+}
 .model-example {margin-top:12px;line-height:1.45}
 .model-example h3,.measurement-model {
   display:flex;align-items:center;gap:10px;margin:0;

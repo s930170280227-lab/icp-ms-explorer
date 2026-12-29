@@ -194,7 +194,7 @@
 #interference .pages {padding:5px}
 #interference .pages button {padding:5px 14px}
 #interference footer {gap:12px;padding-top:5px;text-align:left}
-#interference footer a {margin-left:auto}
+#interference footer a {margin-left:0}
 .tool footer a {flex-shrink:0}
 @media(min-width:941px) and (max-width:1240px) {
  .tool aside {gap:3px}
@@ -231,7 +231,7 @@
   #interference td:nth-child(3)::before {content:"天然豐度"}
   #interference :is(.formula,.isobar) {font-size:15px}
   #interference .ions {gap:3px}
-  #interference footer {align-items:start}
+  #interference footer {align-items:center}
   #interference .pages {gap:6px}
   #interference .pages button {flex:none;padding-inline:8px}
   #interference #position {min-width:0}
@@ -255,7 +255,7 @@
   #energy-results th:nth-child(1),#energy-results th:nth-child(2) {width:17%}
   #energy-results th:nth-child(3) {width:33%}
   #energy footer,#interference footer {flex-wrap:wrap;gap:2px}
-  #energy footer a,#interference footer a {margin-left:auto}
+  #energy footer a {margin-left:auto}
   #notation {text-align:left;gap:3px}
   #energy form,#periodic-table form {width:100%}
   #energy #find,#periodic-table #find {flex:1}
