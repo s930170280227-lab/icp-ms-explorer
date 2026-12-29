@@ -134,8 +134,7 @@
 .ratios .peak i {background:#d58a20}
 .ratios .peak span:nth-child(3) {color:#914e06;font-weight:700}
 #selected {color:var(--text)}
-#interference .tip {display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}
-#all {padding:5px 13px}
+#interference .tip {display:flex;align-items:center;margin:0 0 6px}
 #interference #guide {margin-left:0;padding-block:4px}
 #interference tbody tr:not(.target):is(:hover,:focus-within) {background:#f4fafb}
 #interference tbody tr:not(.target):is(:hover,:focus-within) td:nth-child(2) {background:#daf4ee}
@@ -146,7 +145,7 @@
 .tool input::placeholder {color:#567282}
 .tool tbody tr:focus-within {background:#f0fbfa}
 .tool input:focus {border-color:var(--teal);outline:2px solid #bde5df;outline-offset:1px}
-.tool :is(form button,.pages button,#all,input,select) {
+.tool :is(form button,.pages button,input,select) {
   transition:background-color var(--ease),border-color var(--ease),box-shadow var(--ease)
 }
 .tool form button {background:var(--key-face);box-shadow:var(--key-depth)}
@@ -154,7 +153,7 @@
 .tool form button:not(:disabled):active {
   background:var(--dark);box-shadow:var(--key-pressed);transition-duration:45ms
 }
-.tool .pages button:not(:disabled):active,#all:active {
+.tool .pages button:not(:disabled):active {
   background:#e7f6f3;box-shadow:var(--pressed);transition-duration:45ms
 }
 .tool nav a {white-space:nowrap}
@@ -207,7 +206,6 @@
  #interference .tip {flex-wrap:wrap;gap:6px}
  #interference table {table-layout:auto}
 }
-.software-group {display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;border-top:1px solid var(--edge);padding-top:4px;width:100%;color:var(--text);font-size:14px}
 #interference table {table-layout:fixed}
 #interference .pages[hidden] {display:none}
 @media(max-width:760px) {

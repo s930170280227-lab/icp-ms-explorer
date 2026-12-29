@@ -146,13 +146,8 @@ function doubleLabels(list) {
   return list.slice().sort(compareDouble).map(label=>'<span class="formula double-ion">'+label+'</span>').join('');
 }
 function candidateList(formulas, target) {
-  const display = list => list.map(f=>'<span class="formula">'+ion(f)+'</span>').join('');
-  const software = formulas.filter(f=>candidateTags[f]==='Qtegra');
-  const documented = formulas.filter(f=>candidateTags[f]!=='Qtegra');
-  let html = display(documented);
-  if (doubleIons[target]) html += doubleLabels(doubleIons[target]);
-  if (software.length) html += '<div class="software-group"><b>Qtegra 列出的可能干擾</b>'+display(software)+'</div>';
-  return html;
+  const poly = formulas.map(f=>'<span class="formula">'+ion(f)+'</span>').join('');
+  return poly + (doubleIons[target] ? doubleLabels(doubleIons[target]) : '');
 }
 // Lower envelope of the desktop cover height, checked against index.html in layout tests.
 function coverHeight() {
@@ -356,10 +351,6 @@ function showQueryResult(){
   window.scrollBy(0,result.getBoundingClientRect().top-2);
 }
 if(lookup) {
-  $('all').onclick=()=>{
-    searchElements('all');
-    showQueryResult();
-  };
   let width=document.documentElement.clientWidth,compact=shortView.matches;
   window.addEventListener('resize',()=>{
     const next=document.documentElement.clientWidth;
