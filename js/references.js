@@ -3,7 +3,7 @@ const chapters = [
   ['入門', [['intro','ICP-MS 能做什麼？']]],
   ['樣品導入', [
     ['nebulizer','霧化器', [['bernoulli','白努利定理'],['sample-introduction','樣品導入方式']]],
-    ['spray-chamber','霧化室', [['spray-efficiency','霧滴篩選與傳送效率']]]
+    ['spray-chamber','霧化室', [['spray-efficiency','液滴篩選與傳送效率']]]
   ]],
   ['離子生成與傳輸', [
     ['plasma','電漿', [['ionization','游離能與二價離子'],['mz','質荷比'],['plasma-conditions','電漿分區與操作條件']]],

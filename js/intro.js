@@ -6,7 +6,7 @@
   const illustration = document.querySelector('#journey svg');
   const descriptions = [
     illustration.getAttribute('aria-label'),
-    '霧滴進入氬電漿，鈰 140 原子失去一個電子，形成一價正離子。',
+    '液滴進入氬電漿，鈰 140 原子失去一個電子，形成一價正離子。',
     '介面錐、離子透鏡、四極柱與偵測器依序傳送、聚焦、篩選與偵測離子。',
     '鈰溶液的質譜。選取質譜峰以查看離子組成。'
   ];
