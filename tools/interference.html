@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>質譜干擾查詢 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css?v=studio1">
-  <link rel="stylesheet" href="../css/tools.css?v=oxides1">
+  <link rel="stylesheet" href="../css/tools.css?v=ions2">
   <link rel="stylesheet" href="../css/motion.css?v=studio1">
   <script defer src="../js/motion.js?v=glide2"></script>
   <script defer src="../data/isotopes.js"></script>
-  <script defer src="../data/polyatomic.js?v=oxides1"></script>
+  <script defer src="../data/polyatomic.js?v=ions2"></script>
   <script defer src="../js/tool-nav.js?v=names1"></script>
-  <script defer src="../js/tools.js?v=oxides1"></script>
+  <script defer src="../js/tools.js?v=ions2"></script>
 </head>
 <body>
 <main class="tool" id="interference">
@@ -33,19 +33,15 @@
   </div>
   <div class="tip">
     <a id="guide" href="overlap.html">如何判讀干擾？</a>
-    <div class="actions">
-      <button type="button" id="all">瀏覽全部</button>
-      <a aria-describedby="scope table-note" href="../data/interference.csv" download="ICP-MS-interference.csv"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>下載干擾表</a>
-    </div>
+    <button type="button" id="all">瀏覽全部</button>
   </div>
-  <p class="scope" id="scope">只列一價離子。「—」表示未收錄，仍可能有干擾。另見<a id="double-guide" href="overlap.html?view=3">二價離子干擾</a>，例如 ¹⁵⁰Nd²⁺ 和 ¹⁵⁰Sm²⁺ 都可能干擾 ⁷⁵As⁺。</p>
   <p id="error" role="alert" hidden></p>
   <p id="summary" class="sr" role="status"></p>
   <div class="results panel">
       <div id="result-table"></div>
       <div class="pages"><button id="prior">上一頁</button><select id="position" aria-label="選擇頁次"></select><button id="more">下一頁</button></div>
     </div>
-  <footer><span id="table-note">「推算」指依同位素組成推得的候選。干擾強度取決於基質及量測條件，下載表中豐度留白不代表 0%。</span><a href="../references.html#interference">參考資料</a></footer>
+  <footer><a href="../references.html#interference">參考資料</a></footer>
 </main>
 </body>
 </html>

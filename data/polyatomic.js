@@ -1,4 +1,4 @@
-// Nominal m/z for singly charged candidates. See interference.csv for source and original target.
+// Nominal m/z for singly charged candidates.
 const polyatomic = {
   24: '12C12C',
   25: '12C12C1H',
@@ -59,7 +59,6 @@ const polyatomic = {
   83: '34S16O16O16O1H',
   84: '36S16O16O16O',
   86: '85Rb1H',
-  91: '75As16O',
   94: '39K39K16O',
   95: '40Ar39K16O 79Br16O',
   96: '39K41K16O 79Br17O',
@@ -258,7 +257,6 @@ const candidateTags = {
   "191Ir16O": "MW",
   "192Pt16O": "MW",
   "193Ir16O": "MW",
-  "75As16O": "AsO",
   "138Ba16O": "Oxide",
   "140Ce16O": "Oxide",
   "180W16O": "Wcalc",

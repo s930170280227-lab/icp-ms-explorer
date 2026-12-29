@@ -81,7 +81,7 @@
 .experiment,.tube {padding:16px clamp(20px,2.4vw,32px)}
 .experiment p {margin-top:8px}
 #formula-toggle {margin-top:6px;text-decoration:underline;text-underline-offset:4px}
-.formula {font:italic 22px/1.35 Georgia,serif}
+.formula {font:22px/1.35 Georgia,serif}
 .tube {text-align:center;border-left:1px solid var(--edge)}
 .tube svg {max-width:440px;margin:auto}
 .venturi label {font-size:15px;font-weight:600;margin-top:8px}

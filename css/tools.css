@@ -93,8 +93,7 @@
 #energy .tip {margin:0 0 6px;display:flex;gap:2px 2em;flex-wrap:wrap}
 #energy .tip span,#energy-results td {white-space:nowrap}
 #energy-results th {text-wrap:balance}
-#notation span,.tool .scope,.tool footer span {text-wrap:pretty}
-#interference .scope a {white-space:nowrap}
+#notation span,.tool footer span {text-wrap:pretty}
 #notation {display:flex;flex-wrap:wrap;column-gap:22px}
 #notation b {color:var(--ink);margin-right:3px}
 @media(max-width:1240px){#energy-results th,#energy-results td {font-size:15px;height:31px}}
@@ -137,18 +136,14 @@
 .ratios .peak span:nth-child(3) {color:#914e06;font-weight:700}
 #selected {color:var(--text)}
 #interference .tip {display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}
-.actions,.actions a {display:flex;align-items:center}
 #all {padding:5px 13px}
 #interference #guide {margin-left:0;padding-block:4px}
-.actions a {margin-left:12px;border-left:1px solid var(--edge);padding-left:16px;gap:5px}
-.actions svg {width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #interference tbody tr:not(.target):is(:hover,:focus-within) {background:#f4fafb}
 #interference tbody tr:not(.target):is(:hover,:focus-within) td:nth-child(2) {background:#daf4ee}
 #interference td a.isobar {display:inline-block;color:#55438d;font-size:16px;font-weight:600}
 #interference td a.isobar:hover {background:#e9e2fb;text-decoration:none}
 #interference td a:focus-visible {outline-offset:0}
 #interference #find {width:clamp(255px,23vw,300px)}
-#interference .actions a {white-space:nowrap}
 .tool input::placeholder {color:#567282}
 .tool tbody tr:focus-within {background:#f0fbfa}
 .tool input:focus {border-color:var(--teal);outline:2px solid #bde5df;outline-offset:1px}
@@ -167,12 +162,19 @@
 @media(max-width:460px) {
   .tool nav a {padding-inline:clamp(3px,3vw - 6px,8px);flex:1 1 auto}
 }
-@media(max-width:940px){.actions {flex-wrap:wrap}}
 #position {font:14px "Segoe UI",sans-serif;color:var(--ink);border:1px solid var(--edge);border-radius:var(--control);padding:4px;background:white}
 #interference th:nth-child(1){width:8%}
 #interference th:nth-child(2){width:11%}
 #interference th:nth-child(3){width:12%}
 #interference th:nth-child(4){width:16%}
+#interference th.double-ions {width:17%}
+#interference caption {caption-side:bottom;padding:6px 10px;text-align:left;font-size:15px;color:var(--text)}
+#interference .double-ions .formula {white-space:normal;text-wrap:balance}
+@media(max-width:760px){#interference caption {display:block}}
+#interference td.double-ions .formula {display:inline-block;margin:2px 0}
+@media(min-width:761px) and (max-width:980px){
+  #interference table th {white-space:normal;font-size:14px;padding-inline:3px}
+}
 #interference td,#interference th {padding:6px 9px;text-align:center;font-variant-numeric:tabular-nums}
 #interference th {white-space:nowrap;font-size:15px}
 #interference tr>*+* {border-left:1px solid #dcebec}
@@ -186,13 +188,10 @@
 #interference tbody tr.target .software-group .formula {background:#f4effa}
 #interference td a {white-space:nowrap;font-size:18px;color:var(--dark);font-weight:700}
 .isobar {display:inline-block;white-space:nowrap;border-radius:6px;color:#55438d;background:#f2effa;padding:3px 6px;font-weight:600}
-#interference td a.reaction-link {white-space:normal;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .ions {display:flex;flex-wrap:wrap;gap:4px 5px;align-items:center}
 .tool .formula {border-radius:6px;background:#eef4f8;color:#234764;font:500 16px/1.32 "Segoe UI","Microsoft JhengHei",sans-serif;padding:4px 7px;white-space:nowrap}
 #interference .pages {padding:5px}
 #interference .pages button {padding:5px 14px}
-#interference .scope {margin:0 0 8px;padding:5px 12px;background:#fff6e8;color:#703e10;border-radius:9px;font-size:15px}
-#interference .scope a {font-weight:700;text-decoration:underline;text-underline-offset:3px}
 #interference footer {gap:12px;padding-top:5px;text-align:left}
 #interference footer a {margin-left:auto}
 .tool footer a {flex-shrink:0}
@@ -225,7 +224,8 @@
   #interference td:nth-child(2)::before {content:"待測離子"}
   #interference td:nth-child(3)::before {content:"天然豐度"}
   #interference td:nth-child(4)::before {content:"同重素干擾"}
-  #interference td:nth-child(5)::before {content:"多原子離子干擾"}
+  #interference td.double-ions::before {content:"二價離子干擾"}
+  #interference td.poly-ions::before {content:"多原子離子干擾"}
   #interference .formula {margin:0;font-size:15px}
   #interference .ions {gap:3px}
   #interference footer {align-items:start}

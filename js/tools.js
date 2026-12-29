@@ -121,11 +121,9 @@ function ion(formula){
   return result+'⁺';
 }
 function candidateList(formulas) {
-  const display = list => list.map(f=>'<span class="formula">'+ion(f)+(candidateTags[f]==='Wcalc'?' <small>推算</small>':'')+'</span>').join('');
+  const display = list => list.map(f=>'<span class="formula">'+ion(f)+'</span>').join('');
   const software = formulas.filter(f=>candidateTags[f]==='Qtegra');
-  const documented = formulas.filter(f=>!['Qtegra','AsO'].includes(candidateTags[f]));
-  const reaction = formulas.filter(f=>candidateTags[f]==='AsO');
-  if (reaction.length) return display(documented)+display(reaction)+'<a class="reaction-link" href="../components/cell.html?view=3">氧氣反應測砷的產物</a>';
+  const documented = formulas.filter(f=>candidateTags[f]!=='Qtegra');
   return display(documented)+(software.length?'<div class="software-group"><b>Qtegra 候選</b>'+display(software)+'</div>':'');
 }
 // Lower envelope of the desktop cover height, checked against index.html in layout tests.
@@ -140,9 +138,34 @@ function coverHeight() {
   return 683;
 }
 let reflowResults;
+// Thermo Fisher EB-004018 pp. 9–10, 14, 19, 25, 36, plus sources below.
+// Keep the analyte and the notation in each source. No inferred mass pairs.
+const doubleIons = {
+  '11B':['²⁴Mg²⁺（峰尾）'],
+  '23Na':['⁴⁶Ti²⁺','⁴⁵Sc²⁺（鄰峰）'], // An ICP-MS Expedition Through the Elements, Part 1
+  '24Mg':['⁴⁸Ca²⁺','⁴⁸Ti²⁺'], // An ICP MS Expedition, Part 2
+  '44Ca':['⁸⁸Sr²⁺','⁸⁹Y²⁺（鄰峰）'],
+  '45Sc':['⁹⁰Zr²⁺'],
+  '48Ti':['⁹⁶Mo²⁺'], // BR000688 p. 15
+  '69Ga':['¹³⁸Ba²⁺'],
+  // PN-43300 table 1, SN000214 and PP-90458 p. 27
+  '74Se':['Sm²⁺'],
+  '75As':['¹⁵⁰Nd²⁺','¹⁵⁰Sm²⁺'],
+  '76Se':['Sm²⁺'],
+  '77Se':['Sm²⁺'],
+  '78Se':['¹⁵⁶Gd²⁺','¹⁵⁶Dy²⁺'],
+  '80Se':['¹⁶⁰Gd²⁺'],
+  '82Se':['Dy²⁺'],
+  '93Nb':['W²⁺、Re²⁺、Os²⁺（罕見）'],
+  '103Rh':['²⁰⁶Pb²⁺']
+};
 function results(e,m,initialPage=0,restore=false,focus='') {
   const rows=[];
   const masses=m?[m]:e?abundance(e):[...new Set(elements.flatMap(abundance))].sort((a,b)=>+a-+b);
+  const showDouble = Object.keys(doubleIons).some(key => {
+    const [,mass,symbol]=key.match(/^(\d+)([A-Z][a-z]?)$/);
+    return (!m || m===mass) && (!e || e.s===symbol);
+  });
   for (const a of masses) {
     const atoms=elements.filter(el=>el.a[a]);
     const targets=e?[e]:atoms.length?atoms:[null];
@@ -151,10 +174,12 @@ function results(e,m,initialPage=0,restore=false,focus='') {
       const same=atoms.filter(other=>other!==el).map(other=>'<a class="isobar" href="'+groupURL(other.s,a)+'" aria-label="查詢 '+a+other.s+' 的干擾">'+iso(other.s,a)+'⁺</a>');
       const label=el?'<a href="periodic-table.html?q='+a+el.s+'" aria-label="在元素週期表查看 '+a+el.s+'">'+iso(el.s,a)+'⁺</a>':'—';
       const percent=el?el.a[a]+'%':'—';
+      const doubles=el && doubleIons[a+el.s];
+      const doubleCell=showDouble ? '<td class="double-ions">'+(doubles ? doubles.map(label=>'<span class="formula">'+label+'</span>').join(' ') : '—')+'</td>' : '';
       const mark=e && !m && focus===a?' class="target"':'';
       rows.push({mass:a,selection:el?a+el.s:'',html:
         '<tr'+mark+'><td>'+a+'</td><td>'+label+'</td><td>'+percent+'</td><td>'+(same.join(' ')||'—')+
-        '</td><td><div class="ions">'+(candidateList(poly)||'—')+'</div></td></tr>'});
+        '</td>'+doubleCell+'<td class="poly-ions"><div class="ions">'+(candidateList(poly)||'—')+'</div></td></tr>'});
     }
   }
   const activeKey=(m||'')+(e?.s||'')||'all';
@@ -162,7 +187,12 @@ function results(e,m,initialPage=0,restore=false,focus='') {
   const host=$('result-table'), controls=$('position').parentElement;
   const main=document.querySelector('main');
   if (!rows.length) rows.push({mass:'',html:'<tr><td>—</td><td>'+e.s+'</td><td>—</td><td>—</td><td>—</td></tr>'});
-  host.innerHTML='<table><thead><tr><th scope="col">質荷比</th><th scope="col">待測離子</th><th scope="col">天然豐度</th><th scope="col">同重素干擾</th><th scope="col">多原子離子干擾</th></tr></thead><tbody></tbody></table>';
+  host.innerHTML='<table><thead><tr><th scope="col">質荷比</th><th scope="col">待測離子</th><th scope="col">天然豐度</th><th scope="col">同重素干擾</th>'+(showDouble?'<th scope="col" class="double-ions">二價離子干擾</th>':'')+'<th scope="col">多原子離子干擾</th></tr></thead><tbody></tbody></table>';
+  // EB-004018 p. 23 lists Br as an element, without assigning individual isotope pairs.
+  if (e?.s==='Br' || (!e && ['79','81'].includes(m))) {
+    const caption=host.querySelector('table').createCaption();
+    caption.textContent='溴的二價離子干擾　¹⁵⁸Gd²⁺、¹⁵⁷Dy²⁺、¹⁵⁸Dy²⁺、¹⁶²Er²⁺';
+  }
   const body=host.querySelector('tbody');
   const height=el=>el.getBoundingClientRect().height;
   let sheets=[],page=0;
@@ -176,8 +206,6 @@ function results(e,m,initialPage=0,restore=false,focus='') {
     if(['75','75As','As'].includes(activeKey))guide.set('view',1);
     if(['56','56Fe','Fe'].includes(activeKey))guide.set('view',2);
     $('guide').search=guide;
-    guide.set('view',3);
-    $('double-guide').search=guide;
     $('summary').textContent=(activeKey==='all'?'全部':activeKey)+'，第 '+(page+1)+' 頁，共 '+sheets.length+' 頁';
     body.innerHTML=sheets[page].map(r=>r.html).join('');
     $('position').value=page;
@@ -261,7 +289,6 @@ function searchElements(value,start=0,restore=false,focus='') {
     if(lookup){
       $('summary').textContent='';
       $('guide').search='';
-      $('double-guide').search='?view=3';
     }
     return;
   }

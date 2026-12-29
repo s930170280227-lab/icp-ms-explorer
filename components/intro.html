@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../css/motion.css?v=studio1">
   <script defer src="../js/motion.js?v=glide2"></script>
   <script defer src="../js/lesson.js?v=topics1"></script>
-  <script defer src="../js/intro.js?v=motion1"></script>
+  <script defer src="../js/intro.js?v=footer1"></script>
 </head>
 <body>
 <main class="lesson module" id="overview">
@@ -22,7 +22,7 @@
   <div class="panel work">
     <div class="viewer">
       <div class="tabs" role="group" aria-label="ICP-MS 入門">
-        <button aria-pressed="true" aria-controls="journey principle">ICP-MS 是什麼</button>
+        <button aria-pressed="true" aria-controls="journey principle intro-topics">ICP-MS 是什麼</button>
         <button aria-pressed="false" aria-controls="scale sensitivity">能測多低</button>
       </div>
       <div id="journey" class="frame">
@@ -120,7 +120,8 @@
       <div id="principle" aria-live="polite">
         <div>
           <h2>從含鈰的溶液開始</h2>
-          <p><span class="keep">ICP-MS</span> 的全名是 <span lang="en">inductively coupled plasma mass spectrometry</span>。其中 ICP 負責產生離子，MS 依質荷比分離並偵測離子。</p>
+          <p><span class="keep">ICP-MS</span> 的全名是 <span lang="en">inductively coupled plasma mass spectrometry</span>。</p>
+          <p>ICP 負責產生離子，MS 依質荷比分離並偵測離子。</p>
           <p>霧化器把含鈰的溶液分散成霧滴。小霧滴通過霧化室，隨氬氣進入電漿。</p>
         </div>
         <div hidden>
@@ -130,9 +131,10 @@
         </div>
         <div hidden>
           <h2>四極柱如何篩選離子？</h2>
-          <p>離子穿過介面錐進入真空區，再由離子透鏡導向四極柱。四極柱依<b>質荷比（m/z）</b>篩選離子。</p>
-          <p>¹⁴⁰Ce⁺ 的質量數為 140，電荷數為 1，因此 m/z 約為 140。四極柱設定在 m/z&nbsp;140 時，¹⁴⁰Ce⁺ 就能通過。</p>
-          <a class="concept" href="mz.html?origin=intro&amp;step=3">什麼是質荷比（m/z）？</a>
+          <p>離子穿過介面錐後，由離子透鏡導向四極柱。</p>
+          <p>四極柱依<b>質荷比（m/z）</b>篩選離子。</p>
+          <p>¹⁴⁰Ce⁺ 的質量數為 140，電荷數為 1，<br>所以 m/z 約為 140 ÷ 1 = 140。</p>
+          <p>設定在 m/z&nbsp;140 時，¹⁴⁰Ce⁺ 就能通過。</p>
         </div>
         <div id="spectrum-note" hidden>
           <h2>從離子訊號到質譜圖</h2>
@@ -142,7 +144,6 @@
             <b id="ion"></b>
             <p id="explanation"></p>
           </div>
-          <a class="concept" id="peak-link" href="mz.html?origin=intro&amp;step=4">什麼是質荷比（m/z）？</a>
         </div>
       </div>
       <div id="sensitivity" hidden>
@@ -154,6 +155,7 @@
     </div>
   </div>
   <footer>
+    <nav id="intro-topics" class="topics" aria-label="延伸閱讀"><a id="peak-link" href="mz.html?origin=intro">質荷比</a></nav>
     <a href="../references.html#intro">參考資料</a>
   </footer>
 </main>

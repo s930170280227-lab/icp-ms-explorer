@@ -19,6 +19,7 @@
       });
       illustration.setAttribute('role', drawings[i].id === 'spectrum' ? 'group' : 'img');
       illustration.setAttribute('aria-label', descriptions[i]);
+      updateLink(i+1);
     }));
   });
 
@@ -29,6 +30,15 @@
   }
   const peaks = [...document.querySelectorAll('#spectrum [data-peak]')];
   const link = document.getElementById('peak-link');
+  function updateLink(step) {
+    const params = new URLSearchParams({origin:'intro', step});
+    if (step === 4) {
+      const mass = peaks.find(p => p.getAttribute('aria-pressed') === 'true').dataset.peak;
+      params.set('peak',mass);
+      if (mass === '80') params.set('view',1);
+    }
+    link.search = params;
+  }
   function selectPeak(peak) {
     if (document.readyState === 'complete' && peak.getAttribute('aria-pressed') !== 'true') {
       siteMotion.value(document.getElementById('ion'));
@@ -39,7 +49,7 @@
     const ion = peak.querySelector('text').textContent;
     document.getElementById('ion').textContent = 'm/z ' + mass + '　' + ion;
     document.getElementById('explanation').textContent = explainPeak(mass, ion);
-    link.search = new URLSearchParams({origin:'intro', step:4, peak:mass, view:mass === '80' ? 1 : 0});
+    updateLink(steps.findIndex(item => item.getAttribute('aria-pressed') === 'true') + 1);
   }
   peaks.forEach((peak, index) => {
     peak.addEventListener('click', () => selectPeak(peak));
