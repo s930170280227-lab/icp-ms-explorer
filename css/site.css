@@ -280,8 +280,8 @@ small {display:inline-block;background:var(--ice);color:var(--dark);padding:.3em
 .home footer {grid-area:foot; margin: 8px var(--inset) 0}
 .home footer a {padding-inline:0}
 @media (hover:hover) {
-  .home .start .concept:hover,
-  .home .tools a:hover {background:#fafffe;border-color:#88c8bf;color:var(--dark);box-shadow:var(--raised)}
+  .home .start .concept:hover {background:#fafffe;border-color:#88c8bf;color:var(--dark);box-shadow:var(--raised)}
+  .home .tools a:hover {background:#c9ede6;color:var(--dark);box-shadow:var(--raised)}
 }
 .home .tools a:active, .home .start .concept:active {
   background:#e7f6f3;box-shadow:var(--pressed);transition-duration:45ms
