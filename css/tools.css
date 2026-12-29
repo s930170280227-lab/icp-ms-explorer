@@ -14,11 +14,15 @@
 .tool form {gap:8px}
 .tool input {font:inherit;border:1px solid #b7d0d0;min-width:0;width:230px;border-radius:var(--control);padding:6px 14px;color:var(--ink)}
 .panel {border:1px solid var(--rule);border-radius:9px;overflow:hidden}
-.table-layout {display:grid;grid-template-columns:minmax(0,1fr) clamp(245px,25%,302px)}
+#periodic-table {width:97%;max-width:1360px}
+.table-layout {display:grid;grid-template-columns:minmax(0,1fr) clamp(245px,24%,302px)}
 .table-layout>div {padding:14px}
 #periodic {display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px}
-#periodic button {border-radius:5px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;padding:0;font:bold clamp(14px,1.36vw,19px)/1.1 Arial;height:clamp(28px,2.85vw,40px)}
-#periodic small {font:normal 10px/1 Arial;align-self:flex-start;background:none;padding:0 0 0 3px;border-radius:0;color:inherit}
+#periodic button {border-radius:5px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;padding:0;font:bold clamp(16px,1.45vw,21px)/1.1 Arial;height:clamp(44px,3.9vw,56px)}
+#periodic small {font:normal clamp(10px,.84vw,12px)/1 Arial;align-self:flex-start;background:none;padding:0 0 0 4px;border-radius:0;color:inherit}
+#periodic .weight {align-self:center;padding:0;font-variant-numeric:tabular-nums}
+#periodic button:not([aria-pressed=true]) .weight {color:var(--text)}
+#weight {display:block;font-variant-numeric:tabular-nums}
 #periodic span {text-align:center;align-self:center;color:var(--text);font-size:clamp(10px,.95vw,13px)}
 #periodic .missing:not([aria-pressed=true]) {background:#f1f3f6;color:#4d6474}
 #periodic button:focus-visible {z-index:1}
@@ -55,13 +59,20 @@
  .tool {padding:2px 0}
  .head {margin:5px 0 9px}
  .tool aside {padding:8px 12px;gap:6px}
- .table-layout>div {padding:8px 10px}
+ .table-layout>div {padding:8px}
  #periodic {gap:2px}
- /* Reserve room for the ten tin isotopes, regardless of the selection. */
- .table-layout {min-height:326px}
- #periodic button {height:32px}
  .key {margin-top:5px}
  .tool td,.tool th {padding:9px 12px}
+}
+/* Short desktop embeds share their height with the home page. */
+@media(min-width:941px) and (max-height:720px){
+ #periodic-table {padding:0}
+ #periodic-table .head {margin:2px 0 5px}
+ #periodic-table form :is(input,button) {padding-block:4px}
+ .table-layout>div {padding:5px 8px}
+ #periodic {gap:1px 2px}
+ #periodic button {height:clamp(36px,4vw - 4px,56px);font-size:clamp(14px,1.4vw,21px)}
+ #periodic-table .element {line-height:1.24}
 }
 .tool .more-topic {margin-right:14px}
 #energy-results {display:grid;grid-template-columns:1fr 1fr}
@@ -89,10 +100,11 @@
 @media(max-width:1240px){#energy-results th,#energy-results td {font-size:15px;height:31px}}
 @media(max-width:940px){
  .tool header,.head {flex-wrap:wrap;gap:8px}
+ #periodic-table {width:96%}
  .table-layout {grid-template-columns:100%}
  .tool aside {border-left:0;border-top:1px solid var(--edge)}
  #periodic {gap:1px}
- #periodic button {font-size:clamp(10px,2.3vw,16px)}
+ #periodic button {font-size:clamp(10px,2.3vw,17px)}
  #periodic small {padding:0;align-self:center}
  #periodic span {font-size:9px;overflow-wrap:anywhere}
  .table-layout>div {padding:5px}
@@ -104,6 +116,12 @@
  .tool table {table-layout:fixed;overflow-wrap:anywhere}
  .tool th:nth-child(1){width:15%}
  .tool th:nth-child(2){width:20%}
+}
+/* Keep all 18 columns visible. The selected weight stays in the detail panel. */
+@media(max-width:680px){
+ #periodic button {height:clamp(32px,7vw,40px)}
+ #periodic .weight {display:none}
+ #periodic small {font-size:clamp(8px,2.5vw,10px)}
 }
 .tool h1 span {font-size:clamp(18px,1.65vw,22px)}
 .ratios {display:grid;gap:1px}

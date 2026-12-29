@@ -28,7 +28,8 @@ function grid() {
     if ((r===2||r===3)&&col>2) col+=10;
     if (r>5 && col>=3 && col<=17) { row=r+2; col+=1; }
     else if (r>5 && col>17) col-=14;
-    const b = button('<small>'+z+'</small>'+e.s,()=>select(e));
+    const weight = atomicWeights[e.s] ?? '—';
+    const b = button('<small>'+z+'</small>'+e.s+'<small class="weight">'+weight+'</small>',()=>select(e));
     b.id = 'el-'+e.s;
     b.tabIndex=-1;
     b.setAttribute('aria-pressed','false');
@@ -43,8 +44,8 @@ function grid() {
       }
     });
     b.style.gridArea = row+' / '+col;
-    b.title = named(e);
-    b.setAttribute('aria-label',e.s+' '+named(e));
+    b.title = named(e)+'　'+weightLabel(e);
+    b.setAttribute('aria-label',e.s+' '+b.title);
     if (!abundance(e).length) b.className='missing';
     $('periodic').append(b);
   }
@@ -55,6 +56,9 @@ function grid() {
     $('periodic').append(note);
   }
 }
+function weightLabel(e) {
+  return atomicWeights[e.s] ? '標準原子量 '+atomicWeights[e.s] : '無標準原子量';
+}
 function select(e,mass='',restore=false) {
   const masses=abundance(e);
   const peak=Math.max(...Object.values(e.a));
@@ -63,6 +67,7 @@ function select(e,mass='',restore=false) {
   $('find').value=e.s;
   $('symbol').textContent=e.s;
   $('name').textContent=named(e);
+  $('weight').textContent=weightLabel(e);
   const old=$('periodic').querySelector('[aria-pressed=true]');
   if(!restore && old!==$('el-'+e.s))siteMotion.reveal(document.querySelector('.tool aside'));
   if(old){old.setAttribute('aria-pressed','false');old.tabIndex=-1}

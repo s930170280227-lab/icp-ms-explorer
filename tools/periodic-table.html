@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>元素週期表 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css?v=studio1">
-  <link rel="stylesheet" href="../css/tools.css?v=studio1">
+  <link rel="stylesheet" href="../css/tools.css?v=weights1">
   <link rel="stylesheet" href="../css/motion.css?v=studio1">
   <script defer src="../js/motion.js?v=glide2"></script>
   <script defer src="../data/isotopes.js"></script>
+  <script defer src="../data/atomic-weights.js"></script>
   <script defer src="../data/energies.js"></script>
-  <script defer src="../js/tool-nav.js?v=search2"></script>
-  <script defer src="../js/tools.js?v=search2"></script>
+  <script defer src="../js/tool-nav.js?v=names1"></script>
+  <script defer src="../js/tools.js?v=weights1"></script>
 </head>
 <body>
 <main class="tool" id="periodic-table">
@@ -26,7 +27,7 @@
   <div class="head">
     <h1>元素週期表 <span lang="en">Periodic table</span></h1>
     <form role="search">
-      <input id="find" type="search" autocomplete="off" list="options" aria-label="元素符號或原子序" placeholder="元素符號或原子序">
+      <input id="find" type="search" autocomplete="off" list="options" aria-label="元素中文名、符號或原子序" placeholder="中文名、符號或原子序">
       <datalist id="options"></datalist>
       <button type="submit">查詢</button>
     </form>
@@ -37,7 +38,10 @@
         <div id="periodic" aria-label="依原子序排列的元素"></div>
       </div>
       <aside>
-        <div class="element"><b id="symbol"></b><span id="name"></span></div>
+        <div class="element">
+          <b id="symbol"></b>
+          <div><span id="name"></span><span id="weight"></span></div>
+        </div>
         <p id="selected" role="status"></p>
         <div id="isotopes" class="ratios" aria-label="同位素"></div>
         <div class="element-links">
