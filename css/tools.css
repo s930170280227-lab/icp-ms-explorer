@@ -172,8 +172,6 @@
 .ion-key span::before {content:"";width:9px;height:9px;border-radius:50%;background:#3875ab}
 .ion-key span:first-child::before {background:#7855b5}
 .ion-key span:last-child::before {background:#c46a18}
-#interference caption {caption-side:bottom}
-.br-group {display:flex;align-items:center;flex-wrap:wrap;gap:4px 5px;padding:7px 10px;font-size:14px;color:#90460c}
 @media(min-width:761px) and (max-width:980px){
   #interference table th {white-space:normal;font-size:14px;padding-inline:3px}
 }
@@ -214,8 +212,6 @@
 #interference .pages[hidden] {display:none}
 @media(max-width:760px) {
   #interference table {display:flex;flex-direction:column}
-  #interference caption {order:1}
-  .br-group b {width:100%;text-align:left}
   #interference thead,#interference thead tr,#interference tbody {display:block}
   #interference th:not(:last-child) {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
   #interference th:last-child {display:block;border-left:0;padding:7px;font-size:clamp(12px,3.75vw,14px)}

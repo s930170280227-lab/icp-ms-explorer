@@ -108,8 +108,29 @@ function select(e,mass='',restore=false) {
   }
   updateLinks(mass,restore);
 }
+const atomicNumbers = new Map(elements.map(e=>[e.s,e.z]));
+const formulaAtoms = formula=>formula.match(/\d+[A-Z][a-z]?/g);
+function comparePolyatomic(a,b){
+  const left=formulaAtoms(a), right=formulaAtoms(b);
+  if(left.length!==right.length) return left.length-right.length;
+  for(let i=0;i<left.length;i++){
+    const x=left[i], y=right[i];
+    if(x===y) continue;
+    return atomicNumbers.get(x.replace(/^\d+/,''))-atomicNumbers.get(y.replace(/^\d+/,'')) ||
+      parseInt(x,10)-parseInt(y,10);
+  }
+  return 0;
+}
+function doubleKey(label){
+  const [,mass,symbol]=label.normalize('NFKC').match(/^(\d*)([A-Z][a-z]?)/);
+  return [mass?Number(mass):Infinity,atomicNumbers.get(symbol)];
+}
+function compareDouble(a,b){
+  const [ma,za]=doubleKey(a), [mb,zb]=doubleKey(b);
+  return ma-mb || za-zb;
+}
 function ion(formula){
-  const atoms=formula.match(/\d+[A-Z][a-z]?/g);
+  const atoms=formulaAtoms(formula);
   let result='';
   for(let i=0;i<atoms.length;i++){
     const [mass,s]=atoms[i].match(/\d+|[A-Z][a-z]?/g);
@@ -122,18 +143,15 @@ function ion(formula){
 }
 const ionKey = '<span class="ion-key"><span>同重素干擾</span><span>多原子離子干擾</span><span>二價離子干擾</span></span>';
 function doubleLabels(list) {
-  return list.map(label=>'<span class="formula double-ion">'+label+'</span>').join('');
+  return list.slice().sort(compareDouble).map(label=>'<span class="formula double-ion">'+label+'</span>').join('');
 }
-// EB-004018 p. 23 also lists Dy-157 for Br without an isotope assignment.
-const bromineNote = '<caption><div class="br-group"><b>溴（未分同位素）</b>'+
-  doubleLabels(['¹⁵⁷Dy²⁺'])+'</div></caption>';
 function candidateList(formulas, target) {
   const display = list => list.map(f=>'<span class="formula">'+ion(f)+'</span>').join('');
   const software = formulas.filter(f=>candidateTags[f]==='Qtegra');
   const documented = formulas.filter(f=>candidateTags[f]!=='Qtegra');
   let html = display(documented);
   if (doubleIons[target]) html += doubleLabels(doubleIons[target]);
-  if (software.length) html += '<div class="software-group"><b>Qtegra 候選</b>'+display(software)+'</div>';
+  if (software.length) html += '<div class="software-group"><b>Qtegra 列出的可能干擾</b>'+display(software)+'</div>';
   return html;
 }
 // Lower envelope of the desktop cover height, checked against index.html in layout tests.
@@ -235,7 +253,7 @@ function results(e,m,initialPage=0,restore=false,focus='') {
   for(const el of targets.length ? targets : [null]){
     for(const a of m?[m]:abundance(el)){
       const atoms=elements.filter(other=>other.a[a]);
-      const poly=(polyatomic[a]||'').split(' ').filter(Boolean);
+      const poly=(polyatomic[a]||'').split(' ').filter(Boolean).sort(comparePolyatomic);
       const same=atoms.filter(other=>other!==el).map(other=>'<a class="isobar" href="'+groupURL(other.s,a)+'" aria-label="查詢 '+a+other.s+' 的干擾">'+iso(other.s,a)+'⁺</a>');
       const label=el?'<a href="periodic-table.html?q='+a+el.s+'" aria-label="在元素週期表查看 '+a+el.s+'">'+iso(el.s,a)+'⁺</a>':'—';
       const percent=el?el.a[a]+'%':'—';
@@ -243,7 +261,7 @@ function results(e,m,initialPage=0,restore=false,focus='') {
       const ions=same.join('')+candidateList(poly,selection);
       const mark=e && !m && focus===a?' class="target"':'';
       const z=el?.z??'—';
-      rows.push({z,mass:a,selection,isBr:el?.s==='Br',html:
+      rows.push({z,mass:a,selection,html:
         '<tr'+mark+'><td>'+z+'</td><td>'+label+'</td><td>'+percent+
         '</td><td class="ion-cell"><div class="ions">'+(ions||'—')+'</div></td></tr>'});
     }
@@ -253,10 +271,8 @@ function results(e,m,initialPage=0,restore=false,focus='') {
   const host=$('result-table'), controls=$('position').parentElement;
   const main=document.querySelector('main');
   if (!rows.length) rows.push({z:e.z,mass:'',html:'<tr><td>'+e.z+'</td><td>'+e.s+'</td><td>—</td><td class="ion-cell">—</td></tr>'});
-  const hasBr = row=>row.isBr;
-  host.innerHTML='<table>'+(rows.some(hasBr)?bromineNote:'')+
+  host.innerHTML='<table>'+
     '<thead><tr><th scope="col">原子序</th><th scope="col">待測離子</th><th scope="col">天然豐度</th><th scope="col">'+ionKey+'</th></tr></thead><tbody></tbody></table>';
-  const caption=host.querySelector('caption');
   const body=host.querySelector('tbody');
   const height=el=>el.getBoundingClientRect().height;
   let sheets=[],page=0;
@@ -275,7 +291,6 @@ function results(e,m,initialPage=0,restore=false,focus='') {
     resolution.set('view','6');
     $('resolution').search=resolution;
     $('summary').textContent=(activeKey==='all'?'全部':activeKey)+'，第 '+(page+1)+' 頁，共 '+sheets.length+' 頁';
-    if(caption)caption.hidden=!sheets[page].some(hasBr);
     body.innerHTML=sheets[page].map(r=>r.html).join('');
     $('position').value=page;
     $('prior').disabled=page===0;
@@ -287,7 +302,6 @@ function results(e,m,initialPage=0,restore=false,focus='') {
     const anchor=target && (!visible || visible.includes(target))?target:visible?.[0];
     host.style.minHeight='';
     controls.hidden=true;
-    if(caption)caption.hidden=false;
     body.innerHTML=rows.map(r=>r.html).join('');
     const limit=coverHeight();
     sheets=[[]];
@@ -295,27 +309,19 @@ function results(e,m,initialPage=0,restore=false,focus='') {
       sheets=[rows];
     }else{
       controls.hidden=false;
-      // Reserve the shared note once on each page containing Br.
-      const noteHeight=caption?height(caption):0;
-      const usable=limit-height(main)+height(body)+noteHeight;
+      const usable=limit-height(main)+height(body);
       const heights=Array.from(body.rows,height);
-      let used=0,largest=0,withNote=false;
+      let used=0,largest=0;
       rows.forEach((row,i)=>{
-        const extra=row.isBr && !withNote ? noteHeight : 0;
-        if(used && used+heights[i]+extra>usable){
+        if(used && used+heights[i]>usable){
           sheets.push([]);
           used=0;
-          withNote=false;
         }
         sheets.at(-1).push(row);
-        if(row.isBr && !withNote){
-          used+=noteHeight;
-          withNote=true;
-        }
         used+=heights[i];
         largest=Math.max(used,largest);
       });
-      host.style.minHeight=(height(host)-height(body)-noteHeight+largest)+'px';
+      host.style.minHeight=(height(host)-height(body)+largest)+'px';
     }
     const total=sheets.length;
     page=anchor?sheets.findIndex(s=>s.includes(anchor)):Math.max(0,Math.min(total-1,Number.isInteger(initialPage)?initialPage:0));
