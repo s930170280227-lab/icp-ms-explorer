@@ -121,9 +121,11 @@ function ion(formula){
   return result+'⁺';
 }
 function candidateList(formulas) {
-  const display = list => list.map(f=>'<span class="formula">'+ion(f)+'</span>').join('');
+  const display = list => list.map(f=>'<span class="formula">'+ion(f)+(candidateTags[f]==='Wcalc'?' <small>推算</small>':'')+'</span>').join('');
   const software = formulas.filter(f=>candidateTags[f]==='Qtegra');
-  const documented = formulas.filter(f=>candidateTags[f]!=='Qtegra');
+  const documented = formulas.filter(f=>!['Qtegra','AsO'].includes(candidateTags[f]));
+  const reaction = formulas.filter(f=>candidateTags[f]==='AsO');
+  if (reaction.length) return display(documented)+display(reaction)+'<a class="reaction-link" href="../components/cell.html?view=3">氧氣反應測砷的產物</a>';
   return display(documented)+(software.length?'<div class="software-group"><b>Qtegra 候選</b>'+display(software)+'</div>':'');
 }
 // Lower envelope of the desktop cover height, checked against index.html in layout tests.

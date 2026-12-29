@@ -78,6 +78,7 @@
     const m = Number(slope.value);
     const s = Number(sigma.value);
     const dl = 3 * s / m;
+    set('loq', (10 * s / m).toFixed(5) + ' µg/L');
     const x = c => 56 + 476 * c / 0.03;
     const y = net => 180 - 7 * net;
     const label = dl.toFixed(5) + ' µg/L';

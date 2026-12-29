@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../css/range.css?v=studio1">
   <script defer src="../js/motion.js?v=glide2"></script>
   <script defer src="../js/lesson.js?v=topics1"></script>
-  <script defer src="../js/detection-limit.js?v=fine1"></script>
+  <script defer src="../js/detection-limit.js?v=loq1"></script>
   <script defer src="../js/range.js?v=fine1"></script>
 </head>
 <body>
@@ -71,7 +71,7 @@
           <text x="56" y="202">0</text><text x="215" y="202">0.01</text><text x="373" y="202">0.02</text><text x="532" y="202">0.03</text>
           <text x="294" y="232">濃度（µg/L）</text>
         </svg>
-        <p class="caption">空白波動相同時，檢量線越陡，偵測極限越低。</p>
+        <p class="caption">定量極限（LOQ）可用 10s / m 估算，約為 <b id="loq"></b>。</p>
       </div>
     </div>
     <div class="discussion">
@@ -94,7 +94,7 @@
       </div>
       <div id="line-note" hidden>
         <h2>扣除空白後換算濃度</h2>
-        <p>淨訊號門檻為 <b id="net-signal"></b>。除以檢量線斜率 m，即可估算偵測極限。</p>
+        <p>淨訊號門檻為 <b id="net-signal"></b>。門檻固定時，檢量線斜率 m 越大，偵測極限越低。</p>
         <label for="sigma">空白標準差 s <output id="sigma-out" for="sigma"></output></label>
         <input id="sigma" type="range" min="1" max="6" step="0.5" value="3">
         <label for="slope">檢量線斜率 m <output id="slope-out" for="slope"></output></label>

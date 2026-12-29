@@ -186,6 +186,7 @@
 #interference tbody tr.target .software-group .formula {background:#f4effa}
 #interference td a {white-space:nowrap;font-size:18px;color:var(--dark);font-weight:700}
 .isobar {display:inline-block;white-space:nowrap;border-radius:6px;color:#55438d;background:#f2effa;padding:3px 6px;font-weight:600}
+#interference td a.reaction-link {white-space:normal;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .ions {display:flex;flex-wrap:wrap;gap:4px 5px;align-items:center}
 .tool .formula {border-radius:6px;background:#eef4f8;color:#234764;font:500 16px/1.32 "Segoe UI","Microsoft JhengHei",sans-serif;padding:4px 7px;white-space:nowrap}
 #interference .pages {padding:5px}
