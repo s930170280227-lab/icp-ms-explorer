@@ -256,7 +256,7 @@
   #energy-results th:nth-child(3) {width:33%}
   #energy footer,#interference footer {flex-wrap:wrap;gap:2px}
   #energy footer a {margin-left:auto}
-  #notation {text-align:left;gap:3px}
+  #notation {text-align:left;gap:3px 12px}
   #energy form,#periodic-table form {width:100%}
   #energy #find,#periodic-table #find {flex:1}
 }

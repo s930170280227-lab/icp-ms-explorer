@@ -151,9 +151,10 @@ footer :is(.topics a,a.more-topic):active,.concept:active,.tool .tip a#guide:act
 .sources ul {padding:0;margin:6px 0 0;list-style:none}
 .sources li {text-wrap:pretty;font-size:clamp(14px,1.35vw,16px);line-height:1.55;padding:5px 0;overflow-wrap:anywhere}
 .sources li+li {border-top:1px solid #ddecf0}
-@media(min-width:941px) and (max-width:1199px){
-  .sources [data-page="interference"] li {padding-block:3px}
+@media(min-width:941px) and (max-width:1280px){
+  .sources [data-page="interference"] li {padding-block:2px}
 }
+.sources .ion-sources {display:flex;flex-wrap:wrap;gap:4px 16px}
 .sources li a {color:var(--teal);font-weight:600}
 @media(max-width:900px){
   .sources {grid-template-columns:1fr}
