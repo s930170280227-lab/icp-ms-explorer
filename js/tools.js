@@ -170,7 +170,7 @@ let reflowResults;
 // Numbers refer to Ion DB rows with measured ions, including half-mass overlaps.
 // The two additional Ga and Zr assignments come from the cited tables, not Ion DB.
 // Thermo Fisher EB-004018 also documents the Mg peak tail on B, Sc on Na
-// and the rare Re/Os overlaps on Nb. Keep these vendor entries separate in the sources.
+// and possible Re/Os overlaps on Nb. Re is split by CIAAW natural isotope composition.
 const doubleIons = {
   '11B':['²⁴Mg²⁺'],
   '23Na':['⁴⁶Ca²⁺','⁴⁶Ti²⁺','⁴⁷Ti²⁺','⁴⁵Sc²⁺'], // 5, 9, 10
@@ -232,7 +232,7 @@ const doubleIons = {
   '90Zr':['¹⁸⁰Hf²⁺','¹⁸⁰W²⁺','¹⁸⁰Ta²⁺','¹⁷⁹Hf²⁺','¹⁸¹Ta²⁺'], // 1535, Zhang et al. table 2, 1537, 1534, 1538
   '91Zr':['¹⁸²W²⁺','¹⁸¹Ta²⁺','¹⁸³W²⁺'], // 1558, 1553, 1559
   '92Zr':['¹⁸⁴W²⁺','¹⁸³W²⁺'], // 1587, 1566
-  '93Nb':['¹⁸⁶W²⁺','Re²⁺','Os²⁺'], // 1617, Thermo EB-004018 p. 25
+  '93Nb':['¹⁸⁵Re²⁺','¹⁸⁶W²⁺','¹⁸⁶Os²⁺','¹⁸⁷Re²⁺','¹⁸⁷Os²⁺'], // Re: EB-004018 p. 25 + CIAAW; W: 1617; Os: 1621–1622 (literature)
   '92Mo':['¹⁸⁴W²⁺'], // 1576
   '102Ru':['²⁰⁴Pb²⁺'], // 1862
   '104Ru':['²⁰⁸Pb²⁺','²⁰⁷Pb²⁺'], // 1911, 1896
