@@ -154,18 +154,21 @@ const doubleIons = {
   '11B':['²⁴Mg²⁺（峰尾）'],
   '23Na':['⁴⁶Ti²⁺','⁴⁵Sc²⁺（鄰峰）'], // An ICP-MS Expedition Through the Elements, Part 1
   '24Mg':['⁴⁸Ca²⁺','⁴⁸Ti²⁺'], // An ICP MS Expedition, Part 2
+  '43Ca':['Sr²⁺'], // Agilent 5994-1155EN p. 3, no Sr mass specified
   '44Ca':['⁸⁸Sr²⁺','⁸⁹Y²⁺（鄰峰）'],
   '45Sc':['⁹⁰Zr²⁺'],
   '48Ti':['⁹⁶Mo²⁺'], // BR000688 p. 15
+  '66Zn':['¹³²Ba²⁺'], // Agilent 5994-1435EN fig. 1, PerkinElmer NexION 1000
   '69Ga':['¹³⁸Ba²⁺'],
   // PN-43300 table 1, SN000214 and PP-90458 p. 27
   '74Se':['Sm²⁺'],
   '75As':['¹⁵⁰Nd²⁺','¹⁵⁰Sm²⁺'],
   '76Se':['Sm²⁺'],
-  '77Se':['Sm²⁺'],
+  // Agilent Handbook of ICP-QQQ Applications, 5th ed., p. 172, table 1
+  '77Se':['¹⁵⁴Sm²⁺','¹⁵⁴Gd²⁺'],
   '78Se':['¹⁵⁶Gd²⁺','¹⁵⁶Dy²⁺'],
-  '80Se':['¹⁶⁰Gd²⁺'],
-  '82Se':['Dy²⁺'],
+  '80Se':['¹⁶⁰Gd²⁺','¹⁶⁰Dy²⁺'],
+  '82Se':['¹⁶⁴Dy²⁺','¹⁶⁴Er²⁺'],
   '93Nb':['W²⁺、Re²⁺、Os²⁺（罕見）'],
   '103Rh':['²⁰⁶Pb²⁺']
 };
