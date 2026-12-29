@@ -120,11 +120,18 @@ function ion(formula){
   }
   return result+'⁺';
 }
-function candidateList(formulas) {
+const ionKey = '<span class="ion-key"><span>多原子離子干擾</span><span>二價離子干擾</span></span>';
+function candidateList(formulas, target, symbol) {
   const display = list => list.map(f=>'<span class="formula">'+ion(f)+'</span>').join('');
   const software = formulas.filter(f=>candidateTags[f]==='Qtegra');
   const documented = formulas.filter(f=>candidateTags[f]!=='Qtegra');
-  return display(documented)+(software.length?'<div class="software-group"><b>Qtegra 候選</b>'+display(software)+'</div>':'');
+  let html = display(documented);
+  const doubles = list => list.map(label=>'<span class="formula double-ion">'+label+'</span>').join('');
+  if (doubleIons[target]) html += doubles(doubleIons[target]);
+  // EB-004018 p. 23 identifies Br, without assigning individual isotope pairs.
+  if (symbol==='Br') html += '<div class="br-group">溴（未分同位素）'+doubles(['¹⁵⁸Gd²⁺','¹⁵⁷Dy²⁺','¹⁵⁸Dy²⁺','¹⁶²Er²⁺'])+'</div>';
+  if (software.length) html += '<div class="software-group"><b>Qtegra 候選</b>'+display(software)+'</div>';
+  return html || '—';
 }
 // Lower envelope of the desktop cover height, checked against index.html in layout tests.
 function coverHeight() {
@@ -162,10 +169,6 @@ const doubleIons = {
 function results(e,m,initialPage=0,restore=false,focus='') {
   const rows=[];
   const masses=m?[m]:e?abundance(e):[...new Set(elements.flatMap(abundance))].sort((a,b)=>+a-+b);
-  const showDouble = Object.keys(doubleIons).some(key => {
-    const [,mass,symbol]=key.match(/^(\d+)([A-Z][a-z]?)$/);
-    return (!m || m===mass) && (!e || e.s===symbol);
-  });
   for (const a of masses) {
     const atoms=elements.filter(el=>el.a[a]);
     const targets=e?[e]:atoms.length?atoms:[null];
@@ -174,12 +177,11 @@ function results(e,m,initialPage=0,restore=false,focus='') {
       const same=atoms.filter(other=>other!==el).map(other=>'<a class="isobar" href="'+groupURL(other.s,a)+'" aria-label="查詢 '+a+other.s+' 的干擾">'+iso(other.s,a)+'⁺</a>');
       const label=el?'<a href="periodic-table.html?q='+a+el.s+'" aria-label="在元素週期表查看 '+a+el.s+'">'+iso(el.s,a)+'⁺</a>':'—';
       const percent=el?el.a[a]+'%':'—';
-      const doubles=el && doubleIons[a+el.s];
-      const doubleCell=showDouble ? '<td class="double-ions">'+(doubles ? doubles.map(label=>'<span class="formula">'+label+'</span>').join(' ') : '—')+'</td>' : '';
+      const selection=el?a+el.s:'';
       const mark=e && !m && focus===a?' class="target"':'';
-      rows.push({mass:a,selection:el?a+el.s:'',html:
+      rows.push({mass:a,selection,html:
         '<tr'+mark+'><td>'+a+'</td><td>'+label+'</td><td>'+percent+'</td><td>'+(same.join(' ')||'—')+
-        '</td>'+doubleCell+'<td class="poly-ions"><div class="ions">'+(candidateList(poly)||'—')+'</div></td></tr>'});
+        '</td><td class="ion-cell">'+ionKey+'<div class="ions">'+candidateList(poly,selection,el?.s)+'</div></td></tr>'});
     }
   }
   const activeKey=(m||'')+(e?.s||'')||'all';
@@ -187,12 +189,7 @@ function results(e,m,initialPage=0,restore=false,focus='') {
   const host=$('result-table'), controls=$('position').parentElement;
   const main=document.querySelector('main');
   if (!rows.length) rows.push({mass:'',html:'<tr><td>—</td><td>'+e.s+'</td><td>—</td><td>—</td><td>—</td></tr>'});
-  host.innerHTML='<table><thead><tr><th scope="col">質荷比</th><th scope="col">待測離子</th><th scope="col">天然豐度</th><th scope="col">同重素干擾</th>'+(showDouble?'<th scope="col" class="double-ions">二價離子干擾</th>':'')+'<th scope="col">多原子離子干擾</th></tr></thead><tbody></tbody></table>';
-  // EB-004018 p. 23 lists Br as an element, without assigning individual isotope pairs.
-  if (e?.s==='Br' || (!e && ['79','81'].includes(m))) {
-    const caption=host.querySelector('table').createCaption();
-    caption.textContent='溴的二價離子干擾　¹⁵⁸Gd²⁺、¹⁵⁷Dy²⁺、¹⁵⁸Dy²⁺、¹⁶²Er²⁺';
-  }
+  host.innerHTML='<table><thead><tr><th scope="col">質荷比</th><th scope="col">待測離子</th><th scope="col">天然豐度</th><th scope="col">同重素干擾</th><th scope="col">'+ionKey+'</th></tr></thead><tbody></tbody></table>';
   const body=host.querySelector('tbody');
   const height=el=>el.getBoundingClientRect().height;
   let sheets=[],page=0;

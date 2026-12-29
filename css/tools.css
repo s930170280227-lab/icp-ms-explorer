@@ -167,11 +167,13 @@
 #interference th:nth-child(2){width:11%}
 #interference th:nth-child(3){width:12%}
 #interference th:nth-child(4){width:16%}
-#interference th.double-ions {width:17%}
-#interference caption {caption-side:bottom;padding:6px 10px;text-align:left;font-size:15px;color:var(--text)}
-#interference .double-ions .formula {white-space:normal;text-wrap:balance}
-@media(max-width:760px){#interference caption {display:block}}
-#interference td.double-ions .formula {display:inline-block;margin:2px 0}
+.ion-key {display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap}
+.ion-key span {display:inline-flex;align-items:center;gap:5px;color:#214f7b;white-space:nowrap}
+.ion-key span:last-child {color:#90460c}
+.ion-key span::before {content:"";width:9px;height:9px;border-radius:50%;background:#3875ab}
+.ion-key span:last-child::before {background:#c46a18}
+.ion-cell .ion-key {display:none}
+.br-group {display:flex;align-items:center;flex-wrap:wrap;gap:4px 5px;width:100%;font-size:14px;color:#90460c}
 @media(min-width:761px) and (max-width:980px){
   #interference table th {white-space:normal;font-size:14px;padding-inline:3px}
 }
@@ -184,8 +186,9 @@
 #interference td:nth-child(3) {font-size:15px}
 #interference tbody tr.target td {background:#e3f6f2}
 #interference tbody tr.target td:nth-child(2) {background:#c6ede7}
-#interference tbody tr.target .formula {background:white}
-#interference tbody tr.target .software-group .formula {background:#f4effa}
+#interference .ion-cell .formula {background:#e6f1fc;color:#174f82}
+#interference .ion-cell .double-ion {background:#ffeed9;color:#873e05}
+#interference .ion-cell .software-group .formula {background:#f4effa;color:#533c80}
 #interference td a {white-space:nowrap;font-size:18px;color:var(--dark);font-weight:700}
 .isobar {display:inline-block;white-space:nowrap;border-radius:6px;color:#55438d;background:#f2effa;padding:3px 6px;font-weight:600}
 .ions {display:flex;flex-wrap:wrap;gap:4px 5px;align-items:center}
@@ -209,7 +212,6 @@
  #interference table {table-layout:auto}
 }
 .software-group {display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;border-top:1px solid var(--edge);padding-top:4px;width:100%;color:#594287;font-size:14px}
-.software-group .formula {background:#f4effa;color:#533c80}
 #interference table {table-layout:fixed}
 #interference .pages[hidden] {display:none}
 @media(max-width:760px) {
@@ -224,8 +226,7 @@
   #interference td:nth-child(2)::before {content:"待測離子"}
   #interference td:nth-child(3)::before {content:"天然豐度"}
   #interference td:nth-child(4)::before {content:"同重素干擾"}
-  #interference td.double-ions::before {content:"二價離子干擾"}
-  #interference td.poly-ions::before {content:"多原子離子干擾"}
+  .ion-cell .ion-key {display:flex;font-size:13px;font-weight:600;margin-bottom:5px;column-gap:12px}
   #interference .formula {margin:0;font-size:15px}
   #interference .ions {gap:3px}
   #interference footer {align-items:start}
