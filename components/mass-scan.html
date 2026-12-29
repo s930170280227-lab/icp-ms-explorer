@@ -15,7 +15,7 @@
   <header><a class="back return" href="quadrupole.html">← 返回四極柱</a><a href="../index.html">首頁</a></header>
   <div class="intro"><h1>質量掃描與解析度 <span lang="en">Mass scanning and resolution</span></h1>
     <p>四極柱進行<b>質量掃描</b>時，依序改變電壓，記錄不同質荷比（mass-to-charge ratio, m/z）的離子訊號。</p>
-    <p><b>解析度</b>表示儀器分開相鄰質譜峰的能力。解析度越高，越能分辨質荷比相近的離子。</p></div>
+    <p><b>解析度</b>越高，越能分開相鄰的質譜峰。</p></div>
   <div class="panel work">
     <div class="viewer">
       <div class="tabs" role="group" aria-label="質量掃描與解析度">
@@ -26,7 +26,7 @@
         <button aria-pressed="false" aria-controls="fig4 note4" data-topic="解析度">高解析度</button>
         <button aria-pressed="false" aria-controls="fig5 note5">豐度靈敏度</button>
       </div>
-      <div class="frame" id="fig0"><table><tr><th scope="col">量測方式</th><th scope="col">量測位置</th><th scope="col">常見用途</th></tr><tr><th scope="row">單離子監測</th><td>固定一個 m/z</td><td>追蹤特定離子</td></tr><tr><th scope="row">掃描</th><td>依序掃過質量範圍</td><td>觀察質譜圖</td></tr><tr><th scope="row">跳峰</th><td>依序切換指定的 m/z</td><td>多元素定量、同位素比值</td></tr></table></div>
+      <div class="frame" id="fig0"><table><tr><th scope="col">量測方式</th><th scope="col">量測位置</th><th scope="col">常見用途</th></tr><tr><th class="keep" scope="row">單離子監測</th><td>固定一個 m/z</td><td>追蹤特定離子</td></tr><tr><th scope="row">掃描</th><td>依序掃過質量範圍</td><td>觀察質譜圖</td></tr><tr><th scope="row">跳峰</th><td>依序切換指定的 m/z</td><td>多元素定量、同位素比值</td></tr></table></div>
       <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="一價正離子的質譜示意。m/z 203 和 205 標為鉈離子 Tl⁺，204、206、207 和 208 標為鉛離子 Pb⁺。" viewBox="0 0 640 244"><path class="lead" d="M63 27V188H613"/><text x="334" y="237" class="">m/z</text><text transform="translate(21 108) rotate(-90)" class="small">離子訊號</text><path class="ray" d="M70 188C95 188 88 121 112 121S132 188 154 188"/><text x="112" y="111">Tl⁺</text><text x="112" y="209" class="small">203</text><path class="jet" d="M160 188C185 188 178 181 202 181S222 188 244 188"/><text x="202" y="171">Pb⁺</text><text x="202" y="209" class="small">204</text><path class="ray" d="M250 188C275 188 268 45 292 45S312 188 334 188"/><text x="292" y="35">Tl⁺</text><text x="292" y="209" class="small">205</text><path class="jet" d="M340 188C365 188 358 132 382 132S402 188 424 188"/><text x="382" y="122">Pb⁺</text><text x="382" y="209" class="small">206</text><path class="jet" d="M430 188C455 188 448 139 472 139S492 188 514 188"/><text x="472" y="129">Pb⁺</text><text x="472" y="209" class="small">207</text><path class="jet" d="M520 188C545 188 538 82 562 82S582 188 604 188"/><text x="562" y="72">Pb⁺</text><text x="562" y="209" class="small">208</text></svg></div>
       <div class="frame" id="fig2" hidden>
         <svg class="figure" role="img" aria-label="兩個等高峰的峰頂相距 Δm。以基線為零，兩峰之間的谷底高度為峰高的 10%。" viewBox="0 0 640 244">
@@ -97,7 +97,7 @@
     </div>
     <div class="discussion" aria-live="polite">
       <div id="note0"><h2>掃描與跳峰</h2><p>連續掃描可觀察整段質譜。若只量測幾種離子，可用跳峰（peak hopping）直接切換到指定的質荷比。</p><p>單離子監測（single-ion monitoring）則將四極柱固定在一個質荷比，記錄該離子的訊號變化。</p></div>
-      <div id="note1" hidden><h2>讀取鉈與鉛的質譜</h2><p>質譜圖（mass spectrum）的橫軸是質荷比，縱軸是離子訊號。鉈的兩個峰在 m/z&nbsp;203 和 205，鉛的峰分布在 204、206、207 和 208。</p><p>m/z&nbsp;204 也可能有 ²⁰⁴Hg⁺，須另行判斷。</p></div>
+      <div id="note1" hidden><h2>讀取鉈與鉛的質譜</h2><p>質譜圖（mass spectrum）的橫軸是質荷比，縱軸是離子訊號。鉈的兩個峰在 m/z&nbsp;203 和 205，鉛的峰分布在 204、206、207 和 208。</p><p>²⁰⁴Hg⁺ 也會出現在 m/z&nbsp;204，可能使鉛的測值偏高。</p></div>
       <div id="note2" hidden>
         <h2>10% 峰谷法 <span lang="en">10% valley definition</span></h2>
         <p>圖中兩峰等高，谷底高度為峰高的 <b>10%</b>。兩峰高度接近時，以較低峰的 10% 為準。</p>

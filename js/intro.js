@@ -23,11 +23,7 @@
     }));
   });
 
-  const elementNames = {16:'氧', 40:'氬', 140:'鈰'};
-  function explainPeak(mass, ion) {
-    if (mass === '80') return '兩個 ⁴⁰Ar 原子組成的 ⁴⁰Ar⁴⁰Ar⁺ 只帶一個正電荷，峰位在 m/z 80（40 + 40）。';
-    return elementNames[mass] + ' ' + mass + ' 原子失去一個電子，形成 ' + ion + '，峰位在 m/z ' + mass + '。';
-  }
+  const explanation = document.getElementById('explanation');
   const peaks = [...document.querySelectorAll('#spectrum [data-peak]')];
   const link = document.getElementById('peak-link');
   function updateLink(step) {
@@ -42,13 +38,12 @@
   function selectPeak(peak) {
     if (document.readyState === 'complete' && peak.getAttribute('aria-pressed') !== 'true') {
       siteMotion.value(document.getElementById('ion'));
-      siteMotion.value(document.getElementById('explanation'));
     }
     const mass = peak.dataset.peak;
     for (const item of peaks) item.setAttribute('aria-pressed', item === peak);
     const ion = peak.querySelector('text').textContent;
     document.getElementById('ion').textContent = 'm/z ' + mass + '　' + ion;
-    document.getElementById('explanation').textContent = explainPeak(mass, ion);
+    explanation.hidden = mass !== '80';
     updateLink(steps.findIndex(item => item.getAttribute('aria-pressed') === 'true') + 1);
   }
   peaks.forEach((peak, index) => {

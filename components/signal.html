@@ -63,7 +63,7 @@
       </div>
       <div class="frame" id="fig2" hidden>
         <div class="rate-demo">
-          <div class="equation">校正計數率 ＝ 量測計數率 ÷ 可計數時間比例</div>
+          <div class="equation"><span class="keep">校正計數率 ＝</span> <span class="keep">量測計數率 ÷ 可計數時間比例</span></div>
           <label for="ns">無感時間 τ　<output id="tau" for="ns">20 ns</output></label>
           <input id="ns" type="range" min="20" max="100" step="5" value="20">
           <p>量測計數率　1,000,000 cps</p>
@@ -75,14 +75,14 @@
     <div class="discussion">
       <div id="note0">
         <h2>一秒能記到幾次？</h2>
-        <p>每個尖峰代表一次計數。先將量測時間換算成秒，再用脈衝數除以量測時間，就得到每秒計數（cps）。</p>
+        <p>每個尖峰代表一次計數。<br>每秒計數（cps）＝<wbr><span class="keep">脈衝數 ÷ 量測時間（秒）。</span></p>
         <div id="count-control" class="counter">
           <label for="events">脈衝數</label><output id="events-value" for="events"></output>
           <input id="events" type="range" min="0" max="50" value="5">
           <label for="duration">量測時間</label><input type="number" id="duration" value="0.1" min="0.000001" step="any" inputmode="decimal"><span>毫秒</span>
         </div>
         <output id="rate" class="calc" for="events duration"></output>
-        <p class="term">1 秒 = 1,000 毫秒。cps 是 counts per second 的縮寫。</p>
+        <p class="term">1 秒 = 1,000 毫秒。</p>
       </div>
       <div id="note4" hidden>
         <h2>脈衝太密，還能量嗎？</h2>
@@ -103,7 +103,7 @@
         <h2>如何校正計數率？</h2>
         <p>假設儀器在一秒內記錄了 100 萬個脈衝。每次的無感時間為 <b id="wait-ns"></b>，合計有 <b id="busy"></b> 無法計數。</p>
         <p>將脈衝數除以可計數的時間，就得到校正後的計數率。無感時間越長，漏計越多，校正幅度也越大。</p>
-        <p class="term">1 ns 是十億分之一秒。這裡用非延長型模型，漏計不會重啟無感時間。</p>
+        <p class="term">非延長型模型中，漏計的脈衝不會延長無感時間。</p>
       </div>
     </div>
   </div>
