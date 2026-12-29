@@ -1,4 +1,4 @@
-@import url("lesson.css?v=example2");
+@import url("lesson.css?v=studio1");
 .stage {position:relative;width:100%;max-width:clamp(440px,43vw,595px);aspect-ratio:640/268;margin:4px 0}
 #nozzle {position:absolute;left:78.6%;top:44.8%;width:14%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid #bd7721;border-radius:50%;background:#ffcf5009;box-shadow:0 0 0 3px #ffca642e}
 #photo:not([hidden])~#nozzle {top:38.4%}
@@ -24,7 +24,7 @@
 @keyframes mist {0%{transform:translateX(-4px);opacity:.3}45%{opacity:1}100%{transform:translateX(10px);opacity:.12}}
 @media (prefers-reduced-motion:reduce){.motion,.spray circle{animation:none}}
 #caption {font-size:14px;text-align:center;line-height:1.5;min-height:1.5em}
-.controls {padding:14px 22px;display:flex;flex-direction:column;justify-content:space-evenly;gap:6px;background:#f6fbfa;border-left:1px solid var(--edge)}
+.controls {padding:14px 22px;display:flex;flex-direction:column;justify-content:space-evenly;gap:6px;background:var(--wash);border-left:1px solid var(--rule)}
 .controls label,.venturi label,.lesson footer {display:flex;align-items:center;justify-content:space-between}
 .controls label {cursor:pointer;min-height:48px;font-weight:600;touch-action:manipulation}
 .controls .model-example {margin-top:2px}
@@ -44,7 +44,7 @@
   position:relative;appearance:none;order:1;flex:none;width:75px;height:38px;
   margin:0;padding:0;border:none;border-radius:24px;cursor:pointer;
   background:color-mix(in srgb,var(--lit) 13%,white);
-  box-shadow:inset 0 1px 3px #1333503b,inset 0 0 0 1px color-mix(in srgb,var(--lit) 43%,white),0 1px 1px white;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lit) 43%,white);
   transition:background-color .23s,box-shadow .23s,filter .16s
 }
 .switches input:checked {--lit:var(--tone);--travel:37px}
@@ -57,22 +57,20 @@
 }
 .switches input::after {
   content:"";position:absolute;left:3px;top:3px;width:32px;height:32px;border-radius:50%;
-  background:var(--symbol) center/19px 19px no-repeat,
-    linear-gradient(159deg,#ffffff4d,transparent 46%,#18334c3d),var(--lit);
-  box-shadow:inset 0 1px 1px #ffffff80,inset 0 -1px 1px #13375040,0 2px 4px #13294542;
+  background:var(--symbol) center/19px 19px no-repeat,var(--lit);
   transform:translateX(var(--travel)) scale(var(--press,1));
   transition:transform 235ms cubic-bezier(.21,.82,.27,1.1),background-color 235ms
 }
 .switches label:active input {--press:.92}
 .switches input:focus-visible {outline:3px solid var(--tone);outline-offset:4px}
 @media(hover:hover){
-  .switches label:hover input {filter:drop-shadow(0 2px 4px color-mix(in srgb,var(--tone) 19%,transparent))}
+  .switches label:hover input {box-shadow:inset 0 0 0 1px var(--tone)}
 }
 @media(forced-colors:active){
   .switches input {appearance:auto;width:24px;height:24px}
   .switches input::before,.switches input::after {content:none}
 }
-.feedback {padding:10px 14px;border:1px solid #cfeae5;border-radius:13px;background:white;min-height:96px}
+.feedback {padding:10px 14px;border:1px solid #cfeae5;border-radius:8px;background:white;min-height:96px}
 .feedback p {font-size:15px;line-height:1.5;margin-top:2px}
 #formula-toggle,.lesson .next {color:var(--teal);font-weight:600;padding:6px 2px}
 #formula-toggle:hover,.lesson .next:hover {color:var(--dark);text-decoration:underline;text-underline-offset:4px}

@@ -7,26 +7,24 @@
 }
 .fine-range button {
   display:grid;place-items:center;flex:none;width:var(--key);height:var(--key);
-  margin:0;padding:0;border:1px solid #bdd7d7;border-radius:50%;
+  margin:0;padding:0;border:1px solid #bdd7d7;border-radius:var(--control);
   color:var(--dark);cursor:pointer;
-  background:linear-gradient(170deg,white,#eff7f8);
-  box-shadow:inset 0 1px 1px white,0 2px 0 #bed4d7,0 4px 7px #18465417;
-  touch-action:manipulation;transition:transform .14s,box-shadow .14s
+  background:white;box-shadow:var(--raised);touch-action:manipulation;transition:background-color var(--ease),box-shadow var(--ease)
 }
 .fine-range button::before,.fine-range button:last-child::after {
   content:"";grid-area:1/1;width:12px;height:2px;border-radius:1px;background:currentColor
 }
 .fine-range button:last-child::after {transform:rotate(90deg)}
 .fine-range button:disabled {opacity:.4;cursor:default}
-.fine-range button:enabled:active {transform:translateY(1px);box-shadow:inset 0 2px 4px #153c5038}
+.fine-range button:enabled:active {background:#e7f6f3;box-shadow:var(--pressed);transition-duration:45ms}
 .lesson .fine-range input[type=range],.fine-range #area,#tof .fine-range input {
-  --rail:linear-gradient(to right,var(--teal),#18aa97 var(--fill),#d9e7e8 var(--fill));
-  --recess:inset 0 1px 3px #17385338,0 1px 0 white;
+  --rail:linear-gradient(to right,var(--teal),var(--teal) var(--fill),#d9e7e8 var(--fill));
+  --recess:none;
   --grip:linear-gradient(white,white) center/2px 12px no-repeat,
     linear-gradient(#cffff8,#cffff8) left 14px center/2px 12px no-repeat,
     linear-gradient(#cffff8,#cffff8) right 14px center/2px 12px no-repeat,
-    linear-gradient(174deg,#179d90,var(--teal) 53%,#066964);
-  --depth:inset 0 1px 2px #d2fff999,0 2px 0 #035e5b,0 4px 7px #1b4b5442;
+    var(--teal);
+  --depth:none;
   appearance:none;flex:1;display:block;cursor:var(--handle-cursor,grab);min-width:0;width:100%;height:42px;
   margin:0;padding:0;border:none;background:transparent;touch-action:pan-y
 }
@@ -47,7 +45,7 @@
 .fine-range :focus-visible {outline:2px solid var(--teal);outline-offset:2px}
 .fine-range input:focus-visible {outline-offset:-2px}
 @media(hover:hover) {
-  .fine-range button:enabled:hover:not(:active) {background:#e1f8f4;transform:translateY(-1px)}
+  .fine-range button:enabled:hover:not(:active) {background:#e5f5f2}
   .fine-range input:hover {--scale:1.065}
 }
 .fine-range input:active {--handle-cursor:grabbing;--scale:.96}

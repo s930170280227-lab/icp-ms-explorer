@@ -1,7 +1,8 @@
 .lesson {width:min(94%,1100px);padding:4px 0;font-size:16px;line-height:1.6}
 .lesson [hidden] {display:none}
 .lesson header {font-size:14px;padding:0}
-.lesson .back {margin-left:-12px;padding:7px 12px}
+.lesson header span {color:var(--dark)}
+.lesson .back {margin-left:-6px;padding:7px 6px}
 .intro {margin:2px 0 12px}
 .lesson h1 {line-height:1.35;font-size:clamp(24px,2.55vw,32px);margin:0 0 4px}
 .lesson h1 span {display:inline-block;font:500 clamp(19px,1.8vw,23px)/1.32 "Segoe UI",sans-serif;color:var(--text);padding-left:6px}
@@ -9,12 +10,12 @@
 .lesson b {color:var(--dark)}
 .lesson h2 {display:block;margin:0;font-size:20px;color:var(--dark);line-height:1.4}
 .lesson h2:before,.lesson h2:after {display:none}
-.panel {border:1px solid var(--edge);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.panel {border:1px solid transparent;border-block-color:var(--rule)}
 .instrument {display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,33%)}
-.viewer {display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;padding:10px 16px;background:linear-gradient(175deg,#f7fcfc,white 58%)}
+.viewer {display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;padding:10px 16px;background:white}
 .tabs {display:flex}
 button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none;background:none;font-weight:600}
-.tabs button {min-width:80px;flex:1 0 auto;line-height:1.45;border-radius:24px;padding:7px 15px}
+.tabs button {min-width:80px;flex:1 0 auto;line-height:1.45;border-radius:var(--control);padding:7px 15px}
 
 .module .work {display:grid;grid-template-columns:61% 39%}
 .module .viewer {padding:10px 18px;gap:5px}
@@ -39,7 +40,7 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 .figure .axis {stroke:#99b9c6;stroke-dasharray:4 7}
 .caption:empty {display:none}
 .caption {font-size:14px;text-align:center;line-height:1.4}
-.discussion {display:flex;flex-direction:column;justify-content:center;gap:14px;border-left:1px solid var(--edge);background:#f5fbfa;padding:clamp(16px,2vw,28px)}
+.discussion {display:flex;flex-direction:column;justify-content:center;gap:14px;border-left:1px solid var(--rule);background:var(--wash);padding:clamp(16px,2vw,28px)}
 .discussion p {margin-top:8px;line-height:1.75}
 .discussion a,.module footer a[rel] {font-size:15px;color:var(--dark);font-weight:600}
 .discussion a {padding:10px 0 0;border-top:1px solid var(--edge)}
@@ -75,7 +76,7 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 #isotopes .discussion p {margin-top:5px}
 .lesson .discussion .mz-link {padding:0;border:0;font-size:inherit}
 @media(max-width:375px){
-  #calibration .tabs {display:grid;grid-template-columns:1fr 1fr;border-radius:20px;width:96%}
+  #calibration .tabs {display:grid;grid-template-columns:1fr 1fr;border-radius:9px;width:96%}
 }
 @media(min-width:821px) and (max-width:940px){
   #calibration .tabs button {padding-inline:4px;font-size:14px}
@@ -85,6 +86,7 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
   #detector .topics a {padding-inline:6px;gap:4px}
 }
 .lesson footer a {white-space:nowrap}
+.lesson footer a[href*="references"] {padding-right:0}
 #sample-introduction .work {min-height:clamp(292px,calc(20vw + 85px),326px)}
 #calibration .work {min-height:clamp(286px,calc(23vw + 50px),336px)}
 @media(min-width:941px) and (max-width:1000px){
@@ -161,10 +163,10 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 #tof .trace {stroke:currentColor;stroke-width:3.5}
 #tof .arrival {fill:currentColor}
 @media(max-width:820px){
- .module .work {grid-template-columns:100%}
+ .module .work {grid-template-columns:100%;border-block-color:transparent}
  .module .viewer {padding:9px 4px}
  .module .tabs button {min-width:0;padding:8px;font-size:14px}
- .discussion {border-left:0;border-top:1px solid var(--edge)}
+ .discussion {border-left:0;border-radius:9px}
  .module footer {gap:8px}
  .lesson h1 span {display:block;padding:2px 0}
  .caption {padding:0 8px}
@@ -323,4 +325,54 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
   .lesson footer .topics {order:1;width:100%;margin:0}
   .lesson footer .topics + a {margin-left:auto}
   .lesson footer .topics .extensions {flex-wrap:wrap;justify-content:flex-end}
+}
+
+/* Leave the optics drawings at their native responsive width. */
+#ion-lens .intro {margin-bottom:13px}
+#ion-lens .viewer {padding-block:9px;gap:5px}
+#ion-lens .tabs {padding:3px;border:0}
+#ion-lens .tabs button {flex:1 1 0}
+#ion-lens .variants {
+  --face:linear-gradient(var(--teal),var(--teal)) center bottom / calc(100% - 10px) 2px no-repeat;
+  margin:0;gap:4px;box-shadow:none;border-bottom:1px solid var(--rule)
+}
+#ion-lens .variants button {padding-block:5px}
+#ion-lens .discussion {padding-inline:clamp(20px,2.45vw,32px)}
+#ion-lens .discussion h2 span {margin-top:3px}
+#ion-lens .discussion p {margin-top:12px}
+#ion-lens .discussion p + p {margin-top:9px}
+#ion-lens #note0 p {text-wrap:balance}
+#ion-lens footer {margin-top:7px}
+#ion-lens footer a[rel] {gap:8px}
+@media(min-width:941px) and (max-width:1150px) {
+  #ion-lens .intro {margin-bottom:10px}
+  #ion-lens .viewer {padding-block:6px;gap:4px}
+  #ion-lens footer {margin-top:4px}
+}
+@media(max-width:940px) {
+  #ion-lens .viewer {gap:10px;padding-block:13px}
+  #ion-lens .variants button {padding-block:8px}
+}
+@media(max-width:820px) {
+  #ion-lens .intro {margin-top:6px}
+  #ion-lens .work {border-block:none}
+  #ion-lens .viewer {padding-block:0 16px;gap:14px}
+  #ion-lens .discussion {padding:18px}
+  #ion-lens footer {margin-top:8px}
+  #ion-lens .discussion p {margin-top:8px}
+}
+@media(max-width:580px) {
+  #ion-lens .tabs button {min-height:42px;padding-inline:2px}
+  #ion-lens .variants button {min-height:40px;padding-inline:14px}
+  /* Keep chapter navigation above related lessons. */
+  .lesson footer:has(> a[rel]) {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 10px
+  }
+  .lesson footer a[rel=prev] {grid-area:1 / 1;justify-self:start}
+  .lesson footer a[rel=next] {grid-area:1 / 2;justify-self:end}
+  .lesson footer:has(> a[rel]) .topics {grid-area:2 / 1;order:0;justify-content:flex-start}
+  .lesson footer:has(> a[rel]) .topics:has(> :nth-child(2)) {grid-column:1 / -1}
+  .lesson footer:has(> a[rel]) .topics .extensions {justify-content:flex-start}
+  .lesson footer:has(> a[rel]) .topics a {min-height:40px}
+  .lesson footer:has(> a[rel]) a[href*="references"] {grid-column:2;justify-self:end}
 }

@@ -5,15 +5,15 @@
 .tool footer:has(.more-topic) {justify-content:flex-end;gap:20px;flex-wrap:wrap}
 .tool .back {padding:8px 0;font-size:15px}
 .tool nav {gap:6px}
-.tool nav a,.tool button {font:600 15px/1.4 "Segoe UI","Microsoft JhengHei",sans-serif;border:0;border-radius:20px;padding:8px 16px;cursor:pointer;background:var(--ice);color:var(--dark)}
+.tool nav a,.tool button {font:600 15px/1.4 "Segoe UI","Microsoft JhengHei",sans-serif;border:0;border-radius:var(--control);padding:8px 16px;cursor:pointer;background:var(--ice);color:var(--dark)}
 .tool nav a:hover,.tool button:hover:not(:disabled) {background:#d6f1ee}
-.tool nav a[aria-current],.tool button[aria-pressed=true],.tool form button,.tool button[aria-pressed=true]:hover,.tool form button:hover:not(:disabled) {background:linear-gradient(175deg,#0a8b86,#066963);color:white;box-shadow:inset 0 2px 3px #ffffff44,0 1px 3px #04575821}
+.tool nav a[aria-current],.tool button[aria-pressed=true],.tool form button,.tool button[aria-pressed=true]:hover,.tool form button:hover:not(:disabled) {background:var(--teal);color:white}
 .head {margin:10px 0 14px;gap:8px}
 .tool h1 {margin:0;font-size:clamp(23px,2.35vw,31px);line-height:1.2}
 .tool h1 span {display:inline-block;font:400 16px "Segoe UI",sans-serif;color:var(--text);padding-left:6px}
 .tool form {gap:8px}
-.tool input {font:inherit;border:1px solid var(--edge);min-width:0;width:230px;border-radius:20px;padding:6px 14px;color:var(--ink)}
-.panel {border:1px solid var(--edge);box-shadow:var(--shadow);border-radius:18px;overflow:hidden}
+.tool input {font:inherit;border:1px solid #b7d0d0;min-width:0;width:230px;border-radius:var(--control);padding:6px 14px;color:var(--ink)}
+.panel {border:1px solid var(--rule);border-radius:9px;overflow:hidden}
 .table-layout {display:grid;grid-template-columns:minmax(0,1fr) clamp(245px,25%,302px)}
 .table-layout>div {padding:14px}
 #periodic {display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px}
@@ -22,7 +22,7 @@
 #periodic span {text-align:center;align-self:center;color:var(--text);font-size:clamp(10px,.95vw,13px)}
 #periodic .missing:not([aria-pressed=true]) {background:#f1f3f6;color:#4d6474}
 #periodic button:focus-visible {z-index:1}
-.tool aside {padding:14px 18px;background:linear-gradient(165deg,#f0faf9,#fbfefe);border-left:1px solid var(--edge);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.tool aside {padding:14px 18px;background:var(--wash);border-left:1px solid var(--rule);display:flex;flex-direction:column;justify-content:center;gap:10px}
 .element {gap:12px}
 .element b {font:bold 36px Arial;color:var(--dark)}
 .element span {font-size:15px}
@@ -38,7 +38,7 @@
 .tool #error {color:#934608;padding:14px 0}
 .tool table {width:100%;border-collapse:collapse;text-align:left}
 .tool th,.tool td {padding:8px 14px;border-bottom:1px solid #e0eeee}
-.tool th {background:var(--ice);color:var(--dark)}
+.tool th {background:var(--wash);color:var(--dark)}
 .tool th:nth-child(1) {width:10%}
 .tool th:nth-child(2) {width:15%}
 .tool th:nth-child(3) {width:23%}
@@ -66,7 +66,7 @@
 .tool .more-topic {margin-right:14px}
 #energy-results {display:grid;grid-template-columns:1fr 1fr}
 #energy-results table {table-layout:fixed}
-#energy-results table+table {border-left:3px solid #c7e3e1}
+#energy-results table+table {border-left:3px solid var(--rule)}
 #energy-results td,#energy-results th {padding:4px;text-align:center;height:34px;font-size:16px;line-height:1.25;font-variant-numeric:tabular-nums}
 #energy-results th:nth-child(1),#energy-results th:nth-child(2) {width:19%}
 #energy-results th:nth-child(3) {width:31%}
@@ -133,9 +133,24 @@
 #interference .actions a {white-space:nowrap}
 .tool input::placeholder {color:#567282}
 .tool tbody tr:focus-within {background:#f0fbfa}
-.tool input:focus {border-color:var(--teal)}
+.tool input:focus {border-color:var(--teal);outline:2px solid #bde5df;outline-offset:1px}
+.tool :is(form button,.pages button,#all,input,select) {
+  transition:background-color var(--ease),border-color var(--ease),box-shadow var(--ease)
+}
+.tool form button {background:var(--key-face);box-shadow:var(--key-depth)}
+.tool form button:hover:not(:disabled) {background:var(--teal)}
+.tool form button:not(:disabled):active {
+  background:var(--dark);box-shadow:var(--key-pressed);transition-duration:45ms
+}
+.tool .pages button:not(:disabled):active,#all:active {
+  background:#e7f6f3;box-shadow:var(--pressed);transition-duration:45ms
+}
+.tool nav a {white-space:nowrap}
+@media(max-width:460px) {
+  .tool nav a {padding-inline:clamp(3px,3vw - 6px,8px);flex:1 1 auto}
+}
 @media(max-width:940px){.actions {flex-wrap:wrap}}
-#position {font:14px "Segoe UI",sans-serif;color:var(--ink);border:1px solid var(--edge);border-radius:12px;padding:4px;background:white}
+#position {font:14px "Segoe UI",sans-serif;color:var(--ink);border:1px solid var(--edge);border-radius:var(--control);padding:4px;background:white}
 #interference th:nth-child(1){width:8%}
 #interference th:nth-child(2){width:11%}
 #interference th:nth-child(3){width:12%}

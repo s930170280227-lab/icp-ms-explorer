@@ -17,10 +17,10 @@
 .solution strong {display:block;color:var(--dark);font-size:clamp(23px,2.55vw,32px);margin:4px 0}
 .solution p {font-size:clamp(14px,1.45vw,17px)}
 #overview .discussion .concept {
-  margin-top:12px;padding:6px 10px;color:#265574;border:1px solid #cfe1ee;
-  background:#f1f7fb;font-size:14px
+  margin-top:12px;padding:6px 10px;color:var(--dark);border:1px solid #bbdad7;
+  background:white;font-size:14px
 }
-#overview .discussion .concept:is(:hover,:focus-visible) {background:#deedf7;border-color:#8fb9d4;text-decoration:none}
+#overview .discussion .concept:is(:hover,:focus-visible) {background:#e5f5f2;border-color:#90c9c3;text-decoration:none}
 #spectrum [data-peak] {cursor:pointer;color:#2767ad;outline:none}
 #spectrum [data-peak] rect {fill:transparent}
 #spectrum [data-peak] path {stroke:currentColor;stroke-width:4}
