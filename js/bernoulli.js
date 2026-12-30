@@ -8,7 +8,7 @@ byId('formula-toggle').onclick = event => {
   byId('equation').hidden = !show;
   siteMotion.reveal(byId(show ? 'equation' : 'explanation'), show ? 1 : -1);
   event.currentTarget.setAttribute('aria-expanded', String(show));
-  event.currentTarget.textContent = show ? '查看說明' : '查看公式';
+  event.currentTarget.textContent = show ? '顯示說明' : '顯示公式';
 };
 
 function updateTube() {

@@ -77,7 +77,7 @@ function select(e,mass='',restore=false) {
   for(const a of masses){
     const row=document.createElement('a');
     row.href=groupURL(e.s,a);
-    row.setAttribute('aria-label',a+e.s+'，天然豐度 '+e.a[a]+'%，查看 '+e.s+' 的干擾');
+    row.setAttribute('aria-label',a+e.s+'，天然豐度 '+e.a[a]+'%，查閱 '+e.s+' 的干擾');
     if(e.a[a]===peak)row.classList.add('peak');
     if(mass===a)row.classList.add('highlight');
     row.addEventListener('click',event=>{
@@ -250,7 +250,7 @@ function results(e,m,initialPage=0,restore=false,focus='') {
       const atoms=elements.filter(other=>other.a[a]);
       const poly=(polyatomic[a]||'').split(' ').filter(Boolean).sort(comparePolyatomic);
       const same=atoms.filter(other=>other!==el).map(other=>'<a class="isobar" href="'+groupURL(other.s,a)+'" aria-label="查詢 '+a+other.s+' 的干擾">'+iso(other.s,a)+'⁺</a>');
-      const label=el?'<a href="periodic-table.html?q='+a+el.s+'" aria-label="在元素週期表查看 '+a+el.s+'">'+iso(el.s,a)+'⁺</a>':'—';
+      const label=el?'<a href="periodic-table.html?q='+a+el.s+'" aria-label="在元素週期表檢視 '+a+el.s+'">'+iso(el.s,a)+'⁺</a>':'—';
       const percent=el?el.a[a]+'%':'—';
       const selection=el?a+el.s:'';
       const ions=same.join('')+candidateList(poly,selection);
