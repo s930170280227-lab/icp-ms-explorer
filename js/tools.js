@@ -378,7 +378,7 @@ function searchElements(value,start=0,restore=false,focus='') {
   if(!el && (!lookup||!m||+m<1||+m>294)){
     $('find').value=value;
     $('error').hidden=false;
-    $('error').textContent=lookup ? (/^\d*\.\d+$/.test(value)?'質荷比請輸入整數':'查無相符的離子') : '查無相符的元素';
+    $('error').textContent=lookup ? (/^\d*\.\d+$/.test(value)?'請輸入整數形式的質荷比':'查無相符的離子') : '查無相符的元素';
     document.querySelector('.tool .panel').hidden=true;
     toolNav.set('');
     if(lookup){
