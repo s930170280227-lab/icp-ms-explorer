@@ -2,7 +2,7 @@
 
 [開啟互動教材](https://s930170280227-lab.github.io/icp-ms-explorer/)　·　[元素週期表](https://s930170280227-lab.github.io/icp-ms-explorer/tools/periodic-table.html)　·　[游離能表](https://s930170280227-lab.github.io/icp-ms-explorer/tools/ionization-energy.html)　·　[質譜干擾查詢](https://s930170280227-lab.github.io/icp-ms-explorer/tools/interference.html)
 
-ICP-MS Explorer 是[輔仁大學微系統整合暨化學分析實驗室（MI&CAL）](https://sites.google.com/view/mical-fju/)的感應耦合電漿質譜法（ICP-MS）繁體中文互動教材。從霧化器到偵測器，七個單元透過互動圖解介紹儀器各部分的功能。你可以觀察樣品溶液中的元素如何形成離子，以及儀器如何依質荷比篩選離子、偵測訊號。
+ICP-MS Explorer 是[輔仁大學微系統整合暨化學分析實驗室（MI&CAL）](https://sites.google.com/view/mical-fju/)的感應耦合電漿質譜法（ICP-MS）繁體中文互動教材。從霧化器到偵測器，透過七個儀器元件的互動圖解，觀察樣品溶液中的元素如何形成離子，以及儀器如何依質荷比篩選離子、偵測訊號。
 
 ## 從樣品導入到濃度測定
 
