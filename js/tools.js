@@ -77,7 +77,7 @@ function select(e,mass='',restore=false) {
   for(const a of masses){
     const row=document.createElement('a');
     row.href=groupURL(e.s,a);
-    row.setAttribute('aria-label',a+e.s+'，天然豐度 '+e.a[a]+'%，查閱 '+e.s+' 的干擾');
+    row.setAttribute('aria-label',a+e.s+'，天然豐度 '+e.a[a]+'%，查詢 '+e.s+' 的質譜干擾');
     if(e.a[a]===peak)row.classList.add('peak');
     if(mass===a)row.classList.add('highlight');
     row.addEventListener('click',event=>{
