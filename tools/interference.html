@@ -7,32 +7,33 @@
   <link rel="stylesheet" href="../css/site.css?v=studio1">
   <link rel="stylesheet" href="../css/tools.css?v=ions13">
   <link rel="stylesheet" href="../css/motion.css?v=studio1">
+  <link rel="stylesheet" href="../css/explorer.css?v=flow1">
   <script defer src="../js/motion.js?v=glide2"></script>
   <script defer src="../data/isotopes.js"></script>
   <script defer src="../data/polyatomic.js?v=ions14"></script>
   <script defer src="../js/tool-nav.js?v=names1"></script>
-  <script defer src="../js/tools.js?v=ions13"></script>
+  <script defer src="../js/tools.js?v=flow1"></script>
 </head>
 <body>
 <main class="tool" id="interference">
   <header>
     <a class="back" id="origin" href="../index.html">← 返回首頁</a>
     <nav aria-label="學習工具">
-      <a id="periodic-link" href="periodic-table.html">元素週期表</a>
-      <a id="see-energy" href="ionization-energy.html">游離能表</a>
-      <a id="query-link" href="interference.html" aria-current="page">質譜干擾查詢</a>
+      <a id="periodic-link" href="periodic-table.html"><svg class="pict" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 20V4h4v7h12V4h4v16ZM2 15h20M6 11v9m4-9v9m4-9v9m4-9v9"/></svg>元素週期表</a>
+      <a id="see-energy" href="ionization-energy.html"><svg class="pict" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="14" r="2"/><path d="M18 14a8 8 0 1 1-8-8m3 5 8-8m-5 0h5v5"/></svg>游離能表</a>
+      <a id="query-link" href="interference.html" aria-current="page"><svg class="pict" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg>質譜干擾查詢</a>
     </nav>
   </header>
   <div class="head">
     <h1>質譜干擾查詢 <span lang="en">Mass spectral interferences</span></h1>
+    <div class="tip">
+      <a id="guide" href="overlap.html">如何判讀干擾？</a>
+    </div>
     <form role="search">
       <input id="find" type="search" autocomplete="off" list="options" aria-label="元素符號、質荷比或同位素" placeholder="元素、質荷比或同位素">
       <datalist id="options"></datalist>
-      <button type="submit">查詢</button>
+      <button type="submit"><svg class="pict" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg>查詢</button>
     </form>
-  </div>
-  <div class="tip">
-    <a id="guide" href="overlap.html">如何判讀干擾？</a>
   </div>
   <p id="error" role="alert" hidden></p>
   <p id="summary" class="sr" role="status"></p>

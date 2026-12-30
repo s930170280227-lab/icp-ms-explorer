@@ -7,21 +7,22 @@
   <link rel="stylesheet" href="../css/site.css?v=studio1">
   <link rel="stylesheet" href="../css/tools.css?v=weights1">
   <link rel="stylesheet" href="../css/motion.css?v=studio1">
+  <link rel="stylesheet" href="../css/explorer.css?v=flow1">
   <script defer src="../js/motion.js?v=glide2"></script>
   <script defer src="../data/isotopes.js"></script>
   <script defer src="../data/atomic-weights.js"></script>
   <script defer src="../data/energies.js"></script>
   <script defer src="../js/tool-nav.js?v=names1"></script>
-  <script defer src="../js/tools.js?v=weights1"></script>
+  <script defer src="../js/tools.js?v=flow1"></script>
 </head>
 <body>
 <main class="tool" id="periodic-table">
   <header>
     <a class="back" id="origin" href="../index.html">← 返回首頁</a>
     <nav aria-label="學習工具">
-      <a id="periodic-link" href="periodic-table.html" aria-current="page">元素週期表</a>
-      <a id="see-energy" href="ionization-energy.html">游離能表</a>
-      <a id="query-link" href="interference.html">質譜干擾查詢</a>
+      <a id="periodic-link" href="periodic-table.html" aria-current="page"><svg class="pict" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 20V4h4v7h12V4h4v16ZM2 15h20M6 11v9m4-9v9m4-9v9m4-9v9"/></svg>元素週期表</a>
+      <a id="see-energy" href="ionization-energy.html"><svg class="pict" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="14" r="2"/><path d="M18 14a8 8 0 1 1-8-8m3 5 8-8m-5 0h5v5"/></svg>游離能表</a>
+      <a id="query-link" href="interference.html"><svg class="pict" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg>質譜干擾查詢</a>
     </nav>
   </header>
   <div class="head">
@@ -29,12 +30,16 @@
     <form role="search">
       <input id="find" type="search" autocomplete="off" list="options" aria-label="元素中文名、符號或原子序" placeholder="中文名、符號或原子序">
       <datalist id="options"></datalist>
-      <button type="submit">查詢</button>
+      <button type="submit"><svg class="pict" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg>查詢</button>
     </form>
   </div>
   <p id="error" role="alert" hidden></p>
   <div class="table-layout panel">
       <div>
+        <div class="specimen" aria-hidden="true">
+          <div class="sample" id="sample-cell"></div>
+          <div class="legend-guide"><span>原子序</span><span>元素符號</span><span>標準原子量</span></div>
+        </div>
         <div id="periodic" aria-label="依原子序排列的元素"></div>
       </div>
       <aside>

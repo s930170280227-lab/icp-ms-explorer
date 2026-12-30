@@ -1,6 +1,6 @@
 'use strict';
 const chapters = [
-  ['入門', [['intro','ICP-MS 能做什麼？']]],
+  ['教材總覽', [['index','首頁'],['intro','ICP-MS 能做什麼？']]],
   ['樣品導入', [
     ['nebulizer','霧化器', [['bernoulli','白努利定理'],['sample-introduction','樣品導入方式']]],
     ['spray-chamber','霧化室', [['spray-efficiency','液滴篩選與傳送效率']]]
@@ -44,7 +44,13 @@ function addGroup([key,title,children]) {
   children.forEach(addGroup);
 }
 const roots = chapters.flatMap(([,pages])=>pages);
-directory.append(sourceLink('index','首頁'),...roots.map(([key,title])=>sourceLink(key,title)),sourceLink('general','共用書目與用語'));
+for (const [name,pages] of chapters) {
+  const heading = document.createElement('strong');
+  heading.className = 'category';
+  heading.textContent = name;
+  directory.append(heading,...pages.map(([key,title])=>sourceLink(key,title)));
+}
+directory.append(sourceLink('general','共用書目與用語'));
 roots.forEach(addGroup);
 const links = [...document.querySelectorAll('.sources nav a')];
 const entries = document.querySelectorAll('[data-page]');

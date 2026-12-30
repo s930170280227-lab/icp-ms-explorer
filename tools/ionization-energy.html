@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../css/site.css?v=studio1">
   <link rel="stylesheet" href="../css/tools.css?v=ions8">
   <link rel="stylesheet" href="../css/motion.css?v=studio1">
+  <link rel="stylesheet" href="../css/explorer.css?v=flow1">
   <script defer src="../js/motion.js?v=glide2"></script>
   <script defer src="../data/isotopes.js"></script>
   <script defer src="../data/energies.js"></script>
@@ -18,9 +19,9 @@
   <header>
     <a class="back" id="origin" href="../index.html">← 返回首頁</a>
     <nav aria-label="學習工具">
-      <a id="periodic-link" href="periodic-table.html">元素週期表</a>
-      <a id="see-energy" href="ionization-energy.html" aria-current="page">游離能表</a>
-      <a id="query-link" href="interference.html">質譜干擾查詢</a>
+      <a id="periodic-link" href="periodic-table.html"><svg class="pict" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 20V4h4v7h12V4h4v16ZM2 15h20M6 11v9m4-9v9m4-9v9m4-9v9"/></svg>元素週期表</a>
+      <a id="see-energy" href="ionization-energy.html" aria-current="page"><svg class="pict" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="14" r="2"/><path d="M18 14a8 8 0 1 1-8-8m3 5 8-8m-5 0h5v5"/></svg>游離能表</a>
+      <a id="query-link" href="interference.html"><svg class="pict" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg>質譜干擾查詢</a>
     </nav>
   </header>
   <div class="head">
@@ -28,7 +29,7 @@
     <form role="search">
       <input id="find" type="search" list="options" autocomplete="off" aria-label="元素中文名、符號或原子序" placeholder="中文名、符號或原子序">
       <datalist id="options"></datalist>
-      <button type="submit">查詢</button>
+      <button type="submit"><svg class="pict" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg>查詢</button>
     </form>
   </div>
   <p class="tip"><span>第一游離能　M → M⁺ + e⁻</span><span>第二游離能　M⁺ → M²⁺ + e⁻</span><span>單位為電子伏特（electronvolt, eV）</span></p>

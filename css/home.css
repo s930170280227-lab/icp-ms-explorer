@@ -1,0 +1,79 @@
+/* Seven components, grouped by stage. Straight arrows come from site.css. */
+.home {padding-block:clamp(12px,1.3vw,22px) 12px;--aqua:#e2f6f3}
+.home .guide h1{font-size:clamp(24px,2.1vw,32px);line-height:1.3;letter-spacing:.045em;margin:0 0 3px}
+.guide span{display:block;color:var(--text);font-size:clamp(15px,1.19vw,18px);line-height:1.45}
+.home .start{align-self:center}
+.home .start .concept {background:#087873;color:#fff;border:1px solid #087571;box-shadow:var(--key-depth);padding:10px 18px}
+.home .start .concept:before{width:1.17em;height:1.17em}
+.home .start .concept:is(:hover,:focus-visible){background:var(--dark);color:white}
+.home .start .concept:active {background:var(--dark);box-shadow:var(--key-pressed)}
+.home .flow{padding-block:clamp(19px,1.8vw,29px) clamp(16px,1.7vw,29px)}
+.home section {row-gap:clamp(12px,1.4vw,22px)}
+.home .flow h2{position:relative;justify-content:center;gap:.5em;padding: .42em 0;line-height:1.4;background:var(--aqua);margin:0 2px;color:var(--dark)}
+.home .flow h2:before,.home .flow h2:after{display:none}
+.home .symbol{flex:none;width:1.26em;height:1.26em;stroke:currentColor;stroke-width:1.6}
+.home section:nth-child(2) h2{background:#d1f0ec}
+.home .part{padding:4px 0 10px}
+.home .part:is(:hover,:focus-visible){background:#effaf9;color:var(--dark)}
+.home .part:active{background:#e0f6f2;box-shadow:var(--pressed)}
+.home .axis{width:100%;display:grid;place-items:center;position:relative;margin:clamp(6px,.9vw,16px) 0 clamp(6px,.68vw,10px)}
+.home .num{margin:0;--s:clamp(30px,2.42vw,38px);font-size:clamp(14px,1.14vw,18px);background:#fff;border:1.6px solid var(--teal);color:var(--dark);transition:background-color .15s,color .15s}
+.home .part:is(:hover,:focus-visible,:active) .num{background:var(--teal);color:#fff}
+.home .hint{margin-top:.12em}
+.home .tools{background:#f1f9f8;border-color:#c9e4e1;border-radius:10px}
+.home .tools a{text-align:left;line-height:1.35;padding:clamp(14px,1.45vw,24px) clamp(13px,2.2vw,36px);gap:clamp(10px,1.2vw,20px);border-radius:9px}
+.home .tools a>svg{flex:none}
+.home .tools a>svg:first-child{width:1.85em;height:1.85em;stroke-width:1.75}
+.home small{display:block;background:none;padding:0;margin-top:.26em;color:var(--text);font-size:clamp(14px,1.13vw,17px);font-weight:400;line-height:1.45;letter-spacing:0}
+.home .tools a+a:before{top:20%;bottom:20%}
+.home footer{margin-top:6px}
+@media(min-width:941px){
+ .home section:first-child h2{margin-left:var(--inset);border-radius:7px 0 0 7px;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,0 100%)}
+ .home section:nth-child(2) h2{margin-left:-12px;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,0 100%,15px 50%)}
+ .home section:last-child h2{margin-left:-12px;margin-right:var(--inset);border-radius:0 7px 7px 0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,15px 50%)}
+}
+@media(max-width:1100px){
+ .home .tools a{padding-inline:14px;gap:10px}
+ .home .tools a>svg:first-child {width:1.6em;height:1.6em}
+}
+@media(max-width:940px){
+ .home .flow h2{border-radius:6px;margin-inline:var(--inset)}
+ .home .guide{margin-bottom:12px}
+ .home .guide span{font-size:15px}
+ .home .tools a{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:8px;padding:16px 10px}
+ .home .tools a .jump{display:none}
+ .home .tools a small{margin-top:6px}
+}
+@media(max-width:620px){
+ .home{padding-top:12px;grid-template-areas:"guide" "start" "path" "tools" "foot"}
+ .home .guide{padding:0 4px}
+ .home .guide h1{font-size:23px}
+ .home .guide span{font-size:14px;text-wrap:balance}
+ .home .start .concept{padding:8px 16px}
+ .home .flow{padding-block:18px}
+ .home .flow h2{justify-content:flex-start;padding:7px 10px;gap:8px;margin:0 0 4px}
+ .home section{row-gap:0}
+ .home section+section{margin-top:12px}
+ .home .part{grid-template-columns:30px 27% minmax(0,1fr) 12px;gap:0 clamp(6px,2.5vw,12px);padding:8px 6px;min-height:74px}
+ .home .axis{margin:0;grid-column:1;grid-row:1/3;align-self:stretch}
+ .home .num{--s:28px;border-width:1px;font-size:13px}
+ .home .part:not(:last-child) .axis:after{content:"";position:absolute;top:calc(50% + 16px);height:calc(100% - 16px);width:1px;background:#83c4bc;left:50%;z-index:1}
+ .home .part+.part:before{top:0;left:calc(27% + 50px)}
+ .home .hint{margin-top:0}
+ .home .tools{margin:0}
+ .home .tools a{display:flex;align-items:center;gap:14px;padding:13px 16px}
+ .home .tools a .jump{display:block}
+ .home .tools a small{margin-top:2px}
+ .home .tools a+a:before{inset:0 14px auto}
+}
+@media(max-width:620px) and (max-height:280px){
+ .home{padding-top:4px;grid-template-areas:"start" "path" "guide" "tools" "foot"}
+ .home .flow{padding-top:10px}
+}
+@media(min-width:621px) and (max-width:940px){
+ .home .tools a small{text-wrap:balance}
+ .home .flow{padding-block:16px}
+ .home section+section{margin-top:16px}
+ .home .part{padding-bottom:4px}
+ .home .axis{margin-bottom:4px}
+}

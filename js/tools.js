@@ -66,6 +66,8 @@ function select(e,mass='',restore=false) {
   document.querySelector('.panel').hidden=false;
   $('find').value=e.s;
   $('symbol').textContent=e.s;
+  // The enlarged key uses the same strings as the selected grid cell.
+  $('sample-cell').replaceChildren(...Array.from($('el-'+e.s).childNodes,node=>node.cloneNode(true)));
   $('name').textContent=named(e);
   $('weight').textContent=weightLabel(e);
   const old=$('periodic').querySelector('[aria-pressed=true]');
