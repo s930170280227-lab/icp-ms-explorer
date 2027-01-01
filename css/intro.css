@@ -31,7 +31,6 @@
 #spectrum [aria-pressed=true] rect {fill:#0a9b8615}
 #spectrum [data-peak]:is(:hover,:focus-visible) rect {stroke:currentColor;stroke-dasharray:5 4}
 .peak-info {padding-left:12px;margin-top:12px;border-left:3px solid #59b5aa}
-#overview .peak-hint {font-weight:600;color:var(--dark)}
 #overview .peak-info p {margin-top:3px}
 #ion {font-size:18px}
 @media(max-width:540px){
