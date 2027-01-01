@@ -4,11 +4,6 @@
   // 每列指定圖與說明。鍵為圖上標示（| 可合併同一組標示），值為對應原文。
   // 第二、三個選填值為圖形選擇器與實物照片標記 [x, y, 半徑]。
   const pairs = {
-    nebulizer: [
-      ['#photo', '.intro', {
-        '樣品入口':['樣品溶液',null,[66,113,18]], '氬氣入口':['高速氬氣',null,[295,215,18]]
-      }]
-    ],
     'spray-chamber': [
       [0, {'霧化器接頭':['霧化器接在霧化室側面',null,[200,130,18]],'通往炬管':['從上方進入炬管',null,[368,25,15]],'廢液出口':['廢液從底部排出',null,[358,217,14]]}],
       [3, {'內管':'內管出口','折返 180°|通往炬管':['隨氣流折返','path.jet'],'廢液':['經排液管排出','path.ray']}]
@@ -129,7 +124,6 @@
     }
   }
   const visible = el => !el.closest('[hidden]');
-  // 分頁沿用教材書籤，霧化器另存供氣和送液狀態。
   function remember() {
     const url = new URL(location.href);
     const params = url.searchParams;
@@ -137,10 +131,6 @@
     if (view !== undefined) {
       if (view === '0') params.delete('view');
       else params.set('view',view);
-    }
-    if (page === 'nebulizer') {
-      const settings = new URL(main.querySelector('.theory').href).searchParams;
-      for (const [key,value] of settings) params.set(key,value);
     }
     if (current?.pin) params.set('part',current.pin.order+1);
     else params.delete('part');
@@ -152,7 +142,7 @@
   function sync() {
     const next = diagramViews.find(({figure,note})=>visible(figure) && visible(note));
     // 未設定圖文連動的分頁也要保留返回位置。
-    const view = main.dataset.lessonView ?? main.querySelector('[data-view][aria-pressed=true]')?.dataset.view;
+    const view = main.dataset.lessonView;
     if (current === next && previousView === view) return;
     previousView = view;
     const initial = current === null;
@@ -198,9 +188,6 @@
     });
   }
   bindPinDismissal(() => current?.pin, clear);
-  if (page === 'nebulizer') {
-    main.querySelector('.switches').addEventListener('change',remember);
-  }
   const observer = new MutationObserver(sync);
   for (const subject of main.querySelectorAll('.viewer,.experiment')) {
     observer.observe(subject,{subtree:true,attributes:true,attributeFilter:['hidden']});

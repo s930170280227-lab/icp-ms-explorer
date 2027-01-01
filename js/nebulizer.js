@@ -11,8 +11,20 @@ const captions = {
 };
 function remember() {
   const view = document.querySelector('[data-view][aria-pressed="true"]').dataset.view;
-  theory.search = new URLSearchParams({view, water: +water.checked, gas: +gas.checked});
-  document.querySelector(".more-topic").search=theory.search;
+  const settings = new URLSearchParams({view, water: +water.checked, gas: +gas.checked});
+  theory.search = settings;
+  document.querySelector('.more-topic').search = settings;
+  // 保留分頁和開關狀態，清除舊書籤裡的圖文固定項目。
+  const url = new URL(location.href);
+  url.searchParams.delete('part');
+  for (const [key,value] of settings) {
+    if (url.searchParams.has(key) || value !== (key === 'view' ? 'photo' : '1')) {
+      url.searchParams.set(key,value);
+    }
+  }
+  if (url.href !== location.href) {
+    try { history.replaceState(history.state,'',url) } catch {}
+  }
 }
 function view(which) {
   document.querySelectorAll('[data-view]').forEach(button =>
