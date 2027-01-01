@@ -2,8 +2,7 @@
 (() => {
   const work = document.querySelector('.work');
   const parts = [...work.querySelectorAll('.pair')];
-  const status = work.querySelector('.gesture [role=status]');
-  const unpin = work.querySelector('.unpin');
+  const status = work.querySelector('[role=status]');
   const figures = [0,1,2].map(i => document.getElementById('fig'+i));
   const titles = [['採樣錐','截取錐'],['第一階段','第二階段'],['超音速噴流','噴流核心']];
   const pins = new Map();
@@ -17,7 +16,6 @@
       const pressed = String(visible && item.dataset.part === pinned);
       if (item.getAttribute('aria-pressed') !== pressed) item.setAttribute('aria-pressed', pressed);
     }
-    unpin.hidden = !pinned;
     const name = pinned ? '已固定 ' + titles[view][pinned === 'a' ? 0 : 1] : '';
     if (status.textContent !== name) status.textContent = name;
   }
@@ -73,11 +71,6 @@
       }
     });
   }
-  unpin.onclick = () => {
-    const selected = pins.get(view);
-    if (unpin.matches(':focus-visible')) figures[view].querySelector('[data-part="'+selected+'"]').focus({preventScroll:true});
-    clear();
-  };
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !document.querySelector('dialog[open]') && pins.has(view)) clear();
   });

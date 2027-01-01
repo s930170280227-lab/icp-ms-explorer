@@ -34,6 +34,8 @@ const siteMotion = (() => {
   function highlight(previous, current) {
     if (reduced.matches || !previous || previous === current || matchMedia('(forced-colors: active)').matches) return;
     const group = current.parentElement;
+    // Lesson tabs have dividers and icons. Keep their fill and label in sync.
+    if (group.matches('.tabs')) return;
     const from = previous.getBoundingClientRect();
     // Reverse from the visible position, even halfway through the previous move.
     const transform = getComputedStyle(previous, '::before').transform;
@@ -59,7 +61,7 @@ const siteMotion = (() => {
     group.style.setProperty('--start-right', (from.right - to.left) + 'px');
     group.style.setProperty('--end-right', to.width + 'px');
     for (const [item,rect] of row) {
-      if (group.matches('.tabs,.tool nav')) item.dataset.ink = item.textContent.trim();
+      if (group.matches('.tool nav')) item.dataset.ink = item.textContent.trim();
       item.style.setProperty('--label-x', (rect.left-to.left) + 'px');
       item.classList.add('sliding');
     }

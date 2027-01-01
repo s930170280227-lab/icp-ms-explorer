@@ -13,11 +13,9 @@
   color:white;background:transparent;text-decoration:none;box-shadow:none;transform:none;
 }
 .home #cover-toc {
-  --face:linear-gradient(170deg,#264e64,#16394e 65%,#112f43);
-  --base:#091e2c;--down:#102c3e;cursor:pointer;font-family:inherit;
+  --face:var(--paint);--base:var(--lip);--down:var(--pressed-face);cursor:pointer;font-family:inherit;
 }
-.home #cover-toc svg {color:#aff3e3}
-.home #cover-toc .key-face {border-color:#123147}
+.home #cover-toc .key-face {color:var(--letter);border-color:var(--edge-key)}
 .home .start .concept::before {display:none}
 .home .concept .key-face {
   display:inline-flex;align-items:center;justify-content:center;border-radius:inherit;

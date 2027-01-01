@@ -15,7 +15,7 @@
     ],
     'spray-chamber': [
       [0, {'霧化器接頭':['霧化器接在霧化室側面',null,[200,130,18]],'通往炬管':['小液滴從上方進入炬管',null,[368,25,15]],'廢液出口':['廢液從底部排出',null,[358,217,14]]}],
-      [1, {'通往炬管':['小液滴能隨氣流轉彎，經中央出口進入炬管','path.jet'],'氣溶膠':'噴嘴附近的液滴'}],
+      [1, {'通往炬管':['小液滴能隨氣流轉彎，經中央出口進入炬管','path.jet']}],
       [3, {'內管':'內管出口','折返 180°|通往炬管':['隨氣流折返','path.jet'],'廢液':['經排液管排出','path.ray']}]
     ],
     plasma: [
@@ -83,11 +83,6 @@
   const main = document.querySelector('main');
   const diagramViews = [];
   const compact = s => s.replace(/\s+/g,'');
-  const unpin = document.createElement('button');
-  unpin.className = 'release-part';
-  unpin.textContent = '取消固定';
-  unpin.hidden = true;
-  if (pairs[page]) main.querySelector('header .back').after(unpin);
 
   // 只圈出既有詞句，不拆散連結、表單、試算輸出或化學式。
   function markPhrase(note, phrase) {
@@ -173,7 +168,6 @@
   function draw() {
     const pinned = current?.pin;
     const shown = hover || focus || pinned;
-    unpin.hidden = !pinned;
     for (const [el,items] of targets) {
       const selected = items.includes(shown);
       const fixed = items.includes(pinned);
@@ -265,10 +259,6 @@
       if (!event.repeat) toggle(el);
     });
   }
-  unpin.onclick = () => {
-    if (unpin.matches(':focus-visible')) current?.pin?.word.focus({preventScroll:true});
-    clear();
-  };
   document.addEventListener('keydown',event=>{
     if (event.key==='Escape' && current?.pin && !document.querySelector('dialog[open]')) clear();
   });
