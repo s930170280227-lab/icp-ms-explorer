@@ -71,9 +71,7 @@
       }
     });
   }
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !document.querySelector('dialog[open]') && pins.has(view)) clear();
-  });
+  bindPinDismissal(() => pins.has(view), clear);
   const observer = new MutationObserver(sync);
   for (const fig of figures) observer.observe(fig,{attributes:true,attributeFilter:['hidden']});
   window.addEventListener('DOMContentLoaded',sync);

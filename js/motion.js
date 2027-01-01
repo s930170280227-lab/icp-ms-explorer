@@ -34,8 +34,6 @@ const siteMotion = (() => {
   function highlight(previous, current) {
     if (reduced.matches || !previous || previous === current || matchMedia('(forced-colors: active)').matches) return;
     const group = current.parentElement;
-    // Lesson tabs have dividers and icons. Keep their fill and label in sync.
-    if (group.matches('.tabs')) return;
     const from = previous.getBoundingClientRect();
     // Reverse from the visible position, even halfway through the previous move.
     const transform = getComputedStyle(previous, '::before').transform;
@@ -63,6 +61,15 @@ const siteMotion = (() => {
     for (const [item,rect] of row) {
       if (group.matches('.tool nav')) item.dataset.ink = item.textContent.trim();
       item.style.setProperty('--label-x', (rect.left-to.left) + 'px');
+      if (group.matches('.tabs')) {
+        // Clip a non-interactive copy of the full label (including icons) to the moving face.
+        // The button's ::after remains reserved for its divider.
+        const copy = document.createElement('span');
+        copy.className = 'slide-ink';
+        copy.setAttribute('aria-hidden','true');
+        for (const node of item.childNodes) copy.append(node.cloneNode(true));
+        item.append(copy);
+      }
       item.classList.add('sliding');
     }
     current.classList.add('glide');
@@ -79,6 +86,7 @@ const siteMotion = (() => {
     group.querySelector('.glide')?.classList.remove('glide');
     for (const item of group.querySelectorAll('.sliding')) {
       item.classList.remove('sliding');
+      item.querySelector(':scope > .slide-ink')?.remove();
       delete item.dataset.ink;
       item.style.removeProperty('--label-x');
     }
