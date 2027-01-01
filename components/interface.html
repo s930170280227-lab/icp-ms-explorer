@@ -9,7 +9,11 @@
   <link rel="stylesheet" href="../css/motion.css?v=studio1">
   <link rel="stylesheet" href="../css/explorer.css?v=flow1">
   <script defer src="../js/motion.js?v=glide2"></script>
-  <script defer src="../js/lesson.js?v=topics1"></script>
+  <script defer src="../js/lesson.js?v=topics2"></script>
+  <link rel="stylesheet" href="../css/chapters.css">
+  <script defer src="../js/chapters.js"></script>
+  <link rel="stylesheet" href="../css/interface.css">
+  <script defer src="../js/interface.js"></script>
 </head>
 <body>
 <main class="lesson module" id="interface">
@@ -41,40 +45,58 @@
               <path d="M45 122H456" stroke="#0b5d65" stroke-width="3" stroke-dasharray="5 4"/><path class="jet" d="M456 122H607l-13-7m13 7-13 7"/>
               <text x="65" y="53" class="blue">電漿</text><text x="113" y="25">採樣錐</text><path class="lead" d="M111 34L174 79"/><text x="421" y="26">截取錐</text><path class="lead" d="M418 34L398 74"/><text x="542" y="100" class="teal">離子束</text></g>
           </defs>
-          <g id="fig0" role="img" aria-label="採樣錐與截取錐">
-            <image href="../assets/sampler-ni.jpg" x="48" y="-12" width="290" height="290"/><image href="../assets/skimmer-ni.jpg" x="343" y="42" width="235" height="199"/><text x="194" y="28">採樣錐</text><text x="460" y="28">截取錐</text>
-          </g>
-          <g id="fig1" hidden role="img" aria-label="由左往右，採樣錐前為大氣壓，兩錐之間為 2.5 Torr，通過截取錐後為 10⁻⁵ Torr。">
-            <use href="#coneSection"/>
-            <text x="79" y="215">大氣壓</text>
-            <text x="311" y="215">2.5 Torr</text>
-            <text x="530" y="215">10⁻⁵ Torr</text>
-          </g>
-          <g id="fig2" hidden role="img" aria-label="氣體從採樣錐向外膨脹，噴流核心對準截取錐孔口，離子束沿中心線向右傳輸。">
-            <use href="#coneSection"/>
-            <text x="305" y="29" class="teal">超音速噴流</text>
-            <path class="lead" d="M303 38L264 91"/>
-            <path class="jet" d="M161 116L286 81l-12-3m12 3-8 9M161 128L286 163l-12 3m12-3-8-9"/>
-            <circle cx="251" cy="122" r="5" fill="#0b5d65"/>
-            <path class="lead" d="M251 128V185L286 202"/>
-            <text x="306" y="226">噴流核心</text>
-          </g>
+          <g id="fig0" role="group" aria-label="採樣錐與截取錐">
+  <g class="pair photo" data-part="a" role="button" tabindex="0" aria-label="採樣錐" aria-pressed="false"><rect class="hit" x="6" y="3" width="308" height="238" rx="13"/>
+  <image href="../assets/sampler-ni.jpg" x="32.5" y="12" width="255" height="255"/>
+  <rect class="tag" x="105" y="14" width="110" height="35" rx="17.5"/>
+  <text x="160" y="39">採樣錐</text><circle class="mark mark-halo" cx="161" cy="108.5" r="12"/><circle class="mark" cx="161" cy="108.5" r="12"/></g>
+  <g class="pair photo" data-part="b" role="button" tabindex="0" aria-label="截取錐" aria-pressed="false"><rect class="hit" x="326" y="3" width="308" height="238" rx="13"/>
+  <image href="../assets/skimmer-ni.jpg" x="369" y="45" width="222" height="188"/>
+  <rect class="tag" x="425" y="14" width="110" height="35" rx="17.5"/>
+  <text x="480" y="39">截取錐</text><circle class="mark mark-halo" cx="480" cy="92" r="12"/><circle class="mark" cx="480" cy="92" r="12"/></g>
+</g>
+<g id="fig1" hidden role="group" aria-label="離子通過兩個錐孔時的壓力變化">
+  <use href="#coneSection"/>
+  <text x="79" y="215">大氣壓</text>
+  <g class="pair " data-part="a" role="button" tabindex="0" aria-label="第一階段，採樣錐孔至兩錐之間" aria-pressed="false"><path class="shade" d="M148 115 220 14A17 108 0 0 1 220 230L148 129Z"/><path class="trace" d="M65 122H262"/><text x="311" y="215" class="reading">2.5 Torr</text><circle class="mark mark-halo" cx="148" cy="122" r="12"/><circle class="mark" cx="148" cy="122" r="12"/><path class="hit" d="M5 4H265V184H377V239H5Z"/></g>
+  <g class="pair " data-part="b" role="button" tabindex="0" aria-label="第二階段，截取錐孔至真空區" aria-pressed="false"><path class="shade" d="M277 118 456 53A14 69 0 0 1 456 191L277 126Z"/><path class="trace" d="M277 122H602"/><text x="530" y="215" class="reading">10⁻⁵ Torr</text><circle class="mark mark-halo" cx="277" cy="122" r="12"/><circle class="mark" cx="277" cy="122" r="12"/><path class="hit" d="M267 4H635V239H379V184H267Z"/></g>
+</g>
+<g id="fig2" hidden role="group" aria-label="氣體穿過採樣孔後膨脹，噴流核心對準截取錐孔口">
+  <use href="#coneSection"/>
+  <g class="pair " data-part="a" role="button" tabindex="0" aria-label="超音速噴流" aria-pressed="false"><text x="305" y="29" class="reading">超音速噴流</text><path class="lead" d="M303 38L264 91"/>
+  <path class="jet" d="M161 116L286 81l-12-3m12 3-8 9M161 128L286 163l-12 3m12-3-8-9"/>
+  <path class="trace" d="M161 116L286 81M161 128L286 163"/><circle class="mark mark-halo" cx="148" cy="122" r="12"/><circle class="mark" cx="148" cy="122" r="12"/><path class="hit" d="M5 4H370V52L289 100H225V145H290V175H5Z"/></g>
+  <g class="pair " data-part="b" role="button" tabindex="0" aria-label="噴流核心與截取錐孔口" aria-pressed="false"><circle cx="251" cy="122" r="5" fill="#0b5d65"/><path class="lead" d="M251 128V185L286 202"/><text x="306" y="226" class="reading">噴流核心</text>
+  <path class="trace" d="M251 122H586"/><circle class="mark mark-halo" cx="265" cy="122" r="21"/><circle class="mark" cx="265" cy="122" r="21"/><path class="hit" d="M372 4H635V240H185V177H292V143H227V102H291L372 54Z"/></g>
+</g>
         </svg>
       </div>
+      <div class="figure-foot">
       <p class="caption" id="cap0">適用於 iCAP RQ 的鎳製介面錐</p>
       <p class="caption" id="cap1" hidden>孔徑與間距未按比例繪製。</p>
+<div class="gesture">
+  <span class="sr" role="status"></span><button class="unpin" hidden type="button">取消固定</button>
+</div>
+      </div>
     </div>
     <div class="discussion">
       <div aria-live="polite" aria-atomic="true">
-        <div id="note0"><h2>採樣錐與截取錐</h2><p>採樣錐（sampler cone）靠近電漿。<br>截取錐（skimmer cone）位於採樣錐後方，兩者的錐孔在同一軸線上。</p><p>介面錐通常以鎳（Ni）製成。分析高碳樣品時，可選用錐尖為鉑（Pt）的介面錐。</p><div class="model-example"><h3>以 iCAP RQ 為例</h3><dl><dt>採樣錐孔徑</dt><dd>1.1&nbsp;mm</dd><dt>截取錐孔徑</dt><dd>0.5&nbsp;mm</dd></dl></div></div>
-        <div id="note2" hidden><h2>超音速噴流如何形成？</h2>
-          <p>氬氣從接近大氣壓的電漿穿過採樣孔，進入低壓區後迅速膨脹，形成超音速噴流（supersonic gas jet）。</p>
-          <p>噴流中心較少受到擾動。截取錐對準這個區域，讓氣體和離子進入下一級真空區。真空幫浦則抽走其餘氣體。</p>
-        </div>
-        <div id="note1" hidden><h2>壓力在哪裡下降？</h2>
-          <p><b>第一階段</b>，氣體從接近大氣壓的電漿穿過採樣錐孔，進入兩錐間的低壓區（圖中為 2.5&nbsp;Torr）。</p>
-          <p><b>第二階段</b>，噴流中心的離子穿過截取錐孔，進入壓力更低的真空區（圖中為 10⁻⁵&nbsp;Torr）。兩區各由真空幫浦抽氣。</p>
-        </div>
+        <div id="note0"><h2>採樣錐與截取錐</h2>
+<button class="pair words" type="button" data-part="a" aria-pressed="false"><span><b>採樣錐</b>（sampler cone）靠近電漿。</span></button>
+<button class="pair words" type="button" data-part="b" aria-pressed="false"><span><b>截取錐</b>（skimmer cone）位於採樣錐後方，兩者的錐孔在同一軸線上。</span></button>
+<p>介面錐通常以鎳（Ni）製成。分析高碳樣品時，可選用錐尖為鉑（Pt）的介面錐。</p>
+<div class="model-example"><h3>以 iCAP RQ 為例</h3>
+<button class="pair measure" type="button" data-part="a" aria-pressed="false"><span>採樣錐孔徑</span><b>1.1&nbsp;mm</b></button>
+<button class="pair measure" type="button" data-part="b" aria-pressed="false"><span>截取錐孔徑</span><b>0.5&nbsp;mm</b></button>
+</div></div>
+<div id="note1" hidden><h2>壓力在哪裡下降？</h2>
+<button class="pair words" type="button" data-part="a" aria-pressed="false"><span><b>第一階段</b>，氣體從接近大氣壓的電漿穿過採樣錐孔，進入兩錐間的低壓區（圖中為 2.5&nbsp;Torr）。</span></button>
+<button class="pair words" type="button" data-part="b" aria-pressed="false"><span><b>第二階段</b>，噴流中心的離子穿過截取錐孔，進入壓力更低的真空區（圖中為 10⁻⁵&nbsp;Torr）。兩區各由真空幫浦抽氣。</span></button>
+</div>
+<div id="note2" hidden><h2>超音速噴流如何形成？</h2>
+<button class="pair words" type="button" data-part="a" aria-pressed="false"><span>氬氣從接近大氣壓的電漿穿過採樣孔，進入低壓區後迅速膨脹，形成<b>超音速噴流</b>（supersonic gas jet）。</span></button>
+<button class="pair words" type="button" data-part="b" aria-pressed="false"><span><b>噴流中心</b>較少受到擾動。截取錐對準這個區域，讓氣體和離子進入下一級真空區。真空幫浦則抽走其餘氣體。</span></button>
+</div>
       </div>
     </div>
   </div>

@@ -102,6 +102,7 @@ for (const [index, option] of options.entries()) {
   topics.get(title).row.append(option);
 }
 function choose(index) {
+  document.querySelector("main").dataset.lessonView = viewNumber(index);
   const active = options[index].dataset.topic;
   for (const [title, topic] of topics) {
     topic.button.setAttribute('aria-pressed', String(title === active));

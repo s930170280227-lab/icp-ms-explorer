@@ -1,0 +1,171 @@
+/* 教學頁目錄與章節捷徑 */
+#toc-open, #toc button, #toc a {
+  display:flex; align-items:center; font:inherit; color:inherit; text-decoration:none;
+  border:0; cursor:pointer; background:transparent; padding:0; border-radius:9px;
+  transition:background-color .15s,color .15s,box-shadow .15s;
+}
+#toc-open svg,#toc svg {width:19px;height:19px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+#toc-open:active, #toc button:active, #toc a:active {box-shadow:var(--pressed)}
+html:has(#toc[open]) {overflow:hidden}
+#toc {
+  --pad:13px; --row:36px;
+  position:fixed;inset:12px 12px auto auto; margin:0; padding:0; border:0;
+  width:min(312px,calc(100vw - 24px));max-width:none;height:auto;max-height:calc(100dvh - 24px);
+  color:var(--ink);background:white; font:inherit;overflow:hidden;
+  box-shadow:0 18px 60px #0a303b2b,0 3px 10px #1434390d; border-radius:20px;
+}
+#toc {flex-direction:column}
+#toc[open] {display:flex}
+#toc::backdrop {background:#102c4036}
+#toc .mast {background:linear-gradient(104deg,#edfaf8,#f8fdfc);display:flex;align-items:center;gap:15px;
+  flex:none;padding:6px var(--pad) 6px 20px;border-bottom:1px solid #dbefec}
+#toc h2 {margin:0;font-size:21px;letter-spacing:.06em;line-height:1.4;color:#103943;white-space:nowrap}
+#toc h2::before,#toc h2::after {display:none}
+#toc .spectrum {flex:1;height:36px;width:0;stroke:none}
+#toc .close {justify-content:center;width:40px;height:40px;color:#335e65}
+#toc .close:hover {background:#d9f1ee}
+#toc .chapters {flex:0 1 auto;padding:0 var(--pad) 8px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b5d8d4 transparent}
+#toc h3 {margin:9px 7px 3px;display:flex;align-items:center;gap:9px;font-size:14px;color:var(--dark);letter-spacing:.05em}
+#toc h3::after {content:"";height:1px;background:#e0ecec;flex:1;margin-left:4px}
+#toc .entry {display:flex;align-items:stretch;border-radius:10px;min-height:var(--row);transition:background-color .16s}
+#toc .entry:hover {background:#f1f8f8}
+#toc .entry .chapter {flex:1;gap:13px;padding:0 12px;font-weight:600}
+#toc .entry .toggle {width:44px;justify-content:center;color:#54777d}
+#toc .toggle svg {transition:transform .2s ease}
+#toc .toggle[aria-expanded=true] svg {transform:rotate(180deg)}
+#toc .toggle:hover {background:#0b777510}
+#toc .current {background:var(--dark);color:white}
+#toc .current:hover {background:#075e59}
+#toc .current .number {color:#b6efe6}
+#toc .current .toggle {color:white}
+#toc .current .toggle:hover {background:#ffffff24}
+#toc .current .chapter::after {content:"";margin-left:auto;background:#9cf5df;width:6px;height:6px;border-radius:50%}
+#toc .sub {margin:0 0 0 20px;border-left:1px solid #b9dcd7;padding-left:8px}
+#toc .sub a {min-height:30px;padding:3px 12px;font-size:14px;color:#385668;gap:8px}
+#toc .sub a:hover,#toc .toc-tools a:hover {color:var(--dark);background:#e6f6f3}
+#toc .toc-tools {display:flex;justify-content:space-between;gap:2px;padding:5px 6px;flex:none;border-top:1px solid #dcecea;background:#f7fbfb}
+#toc .toc-tools a {flex:1;justify-content:center;flex-direction:column;gap:3px;font-size:13px;font-weight:600;padding:3px 0;color:#27525d}
+#toc .toc-tools svg {color:var(--dark);width:21px;height:21px}
+#toc .current :focus-visible {outline-color:#89eadd;outline-offset:-3px}
+@media(max-width:540px) {
+  #toc-open {min-height:42px}
+  #toc {--row:42px;inset:8px 8px auto auto;max-height:calc(100dvh - 16px)}
+  #toc .sub a {min-height:36px}
+  #toc .toc-tools {padding-bottom:max(6px,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #toc,#toc::backdrop {transition:opacity .19s,display .21s allow-discrete,overlay .21s allow-discrete;opacity:0}
+  #toc {translate:32px 0;transition-property:opacity,display,overlay,translate;transition-duration:.19s,.21s,.21s,.21s;transition-timing-function:cubic-bezier(.22,.7,.28,1)}
+  #toc[open],#toc[open]::backdrop {opacity:1;translate:0}
+  @starting-style {
+    #toc[open],#toc[open]::backdrop {opacity:0}
+    #toc[open] {translate:32px 0}
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #toc-open,#toc button,#toc a,#toc .entry,#toc .toggle svg {transition:none}
+}
+
+/* 章節捷徑和展開目錄共用編號與色彩。 */
+:root {--night:#112f43;--mint:#aff3e3;--line:#476479}
+#dock,#toc {color:#ecf5fa;background:var(--night)}
+#dock {display:flex;align-items:center;flex-direction:column;border-radius:19px;padding:7px;box-shadow:0 8px 24px #123d4b20}
+#dock #toc-open {cursor:pointer;border-radius:10px;color:var(--mint);background:transparent;border:0;box-shadow:none;flex-direction:column;justify-content:center;gap:3px;font-size:13px;font-weight:600;line-height:1.3;padding:0;width:48px;height:54px}
+#dock #toc-open:hover,#dock a:hover,#dock a:focus-visible {background:#24465b}
+#dock #toc-open:active,#dock a:active {background:#092536}
+#dock #toc-open svg {width:21px;height:21px}
+#dock nav {display:flex;flex-direction:column;border-top:1px solid #345368;padding-top:6px;margin-top:6px}
+#dock a {position:relative;display:grid;place-items:center;width:48px;min-height:46px;border-radius:12px;color:#dcecf2;transition:background .15s}
+#dock i,#toc .entry .number {display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid #537083;font:600 13px "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:#d6e8ee;letter-spacing:.02em}
+#dock [aria-current] i {background:var(--mint);color:#0b3c43;border-color:var(--mint);box-shadow:0 0 0 4px #a0f4df1c}
+#dock a:not(:last-child)::after {content:"";width:1px;height:9px;position:absolute;bottom:-5px;background:#587587}
+#dock a:nth-child(2),#dock a:nth-child(5) {margin-bottom:11px}
+#dock a:is(:nth-child(2),:nth-child(5))::after {display:none}
+#dock a span {position:absolute;right:calc(100% + 14px);font-size:14px;font-weight:600;white-space:nowrap;background:var(--night);color:white;box-shadow:0 4px 12px #112f4322;border-radius:9px;padding:7px 13px;opacity:0;visibility:hidden;transform:translateX(5px);pointer-events:none;transition:opacity .16s,transform .16s}
+#dock a:focus-visible span {visibility:visible;opacity:1;transform:none}
+@media(hover:hover) {
+  #dock a:hover span {visibility:visible;opacity:1;transform:none}
+  #dock a:hover i,#dock a:focus-visible i {border-color:var(--mint);color:var(--mint)}
+  #dock [aria-current]:hover i,#dock [aria-current]:focus-visible i {color:#0b3c43}
+  #dock a span::after {content:"";position:absolute;inset:0 -16px 0 100%}
+  #dock a:hover span {pointer-events:auto}
+}
+#dock :focus-visible,#toc :focus-visible {outline-color:var(--mint);outline-offset:-2px}
+#toc .mast,#toc .toc-tools {background:#0e293d;border-color:#2c495c}
+#toc h2,#toc .close {color:#f8fcff}
+#toc .close:hover,#toc .entry:hover,#toc .toc-tools a:hover,#toc .sub a:hover {background:#24465b;color:white}
+#toc .toc-tools a,#toc .sub a {color:#d1e3eb}
+#toc h3,#toc .toc-tools svg {color:#97e5d7}
+#toc h3::after {background:#345367}
+#toc .chapters {scrollbar-color:#476c80 transparent}
+#toc .entry .chapter {padding-left:7px;gap:12px}
+#toc .entry .number {width:26px;height:26px;font-size:12px}
+#toc .entry .toggle {color:#a8c4d1}
+#toc .entry .toggle:hover {background:#ffffff17}
+#toc .current,#toc .current:hover {color:#0a3841;background:var(--mint)}
+#toc .current .number {background:var(--dark);border-color:var(--dark);color:white}
+#toc .current .toggle {color:#125653}
+#toc .current .toggle:hover {background:#0b69631a}
+#toc .current .chapter::after {background:var(--dark)}
+#toc .current :focus-visible {outline-color:var(--dark)}
+#toc .sub {border-left-color:#466a7b}
+#toc .sub a {padding-left:20px}
+#toc::backdrop {background:#0f2c4029}
+@media(min-width:1190px) and (min-height:480px) {
+  body {display:grid;grid-template-columns:minmax(0,1100px) 62px;gap:clamp(14px,calc(100vw - 1186px),26px);width:min(96%,1188px);margin-inline:auto;justify-content:center;align-items:start}
+  main.lesson {width:100%;margin:0}
+  #dock {position:sticky;top:12px;margin-top:12px;grid-area:1/2;z-index:1}
+  #toc {right:max(2vw,calc((100vw - 1188px)/2))}
+}
+body:has(#toc[open]) #dock {opacity:0}
+@media(prefers-reduced-motion:reduce){#dock a,#dock a span {transition:none}}
+
+#toc h3 path {fill:none}
+#toc .mast {touch-action:pan-y pinch-zoom;user-select:none}
+#toc .chapters {overflow-anchor:none}
+#toc .sub {margin-block:0;padding-block:0;display:grid;grid-template-rows:1fr}
+#toc .sub[inert] {grid-template-rows:0fr;opacity:0}
+#toc .sub-list {min-height:0;overflow:hidden}
+#toc .sub-list a:first-child {margin-top:3px}
+#toc .sub-list a:last-child {margin-bottom:4px}
+#toc .sub-list a:focus-visible {outline-offset:-2px}
+#toc .entry:not(.current):has(.toggle[aria-expanded=true]) {background:#1e4257}
+#toc .entry .toggle[aria-expanded=true] {color:#97e5d7}
+#toc .current .toggle[aria-expanded=true] {color:#125653}
+#toc .entry:not(.current):has(.chapter:hover,.chapter:focus-visible) .number {color:var(--mint);border-color:var(--mint)}
+#toc .entry:not(.current) a:active,#toc .sub a:active,#toc .toc-tools a:active {background:#092536;color:white}
+@media(prefers-reduced-motion:no-preference) {
+  #dock {transition:opacity .15s ease-out}
+  #dock i,#toc .number {transition:color .15s,border-color .15s,transform .15s}
+  #dock a:active i,#toc .chapter:active .number {transform:scale(.91)}
+  #toc .sub {transition:grid-template-rows .2s cubic-bezier(.22,.7,.28,1),opacity .15s}
+  #toc .toggle svg {transition:transform .2s cubic-bezier(.22,.7,.28,1)}
+}
+@media(min-width:1190px) and (min-height:480px) and (prefers-reduced-motion:no-preference) {
+  #toc {translate:0;clip-path:inset(0 0 calc(100% - 425px) calc(100% - 62px) round 19px);
+    transition:clip-path .25s cubic-bezier(.22,.7,.28,1),opacity .18s,display .25s allow-discrete,overlay .25s allow-discrete}
+  #toc[open] {clip-path:inset(0 0 0 0 round 19px);translate:0}
+  @starting-style {#toc[open] {translate:0;clip-path:inset(0 0 calc(100% - 425px) calc(100% - 62px) round 19px)}}
+}
+
+
+
+@media(max-width:1189px),(max-height:479px){
+  #dock {position:absolute;top:4px;right:max(3%,calc((100% - 1100px)/2));margin:0;width:auto;padding:0;border-radius:9px;box-shadow:none;z-index:2}
+  #dock nav {display:none}
+  #dock #toc-open {height:37px;min-height:37px;width:78px}
+  main.lesson header {padding-right:88px}
+  #dock #toc-open svg {width:17px;height:17px}
+}
+@media(max-width:475px){
+  main.lesson header span {display:none}
+  main.lesson header {padding-right:70px;gap:4px}
+  #dock #toc-open {width:63px;gap:4px}
+  main.lesson header > a:last-child {flex:none}
+}
+
+#toc .sub a[aria-current],#toc .extra a[aria-current] {background:var(--mint);color:#0a3841}
+#toc .extra {display:flex;gap:6px;border-top:1px solid #345367;margin-top:6px;padding-top:5px}
+#toc .extra a {justify-content:center;flex:1;font-size:13px;min-height:36px;color:#d1e3eb}
+#toc .extra a:hover {background:#24465b;color:white}
+#dock [aria-current] i {background:var(--mint);color:#0b3c43}

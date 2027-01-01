@@ -1,0 +1,45 @@
+/* Pair existing labels and their explanations without resizing the diagram. */
+.lesson .part-target {
+  --link-color:#076862;--link-light:#caf3e9;
+  cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+.lesson .part-target[data-tone="blue"] {--link-color:#1d5697;--link-light:#d8ebff}
+.lesson .part-word {
+  border-radius:3px;text-decoration:underline dotted #70a8a4;text-underline-offset:.22em;
+  text-decoration-thickness:1px;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+.lesson .part-word.part-idle {cursor:inherit;text-decoration:none;pointer-events:none}
+.lesson .part-lit:not(svg *) {
+  color:var(--link-color);background:var(--link-light);text-decoration-color:transparent;
+  box-shadow:0 0 0 2px var(--link-light);
+}
+.lesson .part-word[aria-pressed=true] {text-decoration:underline solid var(--link-color)}
+.lesson svg text.part-target {pointer-events:bounding-box}
+.lesson svg text.part-lit {
+  fill:var(--link-color);stroke:var(--link-light);stroke-linejoin:round;
+  stroke-width:8px;paint-order:stroke fill;
+}
+.lesson svg .part-hit {fill:transparent;stroke:none;pointer-events:all}
+.lesson svg .part-spot {fill:transparent;stroke:transparent;stroke-width:3px;pointer-events:none}
+.lesson svg .part-spot.part-lit {
+  stroke:var(--link-color);filter:drop-shadow(0 0 2px white) drop-shadow(0 0 2px white)
+}
+.lesson svg .part-lit:not(text,.part-spot,.part-hit) {filter:drop-shadow(0 0 3px var(--link-color))}
+.lesson .part-target:focus-visible {outline:2px solid var(--link-color);outline-offset:2px}
+.lesson .release-part {
+  font:inherit;color:var(--dark);background:var(--ice);border:1px solid #aadad4;
+  padding:4px 9px;cursor:pointer;border-radius:7px;white-space:nowrap;line-height:1.4;
+  margin:0 auto 0 12px
+}
+.lesson .release-part:hover {background:#c9ede6}
+.lesson .release-part:active {box-shadow:var(--pressed)}
+@media(max-width:700px) {
+ .lesson header:has(.release-part:not([hidden])) span {display:none}
+ .lesson .release-part {font-size:13px;padding-inline:6px;margin-left:3px}
+ .lesson header:has(.release-part:not([hidden])) {flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .lesson .part-target {transition:background-color .15s,color .15s,box-shadow .15s,fill .15s,stroke .15s,filter .15s}
+}
+
+.lesson svg .part-target:focus:not(:focus-visible) {outline:none}
