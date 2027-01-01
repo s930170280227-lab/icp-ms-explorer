@@ -32,9 +32,6 @@
 #interface .figure .photo .tag {fill:var(--pale)}
 #interface .figure .photo.lit .tag {fill:var(--accent)}
 #interface .figure .photo.lit text {fill:white}
-#interface .figure .mark {fill:none;stroke:var(--accent);stroke-width:2.5;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.75)}
-#interface .figure .mark-halo {stroke:white;stroke-width:6}
-#interface .figure .lit .mark {opacity:1;transform:none}
 #interface .figure .shade {fill:var(--pale);stroke:var(--accent);stroke-width:2;opacity:0}
 #interface .figure .lit .shade {opacity:.68}
 #interface .figure .trace {fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-dasharray:6 10;opacity:0}
@@ -43,7 +40,7 @@
 #interface .figure .lit .reading {text-decoration:underline;text-underline-offset:4px}
 #interface .figure-foot:not(:has(.caption:not([hidden]))) {display:none}
 @media(prefers-reduced-motion:no-preference) {
- #interface .pair,#interface .pair :is(.hit,.tag,text,.mark,.shade,.trace),#interface .words::before {transition:background-color .16s,fill .16s,color .16s,stroke .16s,border-color .16s,opacity .16s,transform .2s}
+ #interface .pair,#interface .pair :is(.hit,.tag,text,.shade,.trace),#interface .words::before {transition:background-color .16s,fill .16s,color .16s,stroke .16s,border-color .16s,opacity .16s,transform .2s}
  #interface .pair.lit .trace {animation:flow .85s linear 2}
  @keyframes flow {to{stroke-dashoffset:-32}}
 }

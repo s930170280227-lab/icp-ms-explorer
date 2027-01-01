@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>感應耦合電漿 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css?v=studio1">
-  <link rel="stylesheet" href="../css/lesson.css?v=studio1">
+  <link rel="stylesheet" href="../css/lesson.css?v=labels2">
   <link rel="stylesheet" href="../css/motion.css?v=slide1">
   <link rel="stylesheet" href="../css/explorer.css?v=home4">
   <script defer src="../js/motion.js?v=slide1"></script>
@@ -14,7 +14,7 @@
   <script defer src="../js/chapters.js?v=home4"></script>
   <link rel="stylesheet" href="../css/diagram.css?v=mint1">
   <script defer src="../js/pin.js?v=slide1"></script>
-  <script defer src="../js/diagram.js?v=slide1"></script>
+  <script defer src="../js/diagram.js?v=labels2"></script>
 </head>
 <body>
 <main class="lesson module" id="plasma">
@@ -41,7 +41,7 @@
 <path d="M100 96V40H557V47H107V96ZM100 120V175H116V168H107V120ZM154 175H224V204H232V168H154ZM260 204V175H557V168H252V204Z"/>
 <path d="M115 96V77H295Q320 77 341 62H514V69H344Q323 84 295 84H122V96ZM115 120V204H123V120ZM153 204V139H295Q320 139 341 154H514V147H344Q323 132 295 132H145V204Z"/>
 <path d="M54 96H498V102H54ZM54 114H498V120H54Z"/>
-</g><path d="M20 108H482l-9-4m9 4-9 4" class="ray"/><path class="argon" d="M134 197V126H295Q327 126 348 134H477M242 197V154H295Q320 154 342 161H526"/><path class="argon-head" d="M491 134l-16-6v12ZM541 161l-16-5v10Z"/><path d="M174 29V43M344 29V65M498 99H528L549 85H560" class="lead"/><text x="174" y="23" >外管</text><text x="344" y="23" >中管</text><text x="588" y="89" >內管</text><text x="49" y="84" class="blue">氣溶膠</text><text x="134" y="229" class="argon-head">輔助氬氣</text><text x="242" y="229" class="argon-head">冷卻氬氣</text><text x="469" y="216" class="small">三層同心石英管</text></svg></div>
+</g><path d="M20 108H482l-9-4m9 4-9 4" class="ray"/><g class="aux-gas"><path class="argon" d="M134 197V126H295Q327 126 348 134H477"/><path class="argon-head" d="M491 134l-16-6v12Z"/></g><g class="cool-gas"><path class="argon" d="M242 197V154H295Q320 154 342 161H526"/><path class="argon-head" d="M541 161l-16-5v10Z"/></g><path d="M174 29V43M344 29V65M498 99H528L549 85H560" class="lead"/><text x="174" y="23" >外管</text><text x="344" y="23" >中管</text><text x="588" y="89" >內管</text><text x="49" y="84" class="blue">氣溶膠</text><text x="134" y="229" class="argon-head aux-gas">輔助氬氣</text><text x="242" y="229" class="argon-head cool-gas">冷卻氬氣</text><text x="469" y="216" class="small">三層同心石英管</text></svg></div>
       <div class="frame" id="fig2" hidden><svg class="figure" viewBox="0 0 640 238" role="img" aria-label="環狀高能量區圍繞中央通道，樣品沿中央通道通過電漿。"><path class="pale" d="M111 98Q84 -19 558 102H111ZM111 135Q84 252 558 131H111Z"/><ellipse class="teal" cx="221" cy="74" rx="87" ry="17"/><ellipse class="teal" cx="221" cy="161" rx="87" ry="17"/><path class="ray" d="M44 117H599l-14-7m14 7-14 7"/><path class="lead" d="M391 29H315L245 73M405 190V117"/><text x="444" y="35">高能量區</text><text x="405" y="216">中央通道</text><text class="blue" x="59" y="102">氣溶膠</text></svg></div>
       <div class="frame" id="fig3" hidden><svg class="figure" role="img" aria-label="去溶劑化、汽化、原子化、游離" viewBox="0 0 640 238"><text x="66" y="193" >液滴</text><circle cx="66" cy="116" r="29" class="blue"/><circle cx="60" cy="107" r="6" class="white"/><text x="129" y="33" class="gold">去溶劑化</text><path d="M101 116h53l-9-6m9 6-9 6" class="jet"/><text x="192" y="193" >乾燥微粒</text><circle cx="184" cy="110" r="10" class="teal"/><circle cx="200" cy="112" r="10" class="teal"/><circle cx="192" cy="122" r="10" class="teal"/><text x="255" y="33" class="gold">汽化</text><path d="M227 116h53l-9-6m9 6-9 6" class="jet"/><text x="318" y="193" >氣態分子</text><circle cx="308" cy="100" r="10" class="blue"/><circle cx="322" cy="100" r="9" class="teal"/><circle cx="329" cy="133.6" r="10" class="blue"/><circle cx="343" cy="133.6" r="9" class="teal"/><text x="381" y="33" class="gold">原子化</text><path d="M353 116h53l-9-6m9 6-9 6" class="jet"/><text x="444" y="193" >原子</text><circle cx="444" cy="116" r="21" class="teal"/><text x="444" y="123" class="white">M</text><text x="507" y="33" class="gold">游離</text><path d="M479 116h53l-9-6m9 6-9 6" class="jet"/><text x="570" y="193" >離子</text><circle cx="570" cy="116" r="21" class="teal"/><text x="570" y="123" class="white">M⁺</text><circle cx="599" cy="90" r="5" class="blue"/><text x="610" y="79" >e⁻</text><text x="129" y="59" class="eng">Desolvation</text><text x="255" y="59" class="eng">Vaporization</text><text x="381" y="59" class="eng">Atomization</text><text x="507" y="59" class="eng">Ionization</text><text x="66" y="221" class="eng">Droplet</text><text x="192" y="221" class="eng">Dry particle</text><text x="318" y="221" class="eng">Molecules</text><text x="444" y="221" class="eng">Atom</text><text x="570" y="221" class="eng">Ion</text></svg></div>
       <div class="frame" id="fig4" hidden>
@@ -69,7 +69,7 @@
     <div class="discussion">
       <div aria-live="polite" aria-atomic="true">
         <div id="note0"><h2>炬管與感應線圈</h2><p>石英炬管（quartz torch）分別引入氬氣和樣品氣溶膠。銅製感應線圈（load coil）通常在炬管出口附近繞兩至三圈。</p><p>射頻產生器（radio frequency generator）供應線圈所需的交流電，常用頻率約為 27 或 40&nbsp;MHz。</p><div class="model-example"><h3>以 iCAP RQ 為例</h3><dl><dt>射頻產生器頻率</dt><dd>約 27&nbsp;MHz</dd></dl></div></div>
-        <div id="note1" hidden><h2>石英炬管 <span lang="en">Quartz torch</span></h2><p>內管將含有樣品的氣溶膠送入電漿。</p><p>內管與中管之間的輔助氬氣使電漿遠離內管尖端。</p><p>中管與外管之間的氬氣沿切線方向流入，保護石英管壁，並有助於形成環狀電漿。</p><div class="model-example"><h3>以 iCAP RQ 為例</h3><dl><dt>石英樣品注入管內徑（標準配備）</dt><dd>2.5&nbsp;mm</dd></dl></div></div>
+        <div id="note1" hidden><h2>石英炬管 <span lang="en">Quartz torch</span></h2><p>內管將含有樣品的氣溶膠送入電漿。</p><p>內管與中管之間的<span class="aux-gas">輔助氬氣</span>使電漿遠離內管尖端。</p><p>中管與外管之間的<span class="cool-gas">冷卻氬氣</span>沿切線方向流入，保護石英管壁，並有助於形成環狀電漿。</p><div class="model-example"><h3>以 iCAP RQ 為例</h3><dl><dt>石英樣品注入管內徑（標準配備）</dt><dd>2.5&nbsp;mm</dd></dl></div></div>
         <div id="note2" hidden><h2>環狀電漿與中央通道</h2><p>受集膚效應（skin effect）影響，感應電流集中在電漿外圍，在線圈附近形成環狀高能量區。</p><p>載送氣體將液滴沿炬管軸線送入電漿的中央通道（central channel）。樣品通過電漿時受熱，形成氣態原子與離子。</p></div>
         <div id="note3" hidden><h2>從液滴到正離子</h2><p>液滴中的溶劑先蒸發，留下的乾燥微粒再汽化。氣態分子解離成原子。</p><p>原子與高能電子碰撞時，若吸收足夠的能量，就會失去一個電子，成為一價正離子。</p></div>
         <div id="note4" hidden>

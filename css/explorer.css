@@ -70,7 +70,14 @@ main header .back:hover{background:var(--ice)}
 .tool header nav a[aria-current=page]{color:#fff}
 .tool .head{justify-content:flex-start;gap:clamp(12px,1.6vw,23px)}
 .tool .head form{margin-left:auto;gap:6px}
-.tool .head input{border:1px solid #86bbb6}
+.tool .head input{border:1px solid #86bbb6;width:15em}
+@media(max-width:360px){
+ .tool .head input{padding-inline:8px}
+ .tool .head form button{padding-inline:10px}
+}
+@media(max-width:320px){
+ .tool .head form button .pict{display:none}
+}
 .tool .head button{background:#087873;color:white}
 .tool .head button:hover:not(:active){background:#056963}
 .tool .head button:active{box-shadow:var(--key-pressed)}
@@ -120,7 +127,6 @@ main header .back:hover{background:var(--ice)}
  #periodic-table .element span{font-size:14px}
  .tool header nav a{padding-inline:12px}
  .tool .head h1 span[lang]{font-size:17px}
- .tool .head input{width:183px}
 }
 @media(max-width:940px){
  .tool header nav a svg{display:none}
