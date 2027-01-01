@@ -26,7 +26,8 @@ const lodLink = document.querySelector('#calibration .dl-demo');
 if (lodLink && search.get('view') === '5') {
   // Old bookmarks to the removed LOD tab now open the interactive lesson.
   if (Number.isInteger(parentView) && parentView > 0) lodLink.search = '?from=' + parentView;
-  location.replace(lodLink.href);
+  const destination = lodLink.href;
+  document.addEventListener('DOMContentLoaded', () => location.replace(destination), {once:true});
 }
 function setCalibrationReturn(tab) {
   const params = new URLSearchParams();
@@ -39,7 +40,7 @@ function setCalibrationReturn(tab) {
 if(document.getElementById('mz') && search.get('view')==='2'){
   const moved=new URLSearchParams(search);
   moved.set('view','4');
-  location.replace('mass-scan.html?'+moved);
+  document.addEventListener('DOMContentLoaded', () => location.replace('mass-scan.html?'+moved), {once:true});
 }
 const mzOrigin=document.querySelector('#mz-origin, #mass-scan .return');
 if(mzOrigin){
@@ -102,7 +103,17 @@ for (const [index, option] of options.entries()) {
   topics.get(title).row.append(option);
 }
 function choose(index) {
-  document.querySelector("main").dataset.lessonView = viewNumber(index);
+  const main = document.querySelector('main');
+  const view = viewNumber(index);
+  // 純分頁教材不載入圖文連動程式，切換時仍保留分頁網址。
+  if (main.hasAttribute('data-save-view') && main.dataset.lessonView !== undefined) {
+    const url = new URL(location.href);
+    if (view) url.searchParams.set('view', view);
+    else url.searchParams.delete('view');
+    url.searchParams.delete('part');
+    try { history.replaceState(history.state, '', url); } catch {}
+  }
+  main.dataset.lessonView = view;
   const active = options[index].dataset.topic;
   for (const [title, topic] of topics) {
     topic.button.setAttribute('aria-pressed', String(title === active));

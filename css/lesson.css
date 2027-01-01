@@ -75,7 +75,7 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 }
 #isotopes .abundance > span {
   --segment:#087672;display:flex;align-items:flex-start;position:relative;
-  color:var(--segment);padding-bottom:23px;background:none;box-shadow:none;
+  color:var(--segment);padding-bottom:23px;
 }
 #isotopes .abundance .cl37 {--segment:#355d97;justify-content:flex-end}
 #isotopes .abundance b {
@@ -88,8 +88,6 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
   border-radius:6px 0 0 6px;
 }
 #isotopes .abundance .cl37::after {border-radius:0 6px 6px 0;box-shadow:inset 2px 0 white}
-#isotopes .abundance .part-lit b {background:var(--link-light);box-shadow:0 0 0 3px var(--link-light)}
-#isotopes .abundance .part-lit::after {height:18px}
 #isotopes .discussion .calc {margin-block:3px}
 #isotopes .discussion p {margin-top:5px}
 .lesson .discussion .mz-link {padding:0;border:0;font-size:inherit}
