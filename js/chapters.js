@@ -14,18 +14,27 @@
   const group = pages.findIndex(([id,,children]) => id === page || children.some(([child]) => child === page));
   const number = i => String(i + 1).padStart(2,'0');
   const current = id => id === page ? ' aria-current="page"' : '';
-  const link = ([id, label]) => `<a href="${id}.html"${current(id)}>${label}</a>`;
+  const cover = document.querySelector('.home .start');
+  const base = cover ? 'components/' : '';
+  const tools = cover ? 'tools/' : '../tools/';
+  const link = ([id, label]) => `<a href="${base}${id}.html"${current(id)}>${label}</a>`;
 
-  document.body.insertAdjacentHTML('afterbegin', `<aside id="dock" aria-label="教材導覽">
+  if (cover) {
+    cover.insertAdjacentHTML('beforeend', `<button id="cover-toc" type="button" class="concept" aria-haspopup="dialog" aria-controls="toc" aria-expanded="false">
+      <span class="key-face"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></svg>目錄</span>
+    </button>`);
+  } else {
+    document.body.insertAdjacentHTML('afterbegin', `<aside id="dock" aria-label="教材導覽">
     <button id="toc-open" type="button" aria-haspopup="dialog" aria-controls="toc" aria-expanded="false">
     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></svg>目錄
   </button>
     <nav aria-label="章節捷徑">
-      ${pages.map(([id,title], i) => `<a href="${id}.html" aria-label="${number(i)} ${title}"${current(id) || (i === group ? ' aria-current="location"' : '')}><i>${number(i)}</i><span>${title}</span></a>`).join('')}
+      ${pages.map(([id,title], i) => `<a href="${base}${id}.html" aria-label="${number(i)} ${title}"${current(id) || (i === group ? ' aria-current="location"' : '')}><i>${number(i)}</i><span>${title}</span></a>`).join('')}
     </nav>
   </aside>`);
+  }
 
-  const trigger = document.querySelector('#toc-open');
+  const trigger = document.querySelector('#toc-open, #cover-toc');
   const dock = document.querySelector('#dock nav');
   const drawer = document.createElement('dialog');
   drawer.id = 'toc';
@@ -34,6 +43,7 @@
     <h2 id="toc-title">目錄</h2>
     <svg class="spectrum" aria-hidden="true" viewBox="0 0 160 36" preserveAspectRatio="none">
       ${[1,2,1,3,5,2,1,4,2,2,7,18,5,3,1,2,4,1,6,12,3,31,7,3,2,1,4,2,3,2,9,21,4,2,1,1,4,3,1,1].map((v,i)=>`<rect x="${4*i}" y="${34-v}" width="2" height="${v}" rx="1" fill="${v>=15?"#108d85":v>=5?"#57bcb1":"#acdfd9"}"/>`).join("")}</svg>
+    ${cover ? '' : '<a class="home-link" href="../index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H15v-7H9v7H3Z"/></svg>首頁</a>'}
     <button class="close" aria-label="關閉目錄" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
     <nav class="chapters" aria-label="儀器組件">
@@ -41,7 +51,7 @@
         const active = i === group;
         return `${headings[i] || ''}
           <div class="entry${active?' current':''}">
-            <a class="chapter" href="${id}.html"${current(id)}><span class="number">${number(i)}</span>${title}</a>
+            <a class="chapter" href="${base}${id}.html"${current(id)}><span class="number">${number(i)}</span>${title}</a>
             ${children.length ? `<button class="toggle" aria-controls="sub-${i}" aria-expanded="${active}" aria-label="${title}延伸閱讀"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>` : ''}
           </div>
           ${children.length ? `<div id="sub-${i}" class="sub"${active?'':' inert'}><div class="sub-list">${children.map(link).join('')}</div></div>` : ''}`;
@@ -49,9 +59,9 @@
       <div class="extra">${link(['intro','ICP-MS 能做什麼？'])}${link(['isotopes','同位素與天然豐度'])}</div>
     </nav>
     <nav class="toc-tools" aria-label="查詢工具">
-    <a href="../tools/periodic-table.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 20V4h4v8h12V4h4v16zM2 16h20M6 12v8m4-8v8m4-8v8m4-8v8M14 8h8"/></svg>元素週期表</a>
-    <a href="../tools/ionization-energy.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12a8 8 0 1 1-8-8M8.5 12a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M14 9l7-7h-5m5 0v5"/></svg>游離能表</a>
-    <a href="../tools/interference.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.5 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5M7 12V9m3 3V6m3 6v-2"/></svg>質譜干擾查詢</a>
+    <a href="${tools}periodic-table.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 20V4h4v8h12V4h4v16zM2 16h20M6 12v8m4-8v8m4-8v8m4-8v8M14 8h8"/></svg>元素週期表</a>
+    <a href="${tools}ionization-energy.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12a8 8 0 1 1-8-8M8.5 12a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M14 9l7-7h-5m5 0v5"/></svg>游離能表</a>
+    <a href="${tools}interference.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.5 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5M7 12V9m3 3V6m3 6v-2"/></svg>質譜干擾查詢</a>
   </nav>`;
 
   // 延用本頁原有的返回分頁、點火步驟、元素與查詢參數。
@@ -62,9 +72,9 @@
       if (origin) a.href = origin.href;
     }
   }
-  syncLinks(dock);
-  dock.addEventListener('focusin', () => syncLinks(dock));
-  dock.addEventListener('pointerover', () => syncLinks(dock));
+  if (dock) syncLinks(dock);
+  dock?.addEventListener('focusin', () => syncLinks(dock));
+  dock?.addEventListener('pointerover', () => syncLinks(dock));
 
   const chapters = drawer.querySelector('.chapters');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -83,7 +93,7 @@
     trigger.setAttribute('aria-expanded', 'true');
     if (returnTo === trigger && drawer.dataset.visited) {
       chapters.scrollTop = lastScroll;
-    } else {
+    } else if (!cover) {
       const current = chapters.querySelector('[aria-current]');
       const top = current.getBoundingClientRect().top - chapters.getBoundingClientRect().top + chapters.scrollTop;
       chapters.scrollTop = top + current.offsetHeight > chapters.clientHeight
@@ -91,7 +101,7 @@
     }
     drawer.dataset.visited = 'true';
   }
-  const here = dock.querySelector('[aria-current="page"]');
+  const here = dock?.querySelector('[aria-current="page"]');
   if (here) here.onclick = openDrawer;
   trigger.onclick = openDrawer;
   chapters.addEventListener('scroll', () => {
@@ -149,7 +159,7 @@
     event.preventDefault();
     items[(to + items.length) % items.length].focus();
   }
-  dock.addEventListener('keydown', event => {
+  dock?.addEventListener('keydown', event => {
     const vertical = getComputedStyle(dock).flexDirection === 'column';
     moveFocus(event, [...dock.children], vertical?'ArrowUp':'ArrowLeft', vertical?'ArrowDown':'ArrowRight');
   });

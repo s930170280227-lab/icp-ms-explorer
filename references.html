@@ -6,16 +6,18 @@
   <title>參考資料 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="css/site.css?v=ions14">
   <link rel="stylesheet" href="css/motion.css?v=studio1">
-  <link rel="stylesheet" href="css/explorer.css?v=flow1">
+  <link rel="stylesheet" href="css/explorer.css?v=refs2">
   <script defer src="js/motion.js?v=glide2"></script>
-  <script defer src="js/references.js?v=flow1"></script>
+  <script defer src="js/references.js?v=refs2"></script>
 </head>
 <body>
 <main class="bibliography">
-  <header><a class="back" href="index.html">← 返回首頁</a></header>
-  <h1><svg class="pict" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>參考資料</h1>
+  <header><a class="back" href="index.html">← 返回首頁</a>
+    <h1><svg class="pict" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>參考資料</h1>
+    <button id="source-toggle" type="button" aria-controls="source-nav" aria-expanded="false">依頁面查閱</button>
+  </header>
   <div class="sources">
-    <nav aria-label="依頁面查閱"></nav>
+    <nav id="source-nav" aria-label="依頁面查閱"></nav>
     <div class="source-detail" aria-live="polite">
       <div data-page="index" hidden>
         <h2><a href="index.html">首頁 →</a></h2>

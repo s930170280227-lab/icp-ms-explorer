@@ -79,7 +79,7 @@
       [1,{'第二游離能 16.20 eV':'第二游離能','一價正離子|⁵⁶Fe⁺':'Fe⁺','二價正離子|⁵⁶Fe²⁺':'Fe²⁺'}],
       [2,{'⁷⁵As⁺|75 ÷ 1 = 75':'⁷⁵As⁺','¹⁵⁰Nd²⁺|150 ÷ 2 = 75':'¹⁵⁰Nd²⁺','量到的總訊號':'總訊號'}]
     ],
-    isotopes: [['.viewer','.discussion',{'³⁵Cl':'³⁵Cl','³⁷Cl':'³⁷Cl','質子數':'17 個質子','中子數':'兩個中子'}]],
+    isotopes: [['.viewer','.discussion',{'³⁵Cl':['³⁵Cl','.cl35'],'³⁷Cl':['³⁷Cl','.cl37'],'質子數':'17 個質子','中子數':'兩個中子'}]],
     'mass-scan': [
       [0,{'掃描':'連續掃描','跳峰':'跳峰','單離子監測':'單離子監測'}],
       [1,{'Tl⁺|203|205':'鉈的兩個峰','Pb⁺|204|206|207|208':'鉛的峰','m/z':'質荷比','離子訊號':'離子訊號'}],
@@ -221,7 +221,7 @@
       area.items.push(item);
       register(word,item,true);
       labels.forEach((el,i) => register(el,item,i===0));
-      details.forEach(el => register(el,item,false));
+      details.forEach(el => register(el,item,el.matches('.abundance > span')));
     }
   }
 

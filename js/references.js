@@ -25,54 +25,71 @@ const chapters = [
   ]]
 ];
 
-const directory = document.querySelector('.sources nav');
-function sourceLink(key,title) {
-  const link = document.createElement('a');
-  link.textContent = title;
-  link.href = '#' + key;
-  return link;
-}
-function addGroup([key,title,children]) {
-  if (!children) return;
-  const group = document.createElement('div');
-  group.className = 'source-group';
-  group.dataset.parent = key;
-  const heading = document.createElement('strong');
-  heading.textContent = title + ' · 延伸主題';
-  group.append(heading,...children.map(([id,label])=>sourceLink(id,label)));
-  directory.append(group);
-  children.forEach(addGroup);
-}
-const roots = chapters.flatMap(([,pages])=>pages);
-for (const [name,pages] of chapters) {
-  const heading = document.createElement('strong');
-  heading.className = 'category';
-  heading.textContent = name;
-  directory.append(heading,...pages.map(([key,title])=>sourceLink(key,title)));
-}
-directory.append(sourceLink('general','共用書目與用語'));
-roots.forEach(addGroup);
-const links = [...document.querySelectorAll('.sources nav a')];
-const entries = document.querySelectorAll('[data-page]');
-const groups = document.querySelectorAll('.source-group');
-const byHash = new Map(links.map(link=>[link.hash,link]));
-function showReferences() {
-  const previous = links.find(link => link.hasAttribute('aria-current'));
-  const match = byHash.get(location.hash) || byHash.get('#general');
-  const path = new Set();
-  for(let link=match;link && !path.has(link);link=byHash.get('#'+link.parentElement.dataset.parent)){
-    path.add(link);
+const directory = document.querySelector('#source-nav');
+const toggle = document.querySelector('#source-toggle');
+const detail = document.querySelector('.source-detail');
+const narrow = matchMedia('(max-width: 940px)');
+
+function addTopics(container, topics) {
+  for (const [id, title, children] of topics) {
+    const link = document.createElement('a');
+    link.href = '#' + id;
+    link.textContent = title;
+    container.append(link);
+    if (!children) continue;
+    const group = document.createElement('div');
+    group.className = 'related';
+    group.setAttribute('role','group');
+    group.setAttribute('aria-label',title + ' · 延伸主題');
+    container.append(group);
+    addTopics(group, children);
   }
-  for(const group of groups)group.hidden=!path.has(byHash.get('#'+group.dataset.parent));
+}
+for (const [name, pages] of chapters) {
+  const chapter = document.createElement('details');
+  chapter.name = 'source-chapters';
+  const heading = document.createElement('summary');
+  heading.textContent = name;
+  chapter.append(heading);
+  addTopics(chapter, pages);
+  directory.append(chapter);
+}
+addTopics(directory, [['general', '共用書目與用語']]);
+
+const links = [...directory.querySelectorAll('a')];
+const entries = detail.querySelectorAll('[data-page]');
+const byHash = new Map(links.map(link => [link.hash, link]));
+function showReferences() {
+  const previous = directory.querySelector('[aria-current]');
+  const match = byHash.get(location.hash) || byHash.get('#general');
+  for (const chapter of directory.querySelectorAll('details')) {
+    chapter.open = chapter.contains(match);
+  }
   for (const link of links) {
-    link.classList.toggle('ancestor',path.has(link) && link!==match);
+    const group = link.nextElementSibling;
+    link.classList.toggle('ancestor', !!group?.matches('.related') && group.contains(match));
     if (link === match) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
   for (const entry of entries) entry.hidden = entry.dataset.page !== match.hash.slice(1);
   if (previous && previous !== match) {
-    siteMotion.reveal(document.querySelector('.source-detail'), links.indexOf(match) - links.indexOf(previous));
+    siteMotion.reveal(detail, links.indexOf(match) - links.indexOf(previous));
   }
 }
+
+function closeMenu() {
+  toggle.setAttribute('aria-expanded','false');
+  if (directory.contains(document.activeElement) && narrow.matches) toggle.focus();
+}
+toggle.addEventListener('click', () => {
+  toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+});
+directory.addEventListener('click', event => {
+  if (event.target.closest('a') && narrow.matches) closeMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') closeMenu();
+});
+narrow.addEventListener('change', closeMenu);
 window.addEventListener('hashchange', showReferences);
 showReferences();
