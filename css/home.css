@@ -4,8 +4,9 @@
 .guide span{display:block;color:var(--text);font-size:clamp(15px,1.19vw,18px);line-height:1.45}
 .home .start{align-self:center;gap:clamp(10px,1.2vw,18px);flex-wrap:wrap}
 .home .start .concept {
-  --face:linear-gradient(170deg,#0b837c,#087873 62%,#056963);
-  --bevel:inset 0 .11em .08em -.04em #ffffff66,inset 0 -.16em .1em -.04em #00252642;
+  --face:linear-gradient(170deg,#15847c,#107f78 62%,#0a7a73);
+  --bevel:inset 0 .11em .08em -.04em #ffffff66,inset 0 -.12em .1em -.04em #00252623;
+  --base:#31756e;--cast:0 5px 8px #063e481b;
   min-height:44px;border:0;border-radius:.68em;padding:0;
   touch-action:manipulation;user-select:none;
 }
@@ -13,14 +14,16 @@
   color:white;background:transparent;text-decoration:none;box-shadow:none;transform:none;
 }
 .home #cover-toc {
+  --bevel:inset 0 .11em .08em -.04em #ffffff66,inset 0 -.16em .1em -.04em #00252642;
+  --cast:0 6px 10px #063e4829;
   --face:var(--paint);--base:var(--lip);--down:var(--pressed-face);cursor:pointer;font-family:inherit;
 }
 .home #cover-toc .key-face {color:var(--letter);border-color:var(--edge-key)}
 .home .start .concept::before {display:none}
 .home .concept .key-face {
   display:inline-flex;align-items:center;justify-content:center;border-radius:inherit;
-  gap:.55em;padding:.55em .9em;border:1px solid #086f6a;background:var(--face);
-  box-shadow:var(--bevel),0 3px 0 var(--base,#044f50),0 6px 10px #063e4829;
+  gap:.55em;padding:.55em .9em;border:1px solid #157c75;background:var(--face);
+  box-shadow:var(--bevel),0 3px 0 var(--base),var(--cast);
   pointer-events:none;
 }
 .home .concept svg {width:1.32em;height:1.32em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -29,11 +32,11 @@
 .home .concept .enter-icon {width:1.12em;stroke-width:1.7}
 .home .concept:focus-visible {outline:2px solid #0b4353;outline-offset:5px}
 @media(hover:hover) and (pointer:fine) {
-  .home .concept:hover .key-face {box-shadow:var(--bevel),0 4px 0 var(--base,#044f50),0 8px 14px #063e4833}
+  .home .concept:hover .key-face {box-shadow:var(--bevel),0 4px 0 var(--base),0 8px 14px #063e4833}
 }
 .home .concept:active .key-face {
   background:var(--down,#056e69);
-  box-shadow:inset 0 .14em .2em -.04em #00252666,inset 0 -.09em .08em -.04em #ffffff4d,0 1px 0 var(--base,#044f50);
+  box-shadow:inset 0 .14em .2em -.04em #00252666,inset 0 -.09em .08em -.04em #ffffff4d,0 1px 0 var(--base);
 }
 @media(prefers-reduced-motion:no-preference) {
   .home .concept .key-face,.home .concept .enter-icon {
