@@ -43,7 +43,6 @@
     <h2 id="toc-title">目錄</h2>
     <svg class="spectrum" aria-hidden="true" viewBox="0 0 160 36" preserveAspectRatio="none">
       ${[1,2,1,3,5,2,1,4,2,2,7,18,5,3,1,2,4,1,6,12,3,31,7,3,2,1,4,2,3,2,9,21,4,2,1,1,4,3,1,1].map((v,i)=>`<rect x="${4*i}" y="${34-v}" width="2" height="${v}" rx="1" fill="${v>=15?"#108d85":v>=5?"#57bcb1":"#acdfd9"}"/>`).join("")}</svg>
-    ${cover ? '' : '<a class="home-link" href="../index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H15v-7H9v7H3Z"/></svg>首頁</a>'}
     <button class="close" aria-label="關閉目錄" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
     <nav class="chapters" aria-label="儀器組件">

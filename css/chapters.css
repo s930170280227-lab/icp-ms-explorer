@@ -22,8 +22,6 @@ html:has(#toc[open]) {overflow:hidden}
 #toc h2 {margin:0;font-size:21px;letter-spacing:.06em;line-height:1.4;color:#103943;white-space:nowrap}
 #toc h2::before,#toc h2::after {display:none}
 #toc .spectrum {flex:1;height:36px;width:0;stroke:none}
-#toc .mast .home-link {gap:6px;min-height:38px;padding:0 9px;color:var(--mint);font-size:14px;white-space:nowrap}
-#toc .mast .home-link:hover {background:#24465b}
 #toc .close {justify-content:center;width:40px;height:40px;color:#335e65}
 #toc .close:hover {background:#d9f1ee}
 #toc .chapters {flex:0 1 auto;padding:0 var(--pad) 8px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b5d8d4 transparent}
@@ -176,13 +174,19 @@ body:has(#toc[open]) #dock {opacity:0}
 #toc .extra a:hover {background:#24465b;color:white}
 #dock [aria-current] i {background:var(--mint);color:#0b3c43}
 
-/* Keep the normal return link available if the interactive menu cannot load. */
-body:has(#dock) .lesson header a[href="../index.html"] {display:none}
-body:has(#dock) .lesson header {min-height:38px}
+body:has(#dock) .lesson header {min-height:38px;flex-wrap:wrap}
 body:has(#dock) .lesson header span {order:-1}
+body:has(#dock) .lesson header a[href="../index.html"] {order:1;margin-left:auto;align-self:flex-start}
+@media(max-width:700px){
+  body:has(#dock) .lesson header .release-part {order:2;margin:4px 0}
+  body:has(#dock) .lesson header .back:not([href="../index.html"]) {max-width:calc(100% - 86px)}
+}
 @media(max-width:475px){
   body:has(#dock) .lesson header span {font-size:13px;gap:5px;padding-inline:6px 12px}
 }
-@media(max-width:359px){
-  #toc .mast {gap:7px}
+@media(max-width:395px){
+  body:has(#dock) .lesson header a[href="../index.html"] {width:61px;gap:4px;padding-inline:4px}
+  body:has(#dock) .lesson header span {font-size:12px;padding-inline:4px 9px}
+  body:has(#dock) .lesson header span svg {display:none}
+  body:has(#dock) .lesson header .back:not([href="../index.html"]) {max-width:calc(100% - 65px)}
 }

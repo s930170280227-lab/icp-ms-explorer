@@ -5,20 +5,20 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>液滴篩選與傳送效率 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css?v=studio1">
-  <link rel="stylesheet" href="../css/lesson.css?v=studio1">
+  <link rel="stylesheet" href="../css/lesson.css?v=spray5">
   <link rel="stylesheet" href="../css/motion.css?v=studio1">
-  <link rel="stylesheet" href="../css/explorer.css?v=flow1">
+  <link rel="stylesheet" href="../css/explorer.css?v=home4">
   <script defer src="../js/motion.js?v=glide2"></script>
   <script defer src="../js/lesson.js?v=views3"></script>
-  <link rel="stylesheet" href="../css/chapters.css">
-  <script defer src="../js/chapters.js"></script>
+  <link rel="stylesheet" href="../css/chapters.css?v=home4">
+  <script defer src="../js/chapters.js?v=home4"></script>
 </head>
 <body>
 <main data-save-view class="lesson module" id="spray-efficiency">
   <header><a class="back return" href="spray-chamber.html">← 返回霧化室</a><a href="../index.html">首頁</a></header>
   <div class="intro"><h1>液滴篩選與傳送效率 <span lang="en">Droplet selection and transport efficiency</span></h1>
-    <p>霧化室依粒徑<b>篩選液滴</b>。大液滴多由排液管排出，小液滴較容易隨氬氣進入炬管。</p>
-    <p><b>傳送效率</b>是指到達電漿的樣品量占吸入樣品量的比例。若只看待測元素，分子和分母都用該元素的量計算。</p>
+    <p>霧化室依粒徑<b>篩選液滴</b>。小液滴較容易隨氬氣進入炬管，大液滴多半隨廢液排出。</p>
+    <p><b>傳送效率</b>表示吸入的樣品中，有多少比例到達電漿。</p>
   </div>
   <div class="panel work">
     <div class="viewer">
@@ -26,25 +26,94 @@
         <button aria-pressed="true" aria-controls="fig0 note0" data-topic="液滴傳送">傳送效率</button>
         <button aria-pressed="false" aria-controls="fig1 note1" data-topic="液滴傳送">粒徑分布</button>
         <button aria-pressed="false" aria-controls="fig2 note2" data-topic="霧化室操作">沖洗時間</button>
-        <button aria-pressed="false" aria-controls="fig3 note3" data-topic="霧化室操作">冷卻控溫</button>
+        <button aria-pressed="false" aria-controls="fig3 note3" data-topic="霧化室操作">冷卻與恆溫</button>
+        <button aria-pressed="false" aria-controls="fig4 note4" data-topic="液滴傳送">構造比較</button>
       </div>
-      <div class="frame" id="fig0"><table><thead><tr><th>傳送至電漿的量</th><th>比例</th><th>導入方式</th></tr></thead><tbody>
-<tr><th>樣品量</th><td>約 2%</td><td>傳統液體樣品導入系統</td></tr>
-<tr><th>樣品量</th><td>少於 10%</td><td>霧化器搭配霧化室</td></tr>
-<tr><th>待測物的量</th><td>約 1%</td><td>水溶液經氣動霧化</td></tr>
-</tbody></table></div>
-      <div class="frame" id="fig1" hidden><svg class="figure" role="img" aria-label="霧化器出口的液滴粒徑分布較廣，經霧化室後以直徑約 5 至 6 微米的液滴居多。兩圖使用不同的橫軸刻度。" viewBox="0 0 640 238"><text class="small" transform="translate(22,110) rotate(-90)">相對豐度</text><g transform="translate(45 0)"><text x="128" y="25">霧化器出口</text><path class="lead" d="M0 39V174H262"/><rect x="2.0" y="46" width="16.6" height="128" fill="#3973ab"/><text x="9.8" y="194" class="small">8</text><rect x="21.6" y="125" width="16.6" height="49" fill="#3973ab"/><rect x="41.2" y="152" width="16.6" height="22" fill="#3973ab"/><text x="49.0" y="194" class="small">20</text><rect x="60.8" y="144" width="16.6" height="30" fill="#3973ab"/><rect x="80.5" y="161" width="16.6" height="13" fill="#3973ab"/><text x="88.3" y="194" class="small">32</text><rect x="100.1" y="166" width="16.6" height="8" fill="#3973ab"/><rect x="119.7" y="169" width="16.6" height="5" fill="#3973ab"/><text x="127.5" y="194" class="small">44</text><rect x="139.3" y="171" width="16.6" height="3" fill="#3973ab"/><rect x="158.9" y="173" width="16.6" height="1" fill="#3973ab"/><text x="166.7" y="194" class="small">56</text><rect x="178.5" y="173" width="16.6" height="1" fill="#3973ab"/><rect x="198.2" y="172" width="16.6" height="2" fill="#3973ab"/><text x="206.0" y="194" class="small">68</text><rect x="217.8" y="168" width="16.6" height="6" fill="#3973ab"/><rect x="237.4" y="168" width="16.6" height="6" fill="#3973ab"/><text x="245.2" y="194" class="small">80</text></g><g transform="translate(353 0)"><text x="128" y="25">霧化室出口</text><path class="lead" d="M0 39V174H262"/><rect x="2.0" y="156" width="22.5" height="18" fill="#06847d"/><text x="12.8" y="194" class="small">2</text><rect x="27.5" y="138" width="22.5" height="36" fill="#06847d"/><text x="38.3" y="194" class="small">3</text><rect x="53.0" y="94" width="22.5" height="80" fill="#06847d"/><text x="63.8" y="194" class="small">4</text><rect x="78.5" y="58" width="22.5" height="116" fill="#06847d"/><text x="89.3" y="194" class="small">5</text><rect x="104.0" y="63" width="22.5" height="111" fill="#06847d"/><text x="114.8" y="194" class="small">6</text><rect x="129.5" y="116" width="22.5" height="58" fill="#06847d"/><text x="140.3" y="194" class="small">7</text><rect x="155.0" y="151" width="22.5" height="23" fill="#06847d"/><text x="165.8" y="194" class="small">8</text><rect x="180.5" y="165" width="22.5" height="9" fill="#06847d"/><text x="191.3" y="194" class="small">9</text><rect x="206.0" y="170" width="22.5" height="4" fill="#06847d"/><text x="216.8" y="194" class="small">10</text><rect x="231.5" y="172" width="22.5" height="2" fill="#06847d"/><text x="242.3" y="194" class="small">11</text></g><text x="320" y="228">液滴直徑（µm）</text></svg><p class="caption">兩圖的粒徑刻度不同。</p></div>
-      <div class="frame" id="fig2" hidden><table><thead><tr><th>構造</th><th>Scott 雙通式<br><span lang="en">Double-pass</span></th><th>旋流式<br><span lang="en">Cyclonic</span></th></tr></thead><tbody>
-<tr><th>氣流</th><td>經內管後折返 180°，沿外室流出</td><td>沿切線進入，在室內旋轉</td></tr>
-<tr><th>大液滴</th><td>沉降後由排液管排出</td><td>撞上室壁，沿壁流下</td></tr>
-<tr><th>小液滴</th><td>隨氣流經內外管間的環隙離開</td><td>隨氣流從上方出口離開</td></tr></tbody></table></div>
-      <div class="frame" id="fig3" hidden><svg class="figure" role="img" aria-label="降低霧化室溫度可降低溶劑蒸氣壓，減少進入電漿的水蒸氣與氧化物的生成。" viewBox="0 0 640 238"><rect x="143" y="8" width="354" height="46" rx="12" class="pale"/><text x="320" y="38">冷卻霧化室</text><path class="jet" d="M320 60v22l-7-9m7 9 7-9M320 123v28l-7-9m7 9 7-9"/><text x="320" y="111">溶劑蒸氣壓降低</text><rect x="83" y="158" width="474" height="71" rx="12" class="pale"/><text x="320" y="186">進入電漿的水蒸氣減少</text><text x="320" y="214">氧化物離子的生成減少</text></svg></div>
+      <div class="frame" id="fig0">
+        <div class="eff-formula">
+          <b>傳送效率</b> ＝
+          <span class="fraction"><span>到達電漿的樣品量</span><span>吸入的樣品量</span></span>
+          × 100%
+        </div>
+        <dl class="eff-example" aria-label="傳送效率算例">
+          <div><dt>吸入樣品</dt><dd>100 mg</dd></div>
+          <div><dt>到達電漿</dt><dd>2 mg</dd></div>
+          <div><dt>傳送效率</dt><dd>2%</dd></div>
+        </dl>
+      </div>
+      <div class="frame" id="fig1" hidden>
+        <div class="size-plots" role="img" aria-label="液滴的相對豐度。霧化器出口的粒徑範圍較廣，霧化室出口的液滴以 5 至 6 微米居多。兩圖的橫軸刻度不同。">
+          <span>相對豐度</span>
+          <svg aria-hidden="true" class="figure" viewBox="-7 0 278 203"><text x="128" y="24">霧化器出口</text><path class="lead" d="M0 39V174H262"/><rect x="2.0" y="46" width="16.6" height="128" fill="#3973ab"/><text x="9.8" y="194" class="small">8</text><rect x="21.6" y="125" width="16.6" height="49" fill="#3973ab"/><rect x="41.2" y="152" width="16.6" height="22" fill="#3973ab"/><text x="49.0" y="194" class="small">20</text><rect x="60.8" y="144" width="16.6" height="30" fill="#3973ab"/><rect x="80.5" y="161" width="16.6" height="13" fill="#3973ab"/><text x="88.3" y="194" class="small">32</text><rect x="100.1" y="166" width="16.6" height="8" fill="#3973ab"/><rect x="119.7" y="169" width="16.6" height="5" fill="#3973ab"/><text x="127.5" y="194" class="small">44</text><rect x="139.3" y="171" width="16.6" height="3" fill="#3973ab"/><rect x="158.9" y="173" width="16.6" height="1" fill="#3973ab"/><text x="166.7" y="194" class="small">56</text><rect x="178.5" y="173" width="16.6" height="1" fill="#3973ab"/><rect x="198.2" y="172" width="16.6" height="2" fill="#3973ab"/><text x="206.0" y="194" class="small">68</text><rect x="217.8" y="168" width="16.6" height="6" fill="#3973ab"/><rect x="237.4" y="168" width="16.6" height="6" fill="#3973ab"/><text x="245.2" y="194" class="small">80</text></svg>
+          <svg aria-hidden="true" class="figure" viewBox="-7 0 278 203"><text x="128" y="24">霧化室出口</text><path class="lead" d="M0 39V174H262"/><rect x="2.0" y="156" width="22.5" height="18" fill="#06847d"/><text x="12.8" y="194" class="small">2</text><rect x="27.5" y="138" width="22.5" height="36" fill="#06847d"/><text x="38.3" y="194" class="small">3</text><rect x="53.0" y="94" width="22.5" height="80" fill="#06847d"/><text x="63.8" y="194" class="small">4</text><rect x="78.5" y="58" width="22.5" height="116" fill="#06847d"/><text x="89.3" y="194" class="small">5</text><rect x="104.0" y="63" width="22.5" height="111" fill="#06847d"/><text x="114.8" y="194" class="small">6</text><rect x="129.5" y="116" width="22.5" height="58" fill="#06847d"/><text x="140.3" y="194" class="small">7</text><rect x="155.0" y="151" width="22.5" height="23" fill="#06847d"/><text x="165.8" y="194" class="small">8</text><rect x="180.5" y="165" width="22.5" height="9" fill="#06847d"/><text x="191.3" y="194" class="small">9</text><rect x="206.0" y="170" width="22.5" height="4" fill="#06847d"/><text x="216.8" y="194" class="small">10</text><rect x="231.5" y="172" width="22.5" height="2" fill="#06847d"/><text x="242.3" y="194" class="small">11</text></svg>
+        </div>
+        <div class="diameter">液滴直徑（µm）</div>
+      </div>
+      <div class="frame" id="fig2" hidden>
+        <svg class="figure washout" viewBox="0 0 480 202" role="img" aria-label="沖洗示意圖。改用沖洗空白液後，待測元素的殘留訊號隨時間下降。從開始沖洗到訊號降至允收上限所需的時間為圖中的沖洗時間。">
+          <path class="lead" d="M44 14V160H466"/>
+          <text transform="translate(23 86) rotate(-90)">元素訊號</text>
+          <path class="axis" d="M108 28V161M291 119V161"/>
+          <path class="lost" d="M45 119H462"/>
+          <text x="396" y="107" class="gold">允收上限</text>
+          <path class="jet" d="M45 39H108C184 39 162 91 291 119S405 143 462 145"/>
+          <circle class="teal" cx="108" cy="39" r="5"/>
+          <circle class="teal" cx="291" cy="119" r="5"/>
+          <text x="108" y="21">開始沖洗</text>
+          <path class="lead" d="M108 163V187M291 163V187M108 179H148M251 179H291M115 174L108 179L115 184M284 174L291 179L284 184"/>
+          <text x="200" y="185" class="teal">沖洗時間</text>
+          <text x="438" y="185">時間</text>
+        </svg>
+      </div>
+      <div class="frame" id="fig3" hidden>
+        <dl class="temperature">
+          <div>
+            <dt><svg class="pict" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0ZM9 9v9M18 4v11m-3-3 3 3 3-3"/><circle cx="9" cy="18" r="1"/></svg>降溫</dt>
+            <dd>進入電漿的水蒸氣減少<b>有助於減少氧化物離子干擾</b></dd>
+          </div>
+          <div>
+            <dt><svg class="pict" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v17h18M6 12l3-2 3 2 3-1 3 1 3-1M6 6h15M6 16h15"/></svg>恆溫</dt>
+            <dd>進入電漿的水蒸氣量較穩定<b>有助於減少訊號漂移</b></dd>
+          </div>
+        </dl>
+      </div>
+      <div class="frame" id="fig4" hidden>
+        <table aria-label="旋流式與 Scott 雙通式霧化室的液滴傳送路徑">
+          <thead><tr><th scope="col">比較項目</th><th scope="col">旋流式<br><span lang="en">Cyclonic</span></th><th scope="col">Scott 雙通式<br><span lang="en">Double-pass</span></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">氣流</th><td>沿切線進入，繞室壁旋轉</td><td>出內管後折返&nbsp;180°</td></tr>
+            <tr><th scope="row">小液滴</th><td>隨氣流從上方出口離開</td><td>隨氣流經內外管間的環隙離開</td></tr>
+            <tr><th scope="row">大液滴</th><td>撞上室壁，沿壁流下</td><td>不易隨氣流折返，沉降至底部</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
     <div class="discussion" aria-live="polite">
-      <div id="note0"><h2>有多少樣品到達電漿？</h2><p>使用傳統液體樣品導入系統時，約有 2% 的樣品到達電漿，其餘大多隨廢液排出。實際比例隨樣品性質及導入方式而變。</p><p>以水溶液的氣動霧化為例，約有 1% 的待測元素到達電漿。</p></div>
-      <div id="note1" hidden><h2>液滴的大小如何改變？</h2><p>霧化器產生的液滴大小不一，圖中可見直徑達 80&nbsp;µm 的液滴。</p><p>經霧化室篩選後，粒徑分布（size distribution）變窄，以 5 至 6&nbsp;µm 的液滴最多。</p><p>蒸發大液滴中的溶劑會消耗較多能量，可能使電漿局部不穩定，導致訊號波動。</p></div>
-      <div id="note2" hidden><h2>構造如何影響沖洗時間？</h2><p>更換樣品時，須先沖洗霧化室，去除殘留的樣品。旋流式霧化室的內部容積通常較小，約 20 至 40&nbsp;mL，所需的沖洗時間（washout time）也較短。</p></div>
-      <div id="note3" hidden><h2>為什麼要冷卻霧化室？</h2><p>分析水溶液時，冷卻霧化室可減少進入電漿的水蒸氣，有助於降低氧化物離子干擾。</p><p>可以用循環冷卻水或熱電冷卻器（Peltier cooler）控制溫度。</p><div class="model-example"><h3>以 iCAP RQ 為例</h3><dl><dt>霧化室控溫範圍</dt><dd>−10 至 +20&nbsp;°C</dd></dl></div></div>
+      <div id="note0">
+        <h2>有多少樣品到達電漿？</h2>
+        <p>傳統液體樣品導入系統約有 <b>2%</b> 的樣品到達電漿，其餘大多隨廢液排出。實際比例會隨樣品性質和導入方式改變。</p>
+        <p>若只看<b>待測元素</b>，例如銅，就用到達電漿的銅質量除以吸入的銅質量，再換算成百分比。</p>
+      </div>
+      <div id="note1" hidden>
+        <h2>哪些液滴能通過霧化室？</h2>
+        <p>霧化器產生的液滴大小不一。這組資料中，較大的液滴直徑可達 80&nbsp;µm。</p>
+        <p>大液滴不易隨氣流轉彎，容易撞上室壁。霧化室出口的粒徑分布較窄，以直徑 <b style="white-space:nowrap">5 至 6&nbsp;µm</b> 的液滴最多。</p>
+      </div>
+      <div id="note2" hidden>
+        <h2>換樣時要沖洗多久？</h2>
+        <p>前一個樣品若殘留在霧化室等處，可能使下一個樣品的測值偏高，這稱為<b>記憶效應</b>。</p>
+        <p>可先測量標準溶液，再改為吸入沖洗空白液，追蹤待測元素的訊號。記下訊號降到方法允收範圍所需的時間。不同元素的沖洗時間可能不同。</p>
+      </div>
+      <div id="note3" hidden>
+        <h2>如何控制霧化室溫度？</h2>
+        <p>分析水溶液時，常用熱電冷卻器（Peltier cooler）將霧化室維持在低於室溫的固定溫度。實際設定依溶劑與分析方法而定。</p>
+        <div class="model-example"><h3>以 iCAP RQ 為例</h3><dl><dt>可設定的溫度範圍</dt><dd>−10 至 +20&nbsp;°C</dd></dl></div>
+      </div>
+      <div id="note4" hidden>
+        <h2>氣流轉向時，液滴怎麼走？</h2>
+        <p><b>旋流式</b>讓氣流旋轉，<b>Scott 雙通式</b>讓氣流折返。兩者都利用大液滴較難隨氣流轉向的特性，將大液滴與小液滴分開。</p>
+        <p>兩種霧化室都將小液滴送往炬管，並經排液管排出廢液。</p>
+      </div>
     </div>
   </div>
   <footer><a href="../references.html#spray-efficiency">參考資料</a></footer>

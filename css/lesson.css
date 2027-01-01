@@ -70,24 +70,23 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 #isotopes thead th:not(:first-child) {font:600 21px/1.3 "Segoe UI",sans-serif}
 #isotopes thead th:last-child {color:#355d97}
 #isotopes .abundance {
-  display:grid;grid-template-columns:75.76% 24.24%;font:600 clamp(16px,1.4vw,19px)/1.4 "Segoe UI",sans-serif;
-  font-variant-numeric:tabular-nums;
+  --leader:clamp(14px,6vw,68px);
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  font:600 clamp(18px,1.6vw,21px)/1.2 "Segoe UI",sans-serif;
 }
-#isotopes .abundance > span {
-  --segment:#087672;display:flex;align-items:flex-start;position:relative;
-  color:var(--segment);padding-bottom:23px;
+#isotopes .abundance svg {width:clamp(76px,7.4vw,90px);height:auto;flex:none;stroke:none}
+#isotopes .abundance text {fill:var(--ink);font:600 30px "Segoe UI",sans-serif}
+#isotopes .abundance span {color:#087672;position:relative;text-align:center;padding-right:var(--leader)}
+#isotopes .abundance .cl37 {color:#355d97;padding-right:0;padding-left:var(--leader)}
+#isotopes .abundance b {display:block;color:inherit;margin-top:3px;font:700 clamp(20px,1.9vw,25px)/1.2 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+#isotopes .abundance span::before {content:'';height:1px;position:absolute;top:50%;right:0;width:calc(var(--leader) - 9px);background:currentColor;opacity:.65}
+#isotopes .abundance .cl37::before {right:auto;left:0}
+@media(max-width:940px){
+  #isotopes .abundance svg {width:clamp(74px,22vw,96px)}
 }
-#isotopes .abundance .cl37 {--segment:#355d97;justify-content:flex-end}
-#isotopes .abundance b {
-  flex:none;display:flex;align-items:baseline;gap:.55em;white-space:nowrap;
-  color:inherit;font-weight:600;border-radius:5px;
+@media(max-width:350px){
+  #isotopes .abundance {--leader:16px;gap:4px}
 }
-#isotopes .abundance em {font-size:1.08em;font-style:normal}
-#isotopes .abundance > span::after {
-  content:"";position:absolute;inset:auto 0 0;height:15px;background:var(--segment);
-  border-radius:6px 0 0 6px;
-}
-#isotopes .abundance .cl37::after {border-radius:0 6px 6px 0;box-shadow:inset 2px 0 white}
 #isotopes .discussion .calc {margin-block:3px}
 #isotopes .discussion p {margin-top:5px}
 .lesson .discussion .mz-link {padding:0;border:0;font-size:inherit}
@@ -241,8 +240,6 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 #spray-efficiency :is(td,th) {padding:9px 10px;border-bottom:1px solid var(--edge)}
 #spray-efficiency th {white-space:nowrap;color:var(--dark)}
 #spray-efficiency thead {background:#e5f5f3}
-#spray-efficiency #fig0 td:first-of-type {white-space:nowrap;color:var(--dark);font-weight:bold}
-#spray-efficiency .caption {margin:10px 0 0}
 #spray-efficiency .frame {min-height:clamp(212px,20vw,260px);display:grid;align-content:center}
 #spray-efficiency .frame[hidden] {display:none}
 #spray-efficiency .discussion p {line-height:1.62}
@@ -331,7 +328,6 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
   :is(#spray-efficiency,#plasma-conditions,#sample-introduction) :is(th,td) {padding-block:5px}
   #sample-introduction .work {min-height:clamp(296px,calc(17.6vw + 112px),353px)}
   #sample-introduction #fig2 :is(th,td) {padding-block:3px}
-  #spray-efficiency .caption {margin-top:4px}
 }
 @media(max-width:940px) {
   .module .viewer:has(.variants) > .tabs button {padding-inline:5px;font-size:14px}
@@ -396,4 +392,53 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
   .lesson footer:has(> a[rel]) .topics .extensions {justify-content:flex-start}
   .lesson footer:has(> a[rel]) .topics a {min-height:40px}
   .lesson footer:has(> a[rel]) a[href*="references"] {grid-column:2;justify-self:end}
+}
+
+#spray-efficiency .eff-formula {
+  display:flex;align-items:center;justify-content:center;gap:clamp(6px,1vw,14px);
+  color:var(--ink);font-size:clamp(16px,1.52vw,20px);white-space:nowrap;
+}
+#spray-efficiency .fraction {display:grid;text-align:center;font-size:.94em}
+#spray-efficiency .fraction span {padding:4px 10px}
+#spray-efficiency .fraction span+span {border-top:1.5px solid var(--ink)}
+#spray-efficiency .eff-example {
+  display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:4px;
+  margin:clamp(18px,2.1vw,30px) 0 0;padding:13px 0;background:#eff8f7;border-radius:8px;
+}
+#spray-efficiency .eff-example div+div {border-left:1px solid #bddbd9}
+#spray-efficiency .eff-example dd {
+  margin:2px 0 0;font:600 clamp(20px,1.9vw,26px)/1.25 "Segoe UI",sans-serif;color:var(--ink);
+}
+#spray-efficiency .eff-example div:last-child dd {color:var(--dark)}
+#spray-efficiency .size-plots {display:grid;grid-template-columns:auto 1fr 1fr;align-items:center;gap:3%}
+#spray-efficiency .size-plots span {writing-mode:vertical-rl;letter-spacing:.15em}
+#spray-efficiency .size-plots text {font-size:19px}
+#spray-efficiency .size-plots .small {font-size:16px}
+#spray-efficiency .diameter {text-align:center;padding-top:3px}
+#spray-efficiency .washout text {font-size:17px}
+#spray-efficiency .washout {max-height:clamp(185px,18vw,230px)}
+#spray-efficiency .temperature {margin:0 3%;color:var(--text)}
+#spray-efficiency .temperature div {display:flex;align-items:center;gap:clamp(22px,3vw,45px);padding:15px 0}
+#spray-efficiency .temperature div+div {border-top:1px solid var(--rule)}
+#spray-efficiency .temperature dt {display:flex;align-items:center;color:var(--dark);gap:10px;font-weight:700;font-size:1.18em;white-space:nowrap}
+#spray-efficiency .temperature svg {width:1.8em;height:1.8em}
+#spray-efficiency .temperature dd {margin:0;line-height:1.7}
+#spray-efficiency .temperature b {display:block;color:var(--ink)}
+#spray-efficiency #fig4 td {width:42%}
+#spray-efficiency #fig4 th span {font-weight:400}
+@media(max-width:620px){
+  #spray-efficiency .viewer {padding-inline:10px}
+  #spray-efficiency .frame {padding-block:10px}
+  #spray-efficiency .eff-formula {font-size:clamp(14px,4.4vw,17px);gap:4px}
+  #spray-efficiency .fraction span {padding-inline:3px}
+  #spray-efficiency .eff-example dt {font-size:14px}
+  #spray-efficiency .eff-example dd {font-size:18px}
+  #spray-efficiency .size-plots {grid-template-columns:auto 1fr;gap:16px 5px}
+  #spray-efficiency .size-plots span {grid-row:1/3}
+  #spray-efficiency .size-plots svg {max-height:180px}
+  #spray-efficiency .washout text {font-size:20px}
+  #spray-efficiency .temperature {margin:0;font-size:14px}
+  #spray-efficiency .temperature div {gap:10px}
+  #spray-efficiency .temperature dt {flex-direction:column;gap:2px;min-width:54px}
+  #spray-efficiency #fig4 :is(th,td) {padding:7px 5px}
 }
