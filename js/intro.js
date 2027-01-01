@@ -7,8 +7,8 @@
   const descriptions = [
     illustration.getAttribute('aria-label'),
     '液滴進入氬電漿，鈰 140 原子失去一個電子，形成一價正離子。',
-    '介面錐、離子透鏡、四極柱與偵測器依序傳送、聚焦、篩選與偵測離子。',
-    '鈰溶液的質譜。選取質譜峰以檢視離子組成。'
+    '離子通過介面錐，經離子透鏡聚焦後，由四極柱依質荷比篩選。',
+    '鈰溶液的質譜。質荷比 16、40、80、140 的峰分別對應氧離子、氬離子、氬二聚體離子和鈰離子。'
   ];
   steps.forEach((button, i) => {
     button.addEventListener('click', () => siteMotion.switchTo(button, () => {
@@ -17,51 +17,27 @@
         drawings[n].toggleAttribute('hidden', n !== i);
         notes[n].hidden = n !== i;
       });
-      illustration.setAttribute('role', drawings[i].id === 'spectrum' ? 'group' : 'img');
       illustration.setAttribute('aria-label', descriptions[i]);
       updateLink(i+1);
     }));
   });
 
-  const explanation = document.getElementById('explanation');
-  const peaks = [...document.querySelectorAll('#spectrum [data-peak]')];
   const link = document.getElementById('peak-link');
   function updateLink(step) {
-    const params = new URLSearchParams({origin:'intro', step});
-    if (step === 4) {
-      const mass = peaks.find(p => p.getAttribute('aria-pressed') === 'true').dataset.peak;
-      params.set('peak',mass);
-      if (mass === '80') params.set('view',1);
+    const target = new URLSearchParams({origin:'intro', step});
+    if (step === 4) target.set('view',1);
+    link.search = target;
+    const url = new URL(location.href);
+    url.searchParams.set('step',step);
+    url.searchParams.delete('peak');
+    if (url.href !== location.href) {
+      try { history.replaceState(history.state,'',url) } catch {}
     }
-    link.search = params;
   }
-  function selectPeak(peak) {
-    if (document.readyState === 'complete' && peak.getAttribute('aria-pressed') !== 'true') {
-      siteMotion.value(document.getElementById('ion'));
-    }
-    const mass = peak.dataset.peak;
-    for (const item of peaks) item.setAttribute('aria-pressed', item === peak);
-    const ion = peak.querySelector('text').textContent;
-    document.getElementById('ion').textContent = 'm/z ' + mass + '　' + ion;
-    explanation.hidden = mass !== '80';
-    updateLink(steps.findIndex(item => item.getAttribute('aria-pressed') === 'true') + 1);
-  }
-  peaks.forEach((peak, index) => {
-    peak.addEventListener('click', () => selectPeak(peak));
-    peak.addEventListener('keydown', event => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
-      const offset = {ArrowLeft:-1, ArrowRight:1, Enter:0, ' ':0}[event.key];
-      if (offset === undefined) return;
-      event.preventDefault();
-      const next = peaks[(index + offset + peaks.length) % peaks.length];
-      next.focus();
-      selectPeak(next);
-    });
-  });
   const params = new URLSearchParams(location.search);
-  selectPeak(peaks.find(peak => peak.dataset.peak === params.get('peak')) || peaks.at(-1));
   const step = Number(params.get('step'));
   if (Number.isInteger(step) && step >= 1 && step <= steps.length) steps[step - 1].click();
+  else link.search = new URLSearchParams({origin:'intro', step:1});
 
   const units = [...document.querySelectorAll('#scale button')];
   const lod = document.querySelector('#sensitivity a');

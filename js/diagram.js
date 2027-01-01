@@ -11,26 +11,11 @@
     ],
     'spray-chamber': [
       [0, {'霧化器接頭':['霧化器接在霧化室側面',null,[200,130,18]],'通往炬管':['從上方進入炬管',null,[368,25,15]],'廢液出口':['廢液從底部排出',null,[358,217,14]]}],
-      [1, {'通往炬管':['經中央出口進入炬管','path.jet']}],
       [3, {'內管':'內管出口','折返 180°|通往炬管':['隨氣流折返','path.jet'],'廢液':['經排液管排出','path.ray']}]
     ],
-    plasma: [
-      [0, {'石英炬管':['石英炬管',null,[211,81,22]],'感應線圈':['銅製感應線圈',null,[338,181,17]],
-        '氣溶膠':['樣品氣溶膠','path.ray'], '電漿':['氬電漿',null,[490,117,25],'.intro']}],
-      [1, {'內管|氣溶膠':'含有樣品的氣溶膠','輔助氬氣':'輔助氬氣','冷卻氬氣|外管':'冷卻氬氣'}],
-      [2, {'高能量區':['環狀高能量區','ellipse.teal'],'中央通道':['中央通道','path.ray']}]
-    ],
     quadrupole: [
-      [1, {'A|A 電極|U + V cos(ωt)':['A 組電位','circle[cy="65"][cx="264"],circle[cy="177"][cx="376"]'],
-        'B|B 電極|−(U + V cos(ωt))':['B 組電位','circle[cy="65"][cx="376"],circle[cy="177"][cx="264"]']}]
-    ],
-    intro: [
-      ['#journey svg > g:nth-of-type(1)','#principle > div:nth-child(1)',{'霧化器':'霧化器','霧化室':'霧化室','含鈰溶液':'含鈰的溶液'}],
-      ['#journey svg > g:nth-of-type(2)','#principle > div:nth-child(2)',{'小液滴':'小液滴','氬電漿':'氬電漿','鈰離子|¹⁴⁰Ce⁺':'¹⁴⁰Ce⁺'}],
-      ['#journey svg > g:nth-of-type(3)','#principle > div:nth-child(3)',{'介面錐':'介面錐','離子透鏡':'離子透鏡','四極柱':'四極柱'}]
-    ],
-    'plasma-conditions': [
-      [1,{'PHZ|預熱區':'預熱區','IRZ|初始輻射區':'初始輻射區','NAZ|正常分析區':'正常分析區'}]
+      [1, {'A|A 電極|U + V cos(ωt)':['A 組電極的電位為 U + V cos(ωt)。','circle[cy="65"][cx="264"],circle[cy="177"][cx="376"]'],
+        'B|B 電極|−(U + V cos(ωt))':['B 組電極的電位為 −[U + V cos(ωt)]。','circle[cy="65"][cx="376"],circle[cy="177"][cx="264"]']}]
     ],
     'sample-introduction': [
       [3,{'定量注入樣品':'注入固定體積的樣品','載流液輸送':'持續流動的載流液','霧化與偵測':'送至霧化器'}]
@@ -144,7 +129,7 @@
     }
   }
   const visible = el => !el.closest('[hidden]');
-  // 分頁編號沿用教材既有的書籤；點火步驟和霧化器採用各自的參數。
+  // 分頁沿用教材書籤，霧化器另存供氣和送液狀態。
   function remember() {
     const url = new URL(location.href);
     const params = url.searchParams;
@@ -157,15 +142,6 @@
       const settings = new URL(main.querySelector('.theory').href).searchParams;
       for (const [key,value] of settings) params.set(key,value);
     }
-    if (page === 'plasma') {
-      const step = [...main.querySelectorAll('#ignition button')].findIndex(b=>b.getAttribute('aria-pressed')==='true');
-      if (step>0 && view==='3') params.set('step',step);
-      else params.delete('step');
-    }
-    if (page === 'intro') {
-      const steps = [...main.querySelectorAll('#journey .sequence button')];
-      params.set('step',steps.findIndex(b=>b.getAttribute('aria-pressed')==='true')+1);
-    }
     if (current?.pin) params.set('part',current.pin.order+1);
     else params.delete('part');
     if (url.href !== location.href) {
@@ -176,7 +152,7 @@
   function sync() {
     const next = diagramViews.find(({figure,note})=>visible(figure) && visible(note));
     // 未設定圖文連動的分頁也要保留返回位置。
-    const view = [main.dataset.lessonView,main.querySelector('#ignition [aria-pressed=true],#journey .sequence [aria-pressed=true]')?.getAttribute('aria-controls')].join('/');
+    const view = main.dataset.lessonView ?? main.querySelector('[data-view][aria-pressed=true]')?.dataset.view;
     if (current === next && previousView === view) return;
     previousView = view;
     const initial = current === null;

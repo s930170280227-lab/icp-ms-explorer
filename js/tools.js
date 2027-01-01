@@ -111,12 +111,12 @@ function grid() {
 function weightLabel(e) {
   return atomicWeights[e.s] ? '標準原子量 '+atomicWeights[e.s] : '無標準原子量';
 }
-function select(e,mass='',restore=false) {
+function select(e,mass='',restore=false,term='') {
   const masses=abundance(e);
   const peak=Math.max(...Object.values(e.a));
   $('error').hidden=true;
   document.querySelector('.panel').hidden=false;
-  $('find').value=e.s;
+  $('find').value=term;
   $('symbol').textContent=e.s;
   // The enlarged key uses the same strings as the selected grid cell.
   $('sample-cell').replaceChildren(...Array.from($('el-'+e.s).childNodes,node=>node.cloneNode(true)));
@@ -450,14 +450,17 @@ function searchElements(value,start=0,restore=false,focus='') {
   }
   document.querySelector('.tool .panel').hidden=false;
   $('error').hidden=true;
-  $('find').value=(m||'')+(el?.s||'');
-  if(lookup)results(el,m,start,restore,focus);
-  else select(el,m,restore);
+  if(lookup){
+    $('find').value=(m||'')+(el?.s||'');
+    results(el,m,start,restore,focus);
+  }else select(el,m,restore,restore?'':value);
 }
 if(periodic)grid();
 document.querySelector('form').onsubmit=event=>{
   event.preventDefault();
-  searchElements($('find').value.trim()||(lookup?'all':'Fe'));
+  const term=$('find').value.trim();
+  if(periodic && !term)return;
+  searchElements(term||'all');
   showQueryResult();
 };
 $('find').oninput=event=>{

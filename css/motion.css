@@ -79,23 +79,17 @@
   }
   /* The real label stays opaque. Clip only its white copy to the moving face. */
   :is(.tabs,.tool nav) > :is(button,a).sliding {color:var(--text)}
+  .tool header nav > a.sliding[aria-current] {color:var(--text)}
   .lesson .tabs > button.sliding,
   .lesson .panel .tabs > button.sliding[aria-pressed=true] {color:var(--dark)}
   .tabs:has(.sliding) button::after {display:none}
-  .tabs button > .slide-ink {
+  .tabs button > .slide-ink, .tool nav a > .slide-ink {
     position:absolute;inset:0;color:white;display:flex;justify-content:center;
     align-items:center;gap:inherit;padding:inherit;pointer-events:none;
     animation:ink var(--slide-time) both
   }
   #detection-limit .tabs button.sliding > .step {background:transparent;color:var(--dark);border-color:currentColor}
   #detection-limit .tabs .slide-ink .step {color:var(--dark);background:white;border-color:white}
-  .tool nav > .sliding::after {
-    content:attr(data-ink);
-    content:attr(data-ink) / "";
-    position:absolute;inset:0;display:grid;place-items:center;padding:inherit;
-    color:white;pointer-events:none;
-    animation:ink var(--slide-time) both
-  }
   @keyframes ink {
     from {clip-path:inset(0 calc(100% + var(--label-x) - var(--start-right)) 0 calc(var(--start-x) - var(--label-x)))}
     to {clip-path:inset(0 calc(100% + var(--label-x) - var(--end-right)) 0 calc(0px - var(--label-x)))}

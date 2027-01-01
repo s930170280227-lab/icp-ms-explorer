@@ -14,7 +14,7 @@
   <script defer src="../js/chapters.js?v=home4"></script>
   <link rel="stylesheet" href="../css/diagram.css?v=mint1">
   <script defer src="../js/pin.js?v=slide1"></script>
-  <script defer src="../js/diagram.js?v=labels2"></script>
+  <script defer src="../js/diagram.js?v=labels3"></script>
 </head>
 <body>
 <main class="lesson module" id="quadrupole">
@@ -30,7 +30,7 @@
     <div class="viewer">
       <div class="tabs" role="group" aria-label="選擇圖解">
         <button aria-pressed="true" aria-controls="fig0 note0"><svg class="pict" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 10 8-7m-8 17 8-7m0 8 8-7M12 11l8-7"/><circle cx="4" cy="10" r="2"/><circle cx="4" cy="20" r="2"/><circle cx="12" cy="21" r="2"/><circle cx="12" cy="11" r="2"/></svg>電極構造</button>
-        <button aria-pressed="false" aria-controls="fig1 note1"><svg class="pict" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg>電極供電</button>
+        <button aria-pressed="false" aria-controls="fig1 note1"><svg class="pict" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg>電極電壓</button>
         <button aria-pressed="false" aria-controls="fig2 note2"><svg class="pict" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12q3-13 6 0t6 0 6 0l2 4M2 4h20M2 21h20"/></svg>質量篩選</button>
       </div>
       <div class="frame" id="fig0"><svg class="figure" role="img" aria-label="兩對電極" viewBox="0 0 640 238"><image href="../assets/quadrupole.png" x="134" y="-16" width="373" height="266.43"/><text x="92" y="225" >離子束</text><path d="M113 205L168 180L218 166" class="lead"/><text x="453" y="198" >圓柱形電極</text><path d="M427 174L449 97" class="lead"/></svg></div>
@@ -42,7 +42,7 @@
     <div class="discussion">
       <div aria-live="polite" aria-atomic="true">
         <div id="note0"><h2>兩對電極</h2><p>四根電極兩兩相對，每對相互連接。兩對電極都加上直流（direct current, DC）與射頻（radio frequency, RF）電壓。</p><p>兩組電位大小相同、極性相反。圖中的正負號只代表某一瞬間。</p><div class="model-example"><h3>以 iCAP RQ 為例</h3><dl><dt>四極柱射頻</dt><dd>2&nbsp;MHz</dd><dt>質量範圍</dt><dd>2 至 290&nbsp;u</dd></dl></div></div>
-        <div id="note1" hidden><h2>兩對電極如何供電？</h2><p>若 A 組電位為 U + V cos(ωt)，B 組電位就是 −[U + V cos(ωt)]。兩組射頻電壓的相位相差 180°。</p><p>U 是直流電壓，V 是射頻電壓振幅，ω 是角頻率，t 是時間。掃描時可固定 U/V，按比例改變 U 和 V，依序選出不同質荷比的離子。</p></div>
+        <div id="note1" hidden><h2>兩組電極的電位有何不同？</h2><p>A 組電極的電位為 U + V cos(ωt)。<br>B 組電極的電位為 −[U + V cos(ωt)]。</p><p>兩組射頻電壓的相位相差 180°。</p><p>U 是直流電壓，V 是射頻電壓振幅，ω 是角頻率，t 是時間。掃描時可固定 U/V，按比例改變 U 和 V，依序選出不同質荷比的離子。</p></div>
         <div id="note2" hidden><h2>量測砷時，哪些離子會通過？</h2><p>離子必須在互相垂直的 x、y 方向都能穩定振盪，才能通過四極柱。設定在 m/z&nbsp;75 時，⁷⁵As⁺ 能通過，範圍外的離子會偏離軸線。</p><p>⁴⁰Ar³⁵Cl⁺ 的質荷比接近 75，也能通過四極柱，可能使砷的測值偏高。</p></div>
       </div>
     </div>

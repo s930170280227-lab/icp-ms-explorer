@@ -16,11 +16,9 @@
 #interface .words::before {content:"";flex:none;width:8px;height:8px;background:white;border-radius:50%;border:2px solid var(--accent);align-self:flex-start;margin-top:6px;box-sizing:border-box}
 #interface .measure {justify-content:space-between;color:var(--accent);padding-block:3px;line-height:1.4}
 #interface .measure b {color:inherit}
-#interface .words.lit :is(b,.cue) {background:var(--pale);color:var(--accent);box-shadow:0 0 0 2px var(--pale);border-radius:3px;box-decoration-break:clone}
-#interface .measure.lit {background:var(--pale);border-color:var(--rim)}
+#interface .words.lit,#interface .measure.lit {background:var(--pale);border-color:var(--rim)}
 #interface .words.lit::before {background:var(--accent);box-shadow:0 0 0 4px #fff9}
-#interface .words[aria-pressed=true] b {text-decoration:underline;text-underline-offset:.2em}
-#interface .measure[aria-pressed=true] {box-shadow:inset 3px 0 var(--accent)}
+#interface :is(.words,.measure)[aria-pressed=true] {box-shadow:inset 3px 0 var(--accent)}
 #interface .pair {cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #interface .pair:focus-visible {outline:2px solid var(--accent);outline-offset:1px}
 #interface .figure .pair:focus {outline:none}

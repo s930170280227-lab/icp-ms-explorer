@@ -21,18 +21,12 @@
   background:white;font-size:14px
 }
 #overview .discussion .concept:is(:hover,:focus-visible) {background:#e5f5f2;border-color:#90c9c3;text-decoration:none}
-#spectrum [data-peak] {cursor:pointer;color:#2767ad;outline:none}
-#spectrum [data-peak] rect {fill:transparent}
+#spectrum [data-peak] {color:#2767ad}
 #spectrum [data-peak] path {stroke:currentColor;stroke-width:4}
 #spectrum [data-peak] text {fill:currentColor;font:600 24px "Segoe UI",sans-serif}
 #spectrum [data-peak] text:last-child {font-size:21px}
-#spectrum [aria-pressed=true] {color:var(--dark)}
-#spectrum [aria-pressed=true] path {stroke-width:6}
-#spectrum [aria-pressed=true] rect {fill:#0a9b8615}
-#spectrum [data-peak]:is(:hover,:focus-visible) rect {stroke:currentColor;stroke-dasharray:5 4}
-.peak-info {padding-left:12px;margin-top:12px;border-left:3px solid #59b5aa}
-#overview .peak-info p {margin-top:3px}
-#ion {font-size:18px}
+#spectrum [data-peak="140"] {color:var(--dark)}
+#spectrum [data-peak="140"] path {stroke-width:6}
 @media(max-width:540px){
   #spectrum [data-peak] text {font-size:26px}
   #spectrum [data-peak] text:last-child {font-size:24px}

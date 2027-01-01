@@ -106,11 +106,16 @@ function choose(index) {
   const main = document.querySelector('main');
   const view = viewNumber(index);
   // 純分頁教材不載入圖文連動程式，切換時仍保留分頁網址。
-  if (main.hasAttribute('data-save-view') && main.dataset.lessonView !== undefined) {
+  if (main.hasAttribute('data-save-view') && (main.dataset.lessonView !== undefined || search.has('part'))) {
     const url = new URL(location.href);
     if (view) url.searchParams.set('view', view);
     else url.searchParams.delete('view');
     url.searchParams.delete('part');
+    if (lessonId === 'plasma') {
+      const step = [...main.querySelectorAll('#ignition button')].findIndex(b=>b.getAttribute('aria-pressed')==='true');
+      if (index === ignitionView && step > 0) url.searchParams.set('step',step);
+      else url.searchParams.delete('step');
+    }
     try { history.replaceState(history.state, '', url); } catch {}
   }
   main.dataset.lessonView = view;

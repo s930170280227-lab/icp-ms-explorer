@@ -249,14 +249,12 @@ button {font:inherit;font-size:15px;color:var(--text);cursor:pointer;border:none
 .figure .torch-wall {stroke:#444a54;stroke-width:6}
 .figure .argon {stroke:#7826bb;stroke-width:4;stroke-dasharray:13 6;fill:none}
 .figure .argon-head {fill:#7826bb}
-#plasma .aux-gas {--flow:#7634a8;--tint:#f0e3fb}
-#plasma .cool-gas {--flow:#00736b;--tint:#cef4ee}
+#plasma .aux-gas {--flow:#7634a8}
+#plasma .cool-gas {--flow:#00736b}
 #plasma #fig1 .argon {stroke:var(--flow)}
 #plasma #fig1 .cool-gas .argon {stroke-dasharray:none}
 #plasma #fig1 .argon-head {fill:var(--flow)}
 #plasma #note1 :is(.aux-gas,.cool-gas) {color:var(--flow);font-weight:600}
-#plasma #fig1 text.argon-head,#plasma #note1 :is(.aux-gas,.cool-gas) .part-word {--link-color:var(--flow);--link-light:var(--tint)}
-#plasma #note1 :is(.aux-gas,.cool-gas) .part-word:not(.part-lit) {text-decoration-color:var(--flow)}
 .figure text,.figure image,#instrument svg text {user-select:none;-webkit-user-select:none}
 #ion-lens .discussion p,#interface .discussion p {line-height:1.55}
 .detail .discussion p {line-height:1.58}

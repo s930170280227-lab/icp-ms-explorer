@@ -51,7 +51,7 @@ water.onchange = gas.onchange = () => {
 };
 water.checked = params.get('water') !== '0';
 gas.checked = params.get('gas') !== '0';
-view(Object.hasOwn(captions, params.get('view')) ? params.get('view') : 'cut');
+view(Object.hasOwn(captions, params.get('view')) ? params.get('view') : 'photo');
 
 // Schematic droplets only. Spacing and radius do not encode measured values.
 for (const plume of document.querySelectorAll('.spray')) {

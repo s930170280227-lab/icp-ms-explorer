@@ -59,9 +59,8 @@ const siteMotion = (() => {
     group.style.setProperty('--start-right', (from.right - to.left) + 'px');
     group.style.setProperty('--end-right', to.width + 'px');
     for (const [item,rect] of row) {
-      if (group.matches('.tool nav')) item.dataset.ink = item.textContent.trim();
       item.style.setProperty('--label-x', (rect.left-to.left) + 'px');
-      if (group.matches('.tabs')) {
+      if (group.matches('.tabs, .tool nav')) {
         // Clip a non-interactive copy of the full label (including icons) to the moving face.
         // The button's ::after remains reserved for its divider.
         const copy = document.createElement('span');
@@ -87,7 +86,6 @@ const siteMotion = (() => {
     for (const item of group.querySelectorAll('.sliding')) {
       item.classList.remove('sliding');
       item.querySelector(':scope > .slide-ink')?.remove();
-      delete item.dataset.ink;
       item.style.removeProperty('--label-x');
     }
     for (const prop of ['--start-x','--start-scale','--start-right','--end-right']) group.style.removeProperty(prop);

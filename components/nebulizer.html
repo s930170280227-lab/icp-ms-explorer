@@ -9,12 +9,12 @@
   <link rel="stylesheet" href="../css/motion.css?v=slide1">
   <link rel="stylesheet" href="../css/explorer.css?v=home4">
   <script defer src="../js/motion.js?v=slide1"></script>
-  <script src="../js/nebulizer.js?v=controls7" defer></script>
+  <script src="../js/nebulizer.js?v=photo8" defer></script>
   <link rel="stylesheet" href="../css/chapters.css?v=mint1">
   <script defer src="../js/chapters.js?v=home4"></script>
   <link rel="stylesheet" href="../css/diagram.css?v=mint1">
   <script defer src="../js/pin.js?v=slide1"></script>
-  <script defer src="../js/diagram.js?v=labels2"></script>
+  <script defer src="../js/diagram.js?v=labels3"></script>
 </head>
 <body>
 <main class="lesson">
@@ -30,12 +30,12 @@
   <div class="instrument panel" id="instrument" data-state="mist">
     <div class="viewer">
       <div class="tabs" role="group" aria-label="霧化器圖解">
-        <button data-view="photo" aria-pressed="false">實物</button>
-        <button data-view="cut" aria-pressed="true">剖面</button>
+        <button data-view="photo" aria-pressed="true">實物</button>
+        <button data-view="cut" aria-pressed="false">剖面</button>
         <button data-view="tip" aria-pressed="false">噴嘴</button>
       </div>
       <div class="stage">
-        <svg hidden id="photo" class="drawing" viewBox="0 0 640 268" role="img" aria-label="霧化器實物。樣品溶液從左側細管進入，氬氣從下方接頭進入，右端為噴嘴。">
+        <svg id="photo" class="drawing" viewBox="0 0 640 268" role="img" aria-label="霧化器實物。樣品溶液從左側細管進入，氬氣從下方接頭進入，右端為噴嘴。">
           <image href="../assets/nebulizer.png" x="28" y="-47" width="500" height="357"/>
           <path class="leaders" d="M66 103V57H85M295 222H323"/>
           <g class="labels">
@@ -53,7 +53,7 @@
             <marker id="waterArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3" orient="auto"><path fill="#2462ae" d="M0 0 10 5 0 10Z"/></marker>
           </defs>
         </svg>
-        <svg id="cut" class="drawing" viewBox="0 0 640 268" role="img" aria-label="同心式霧化器剖面。樣品溶液由左往右流經中央毛細管。氬氣從下方側管流入外圈，在尖端與樣品溶液相遇。">
+        <svg hidden id="cut" class="drawing" viewBox="0 0 640 268" role="img" aria-label="同心式霧化器剖面。樣品溶液由左往右流經中央毛細管。氬氣從下方側管流入外圈，在尖端與樣品溶液相遇。">
           <g class="glass">
             <path d="M121 110V57H302C373 57 424 82 506 91V98C424 91 373 70 302 70H135V110Z"/>
             <path d="M121 130V183H197V232H210V170H135V130Z"/>
