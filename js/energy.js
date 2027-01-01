@@ -46,6 +46,8 @@ function show(index,selected=-1,mass='',restore=false){
   const previous=page;
   page=Math.max(0,Math.min(index,pages-1));
   $('error').hidden=true;
+  $('coverage').hidden=true;
+  $('notation').hidden=false;
   document.querySelector('.panel').hidden=false;
   $('position').value=page;
   $('prior').disabled=page===0;
@@ -71,7 +73,12 @@ function search(term,restore=false){
   const el=parsed?.element || elements[Number(parsed?.mass)-1];
   if(!el || el.z>energies.length){
     $('find').value=term;
-    $('error').hidden=false;
+    $('error').hidden=!!el;
+    $('coverage').hidden=!el;
+    $('notation').hidden=true;
+    if(el) {
+      $('coverage').querySelector('p').textContent=el.s+'（原子序 '+el.z+'）尚未收錄。本表提供原子序 1–'+energies.length+' 的游離能。';
+    }
     document.querySelector('.panel').hidden=true;
     toolNav.set(el?.s||'',{restore});
     return;
@@ -79,6 +86,10 @@ function search(term,restore=false){
   const i=el.z-1;
   show(Math.floor(i/perPage),i,mass,restore);
 }
+$('show-all').onclick=()=>{
+  show(0);
+  $('find').focus({preventScroll:true});
+};
 $('prior').onclick=()=>show(page-1);
 $('more').onclick=()=>show(page+1);
 $('position').onchange=()=>show(Number($('position').value));

@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>游離能表 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css?v=studio1">
-  <link rel="stylesheet" href="../css/tools.css?v=ions8">
+  <link rel="stylesheet" href="../css/tools.css?v=tools2">
   <link rel="stylesheet" href="../css/motion.css?v=studio1">
   <link rel="stylesheet" href="../css/explorer.css?v=home4">
   <script defer src="../js/motion.js?v=glide2"></script>
   <script defer src="../data/isotopes.js"></script>
   <script defer src="../data/energies.js"></script>
   <script defer src="../js/tool-nav.js?v=names1"></script>
-  <script defer src="../js/energy.js?v=search2"></script>
+  <script defer src="../js/energy.js?v=tools2"></script>
 </head>
 <body>
 <main class="tool" id="energy">
@@ -34,6 +34,10 @@
   </div>
   <p class="tip"><span>第一游離能　M → M⁺ + e⁻</span><span>第二游離能　M⁺ → M²⁺ + e⁻</span><span>單位為電子伏特（electronvolt, eV）</span></p>
   <p id="error" role="alert" hidden>查無游離能資料</p>
+  <div id="coverage" hidden>
+    <p role="status"></p>
+    <button type="button" id="show-all">查看全部</button>
+  </div>
   <div class="results panel">
     <div id="energy-results"></div>
     <div class="pages"><button id="prior">上一頁</button><select id="position" aria-label="原子序範圍"></select><button id="more">下一頁</button></div>

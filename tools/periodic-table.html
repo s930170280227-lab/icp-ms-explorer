@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>元素週期表 ｜ ICP-MS Explorer</title>
   <link rel="stylesheet" href="../css/site.css?v=studio1">
-  <link rel="stylesheet" href="../css/tools.css?v=weights1">
+  <link rel="stylesheet" href="../css/tools.css?v=tools2">
   <link rel="stylesheet" href="../css/motion.css?v=studio1">
   <link rel="stylesheet" href="../css/explorer.css?v=home4">
   <script defer src="../js/motion.js?v=glide2"></script>
@@ -13,7 +13,7 @@
   <script defer src="../data/atomic-weights.js"></script>
   <script defer src="../data/energies.js"></script>
   <script defer src="../js/tool-nav.js?v=names1"></script>
-  <script defer src="../js/tools.js?v=flow1"></script>
+  <script defer src="../js/tools.js?v=tools2"></script>
 </head>
 <body>
 <main class="tool" id="periodic-table">
@@ -39,6 +39,12 @@
         <div class="specimen" aria-hidden="true">
           <div class="sample" id="sample-cell"></div>
           <div class="legend-guide"><span>原子序</span><span>元素符號</span><span>標準原子量</span></div>
+        </div>
+        <div id="regions" role="group" aria-label="週期表分區">
+          <button type="button" data-region="main">主族</button>
+          <button type="button" data-region="middle">第 3–12 族</button>
+          <button type="button" data-region="series">鑭系與錒系</button>
+          <button type="button" data-region="all">全表</button>
         </div>
         <div id="periodic" aria-label="依原子序排列的元素"></div>
       </div>

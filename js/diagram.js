@@ -164,7 +164,11 @@
   }
 
   let current = null, hover, focus;
-  const activeItem = el => targets.get(el)?.find(item => item.area===current);
+  // A label tied to the aerosol only exists when both flows are on.
+  const instrument = document.getElementById('instrument');
+  const available = item => !instrument || !item.labels.some(el=>el.classList.contains('mist')) ||
+    instrument.dataset.state === 'mist';
+  const activeItem = el => targets.get(el)?.find(item => item.area===current && available(item));
   function draw() {
     const pinned = current?.pin;
     const shown = hover || focus || pinned;
@@ -225,7 +229,11 @@
     current = next;
     if (initial) {
       const part = Number(new URLSearchParams(location.search).get('part'));
-      if (current && Number.isInteger(part) && part > 0) current.pin = current.items[part-1] || null;
+      if (current && Number.isInteger(part) && part > 0) {
+        const selected = current.items[part-1];
+        if (selected && available(selected)) current.pin = selected;
+        else remember();
+      }
     } else remember();
     hover = focus = null;
     draw();
@@ -261,7 +269,14 @@
   }
   bindPinDismissal(() => current?.pin, clear);
   if (page === 'nebulizer') {
-    main.querySelector('.switches').addEventListener('change',remember);
+    main.querySelector('.switches').addEventListener('change',()=>{
+      for (const area of diagramViews) {
+        if (area.pin && !available(area.pin)) area.pin = null;
+      }
+      hover = focus = null;
+      remember();
+      draw();
+    });
   }
   const observer = new MutationObserver(sync);
   for (const subject of main.querySelectorAll('.viewer,.experiment')) {

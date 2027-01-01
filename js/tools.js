@@ -19,8 +19,41 @@ for (const e of elements) {
   option.label = named(e);
   $('options').append(option);
 }
+// Keep the same element buttons, query state and keyboard focus in every layout.
+const narrowGrid = matchMedia('(max-width:680px)');
+const positions = new Map();
+let region;
+function showRegion(next) {
+  region = next;
+  const mode = narrowGrid.matches ? region : 'all';
+  const grid = $('periodic');
+  grid.dataset.region = mode;
+  for (const option of $('regions').children) {
+    option.setAttribute('aria-pressed', String(option.dataset.region===mode));
+  }
+  positions.clear();
+  let first, selected;
+  for (const key of grid.children) {
+    const section = key.dataset.section;
+    key.hidden = key.tagName==='BUTTON' ? mode!=='all' && section!==mode : section!==mode;
+    if (key.tagName!=='BUTTON') continue;
+    key.tabIndex=-1;
+    if (key.hidden) continue;
+    let row=Number(key.dataset.row), col=Number(key.dataset.col);
+    if (mode==='main' && col>=13) col-=10;
+    if (mode==='middle') {row-=3;col-=2}
+    if (mode==='series') {
+      row=(row-8)*3+2+Math.floor((col-4)/8);
+      col=(col-4)%8+1;
+    }
+    key.style.gridArea=row+' / '+col;
+    positions.set(row*20+col,key);
+    first ||= key;
+    if (key.getAttribute('aria-pressed')==='true') selected=key;
+  }
+  (selected || first).tabIndex=0;
+}
 function grid() {
-  const positions=new Map();
   for (const e of elements) {
     const z = e.z, r = [2,10,18,36,54,86,118].findIndex(end=>z<=end)+1;
     let col = z-[0,0,2,10,18,36,54,86][r], row = r;
@@ -33,17 +66,19 @@ function grid() {
     b.id = 'el-'+e.s;
     b.tabIndex=-1;
     b.setAttribute('aria-pressed','false');
-    positions.set(row*20+col,b);
+    b.dataset.row = row;
+    b.dataset.col = col;
+    b.dataset.section = row>7 ? 'series' : col>=3 && col<=12 ? 'middle' : 'main';
     b.addEventListener('keydown',event=>{
       const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-20,ArrowDown:20}[event.key];
       if(!step || event.altKey || event.ctrlKey || event.metaKey)return;
       event.preventDefault();
-      for(let i=row*20+col+step;i>=21 && i<=198 && i%20>0 && i%20<19;i+=step){
+      const index=Number(b.style.gridRowStart)*20+Number(b.style.gridColumnStart);
+      for(let i=index+step;i>=21 && i<=198 && i%20>0 && i%20<19;i+=step){
         const next=positions.get(i);
         if(next){next.click();next.focus();break}
       }
     });
-    b.style.gridArea = row+' / '+col;
     b.title = named(e)+'　'+weightLabel(e);
     b.setAttribute('aria-label',e.s+' '+b.title);
     if (!abundance(e).length) b.className='missing';
@@ -51,10 +86,27 @@ function grid() {
   }
   for(const [row,col,width,label] of [[6,3,1,'57–71'],[7,3,1,'89–103'],[8,1,3,'鑭系元素'],[9,1,3,'錒系元素']]) {
     const note=document.createElement('span');
+    note.dataset.section='all';
     note.textContent=label;
     note.style.gridArea=row+' / '+col+' / span 1 / span '+width;
     $('periodic').append(note);
   }
+  for (const [row,text] of [[1,'鑭系元素　57–71'],[4,'錒系元素　89–103']]) {
+    const heading=document.createElement('span');
+    heading.dataset.section='series';
+    heading.className='series-label';
+    heading.style.gridArea=row+' / 1 / auto / -1';
+    heading.textContent=text;
+    $('periodic').append(heading);
+  }
+  $('regions').addEventListener('click',event=>{
+    const option=event.target.closest('button');
+    if(option)showRegion(option.dataset.region);
+  });
+  narrowGrid.addEventListener('change',()=>{
+    const current=$('periodic').querySelector('[aria-pressed=true]');
+    showRegion(current?.dataset.section || region);
+  });
 }
 function weightLabel(e) {
   return atomicWeights[e.s] ? '標準原子量 '+atomicWeights[e.s] : '無標準原子量';
@@ -73,8 +125,14 @@ function select(e,mass='',restore=false) {
   const old=$('periodic').querySelector('[aria-pressed=true]');
   if(!restore && old!==$('el-'+e.s))siteMotion.reveal(document.querySelector('.tool aside'));
   if(old){old.setAttribute('aria-pressed','false');old.tabIndex=-1}
-  $('el-'+e.s).tabIndex=0;
-  $('el-'+e.s).setAttribute('aria-pressed','true');
+  const key=$('el-'+e.s);
+  key.setAttribute('aria-pressed','true');
+  if (!region || (region!=='all' && region!==key.dataset.section)) showRegion(key.dataset.section);
+  else {
+    const previous=$('periodic').querySelector('[tabindex="0"]');
+    if (previous) previous.tabIndex=-1;
+    key.tabIndex=0;
+  }
   $('isotopes').replaceChildren();
   for(const a of masses){
     const row=document.createElement('a');

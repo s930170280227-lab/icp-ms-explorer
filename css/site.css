@@ -156,6 +156,7 @@ footer :is(.topics a,a.more-topic):active,.concept:active,.tool .tip a#guide:act
 }
 .sources .ion-sources {display:flex;flex-wrap:wrap;gap:4px 16px}
 .sources li a {color:var(--teal);font-weight:600}
+.sources li small {display:inline;padding:0;background:none;white-space:nowrap;color:#496476;font:500 .84em/1.4 "Segoe UI",sans-serif}
 @media(max-width:900px){
   .sources {grid-template-columns:1fr}
   .sources nav {border-radius:10px 10px 0 0;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
